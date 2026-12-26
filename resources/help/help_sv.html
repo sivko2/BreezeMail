@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Hjälp för BreezeMail</title>
+</head>
+<body>
+
+<h2>Välkommen till BreezeMail</h2>
+<p>BreezeMail är ett <b>privat, lättviktigt e-postprogram</b>: <i style="color:{{accent}}">viktlös i rörelse, obruten integritet</i>. Det läser din e-post direkt hos leverantören, har den bara i minnet och låter aldrig ett mejl ringa hem.</p>
+<div class="cards">
+  <div class="card"><h3>Mejl sparas inte</h3><p>Mejl, bilder och sökresultat finns i minnet. När BreezeMail avslutas är de borta från den här datorn; de finns kvar på leverantörens server.</p></div>
+  <div class="card"><h3>Endast säkra anslutningar</h3><p>TLS 1.2 eller nyare krävs och certifikat kontrolleras alltid. Det går inte att fortsätta utan kryptering.</p></div>
+  <div class="card"><h3>Inga fjärrbilder</h3><p>Avsändare använder fjärrbilder för att se när och var du läser ett mejl. BreezeMail hämtar dem bara när du vill.</p></div>
+  <div class="card"><h3>Spårare tas bort</h3><p>Spårningspixlar och bilder från kända spårare hämtas aldrig, inte ens för betrodda avsändare.</p></div>
+  <div class="card"><h3>Ofarliga mejl</h3><p>Skript, formulär, ramar och dolda delar tas bort innan ett mejl visas.</p></div>
+  <div class="card"><h3>Privat DNS eller Tor</h3><p>Servernamn slås upp med DNS över HTTPS, eller så går allt genom Tor.</p></div>
+</div>
+
+<h2>Kom igång</h2>
+<p>När BreezeMail startar visas introbilden i två sekunder, ikonen läggs i <b>meddelandefältet</b> (bredvid klockan) och fönstret öppnas.</p>
+<ol>
+  <li>Tryck på <b>Lägg till konto</b> och välj e-postleverantör: Gmail, iCloud Mail, QQ Mail och Yahoo Mail är redan inställda. För alla andra anger du bara din adress.</li>
+  <li>Ange namn, e-postadress och lösenord. Om leverantören kräver ett applösenord berättar BreezeMail hur du får det och öppnar rätt sida.</li>
+  <li>Kontrollera servrarna om du har en annan leverantör. BreezeMail föreslår de vanliga namnen utan att fråga någon; de rätta finns på leverantörens hjälpsidor.</li>
+  <li>Tryck på <b>Lägg till</b>. Mapparna visas till vänster och inkorgen öppnas.</li>
+</ol>
+<div class="callout note">Gmail, iCloud, Yahoo, AOL och Fastmail kräver ett <b>applösenord</b>, QQ Mail en <b>auktoriseringskod</b>. Skapa det i inställningarna för ditt konto där och använd det i stället för ditt vanliga lösenord.</div>
+<div class="callout note">För <b>Outlook.com och Hotmail</b> loggar du in med webbläsaren, och BreezeMail ser aldrig ditt lösenord. Aktivera först IMAP i Outlook.com under Inställningar &gt; E-post &gt; Vidarebefordran och IMAP. Webbläsaren använder inte BreezeMails Tor- eller proxyväg.</div>
+<div class="callout tip">BreezeMail avslutas inte när du stänger fönstret; det fortsätter att söka efter ny e-post från meddelandefältet. Siffran på ikonen visar antalet olästa mejl i dina inkorgar, och ny e-post meddelas där i två sekunder. Avsluta med <b>BreezeMail &gt; Avsluta</b>.</div>
+
+<h2>Läsa e-post</h2>
+<div class="defs">
+  <dl>
+    <dt>Öppna ett mejl</dt><dd>Klicka på det för att läsa det till höger, eller dubbelklicka för att öppna det i en egen flik.</dd>
+    <dt>Avsändare</dt><dd>Adressen visas alltid bredvid namnet, eftersom namn är lätta att förfalska. Även adresser kan förfalskas, så var försiktig med oväntade mejl.</dd>
+    <dt>Fjärrbilder</dt><dd><b>Hämta en gång</b> hämtar bilderna i det här mejlet. <b>Lita på avsändaren</b> lägger till avsändaren i dina kontakter och hämtar alltid bilderna i deras mejl.</dd>
+    <dt>Namn i listan</dt><dd>Listan visar avsändarens namn, och i mappen för skickat ”Till:” och mottagaren. När någon har samma namn som du, till exempel din andra adress, visas även adressen.</dd>
+    <dt>Nyhetsbrev</dt><dd>De ser enklare ut än i en webbläsare, eftersom BreezeMail inte innehåller någon. Mycket långa kan ta en stund att öppna.</dd>
+    <dt>Länkar</dt><dd>Peka på en länk för att se adressen längst ned i fönstret. Ett klick visar först vilken webbplats den leder till. Länkar till http-sidor ändras till https och spårningskoder tas bort.</dd>
+    <dt>Bilagor</dt><dd>Klicka på en för att spara den. Filer av typen PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI och MKV erbjuder BreezeMail också att öppna med det program som Windows använder för dem. Windows får veta att filen kommer från internet och varnar dig därför innan en farlig fil körs. BreezeMail öppnar aldrig en fil utan att fråga.</dd>
+    <dt>Flagga</dt><dd>Flaggan ovanför ett mejl märker det, så att du hittar det igen i listan. Högerklicka i listan för att flagga ett mejl eller alla markerade mejl. Flaggan sparas hos leverantören, så även dina andra e-postprogram visar den (vissa kallar den stjärna).</dd>
+    <dt>Etiketter</dt><dd>När du slår på dem i inställningarna märks olästa mejl bland de 50 senaste i inkorgen som <b>SVARA</b> (gul: väntar på svar), <b>OK</b> (grön: ett meddelande som inte behöver svar), <b>ARKIV</b> (blå: rutinpost) eller <b>SKRÄP</b> (röd: möjlig skräppost). <b>???</b> (svart, vitt i mörkt läge) betyder att mejlet inte har kontrollerats än. Ett mejl är <b>OK</b> om modellen inte är tillräckligt säker på något annat. Etiketterna försvinner när BreezeMail avslutas; andra e-postprogram ser dem inte. En etikett är en gissning och kan vara fel. Ingenting flyttas eller raderas.</dd>
+    <dt>Radera</dt><dd>Flyttar ett mejl till papperskorgen. I papperskorgen raderas mejlet för gott efter en fråga.</dd>
+    <dt>Sök</dt><dd>Skriv i fältet högst upp och tryck på Retur. Leverantörens server söker i mappen som visas; Escape visar alla mejl igen.</dd>
+  </dl>
+</div>
+
+<h2>Skriva e-post</h2>
+<p>Tryck på <b>Nytt meddelande</b> eller svara på ett mejl med pilarna ovanför det. Varje mejl du skriver får en egen flik. Mejl skickas som oformaterad text, som alla program kan läsa och som inte kan dölja något.</p>
+<div class="defs">
+  <dl>
+    <dt>Mottagare</dt><dd>Skilj adresser åt med kommatecken. Kontakter föreslås medan du skriver; tryck på Retur för att välja en.</dd>
+    <dt>Vidarebefordra original</dt><dd>Knappen bredvid <b>Vidarebefordra</b> (kuvert med en kvadrat) påbörjar ett mejl med samma ämne, text och bilagor, men utan ”Fwd:” och utan ursprunglig avsändare, datum och mottagare, som ett nytt mejl från dig.</dd>
+    <dt>Första text från en språkmodell</dt><dd>När en språkmodell är inställd i inställningarna (vid etiketterna) frågar BreezeMail vid svar, svar till alla och vidarebefordran om den ska skriva en första text: till familj, en vän, en kollega, en bekant eller formell. Kontaktens typ är redan vald. Med en modell på den här datorn stannar mejlet här; Claude och ChatGPT får avsändarens namn, ämnet och upp till 4000 tecken. Kontrollera texten, eftersom den kan vara fel eller påhittad; inget skickas förrän du trycker på <b>Skicka</b>. Gemma 4 E4B skriver mycket bättre än Qwen 3.5 2B.</dd>
+    <dt>Hemlig kopia</dt><dd>De här mottagarna får mejlet, men ingen annan ser dem.</dd>
+    <dt>Bilagor</dt><dd>Tryck på <b>Bifoga</b> eller släpp filer på fönstret (upp till 50 MB var; många leverantörer tillåter mindre).</dd>
+    <dt>Skanna</dt><dd>Om datorn har en skanner läser <b>Skanna</b> bredvid <b>Bifoga</b> in en eller flera sidor (A4) och bifogar dem som ett PDF-dokument. BreezeMail har bara sidorna i minnet; skannerns egen programvara kan fungera annorlunda.</dd>
+    <dt>Kopiera</dt><dd>En kopia av varje skickat mejl sparas i mappen för skickat hos leverantören.</dd>
+  </dl>
+</div>
+<div class="callout note">BreezeMail sparar inga utkast. Det frågar innan en flik med ett oskickat mejl stängs.</div>
+<div class="callout ok">Dina mejl avslöjar ingenting om din dator: inget programnamn, inget datornamn, ingen tidszon.</div>
+
+<h2>Kontakter och förtroende</h2>
+<p>Öppna <b>Kontakter</b> för att lägga till, ändra och ta bort personer. Kontakterna är krypterade för ditt Windows-konto. Välj en typ för varje kontakt: familjemedlem, vän, kollega, bekant, formell kontakt eller övrigt.</p>
+<div class="trust" level="high"><b>Betrodd kontakt</b>: fjärrbilder i deras mejl hämtas utan att fråga. Spårare blockeras ändå.</div>
+<div class="trust" level="medium"><b>Andra kontakter</b>: deras adresser föreslås medan du skriver. Fjärrbilder hämtas bara när du ber om det.</div>
+<div class="trust" level="low"><b>Alla andra</b>: fjärrbilder hämtas bara när du ber om det.</div>
+
+<h2>Bränna</h2>
+<p><b>BreezeMail &gt; Bränn allt</b> loggar ut från alla konton, stänger alla flikar och raderar mejl, bilder och lösenord som inte är sparade ur minnet. Mejlen på servern, konton, kontakter, API-nycklar och hämtade språkmodeller finns kvar.</p>
+
+<h2>Vad som sparas på den här datorn</h2>
+<div class="defs">
+  <dl>
+    <dt>Inställningar</dt><dd>Värdena i inställningsfönstret och huvudfönstrets storlek.</dd>
+    <dt>Konton</dt><dd>Namn, adresser och servrar, krypterade för ditt Windows-konto. Lösenordet sparas bara när du kryssar för <b>Spara lösenordet</b>; annars frågar BreezeMail efter det vid varje start. För Outlook.com sparar <b>Förbli inloggad</b> en nyckel från Microsoft i stället för ett lösenord.</dd>
+    <dt>Kontakter</dt><dd>Namn, adresser och typer, krypterade för ditt Windows-konto.</dd>
+    <dt>API-nycklar</dt><dd>Nycklar för Claude eller ChatGPT, krypterade för ditt Windows-konto.</dd>
+    <dt>Språkmodeller</dt><dd>Bara när du hämtar en, i %LOCALAPPDATA%\BreezeMail\models. De innehåller inget om dig; radera dem i inställningarna.</dd>
+    <dt>Bilagor du sparar</dt><dd>Bara där du sparar dem.</dd>
+    <dt>Bilagor du öppnar</dt><dd>En tillfällig, skrivskyddad kopia i %LOCALAPPDATA%\BreezeMail\opened. Den tas bort när BreezeMail avslutas eller när du bränner allt, eller vid nästa start om ett annat program fortfarande använder den. Det programmet kan komma ihåg filnamnet eller behålla en egen kopia.</dd>
+  </dl>
+</div>
+<p>Allt utom språkmodeller och sparade eller öppnade bilagor finns i registret under <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. När BreezeMail avinstalleras tas det och språkmodellerna bort; när en nyare version installeras behålls de.</p>
+<div class="callout note">Windows kan självt skriva minnesinnehåll till växlingsfilen eller vilolägesfilen. Slå på BitLocker för att skydda dem.</div>
+
+<h2>Inställningar</h2>
+<div class="defs">
+  <dl>
+    <dt>Starta vid inloggning</dt><dd>Windows startar BreezeMail när du loggar in. Det stannar i meddelandefältet och söker efter ny e-post; utan sparat lösenord öppnar det fönstret för att fråga efter det.</dd>
+    <dt>Språk</dt><dd>Språket i BreezeMail. Tills du väljer ett är det språket i Windows.</dd>
+    <dt>Mörkt läge</dt><dd>Byter till mörka färger i BreezeMail.</dd>
+    <dt>Väg</dt><dd><b>Direkt</b> ansluter självt till servrarna. <b>Tor Browser</b> och <b>Tor-tjänst</b> döljer din adress för leverantören; Tor måste vara igång. <b>Egen SOCKS5</b> använder din egen proxy.</dd>
+    <dt>Uppslagstjänst för DNS över HTTPS</dt><dd>Slår upp servernamn för den direkta vägen, så att ditt nätverk inte ser dem.</dd>
+    <dt>Strikt endast TLS 1.3</dt><dd>Nekar servrar som bara kan TLS 1.2.</dd>
+    <dt>Blockera alla fjärrbilder</dt><dd>Hämtar aldrig fjärrbilder, inte ens för betrodda kontakter.</dd>
+    <dt>Ny e-post</dt><dd>Minuter mellan två kontroller; 0 stänger av den automatiska kontrollen. Aviseringar nämner bara kontot, aldrig avsändaren eller ämnet.</dd>
+    <dt>Märk mejl med</dt><dd>Av som standard. <b>En modell på den här datorn</b> behåller dina mejl här (se nedan). <b>Claude</b> och <b>ChatGPT</b> kräver en API-nyckel, som du skapar på platform.claude.com eller platform.openai.com och betalar för där; det är inte samma sak som ett abonnemang på deras appar. Mindre modeller kostar mindre: tryck på <b>Hämta modellista</b> för att välja en.</dd>
+  </dl>
+</div>
+<p>Låset bredvid ett konto visar hur anslutningen är krypterad och vilket certifikat servern har.</p>
+
+<h2>Etiketter på den här datorn</h2>
+<p>En språkmodell kan märka dina mejl utan att skicka dem någonstans. Den måste hämtas en gång.</p>
+<ol>
+  <li>Öppna <b>Inställningar</b> och ställ in <b>Märk mejl med</b> på <b>En modell på den här datorn</b>.</li>
+  <li>Välj en modell och tryck på <b>Hämta</b>. Du kan trycka på <b>Avbryt</b> och fortsätta senare med <b>Fortsätt</b>.</li>
+  <li>Öppna en inkorg. Olästa mejl visar först <b>???</b> och får sedan sina etiketter en efter en.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>Qwen 3.5 2B</dt><dd>Mindre och snabbare: 2,0 GB att hämta, 2,3 GB ledigt minne, en till ungefär tio sekunder per mejl.</dd>
+    <dt>Gemma 4 E4B</dt><dd>Oftare rätt, men långsammare: 5,2 GB att hämta, 5,6 GB ledigt minne, två till ungefär tjugo sekunder per mejl.</dd>
+    <dt>Ministral 3 3B</dt><dd>Oftare rätt än Qwen, men långsammare: 3,7 GB att hämta, 4,3 GB ledigt minne, tre till ungefär trettio sekunder per mejl.</dd>
+    <dt>EuroLLM 1.7B</dt><dd>Snabb, men dess etiketter är oftast fel och dess texter svaga: 1,8 GB att hämta, 2,1 GB ledigt minne, en till ungefär tio sekunder per mejl.</dd>
+    <dt>Granite 4.2 3B</dt><dd>Rätt ungefär lika ofta som Qwen, men långsammare: 3,9 GB att hämta, 4,2 GB ledigt minne, tre till ungefär trettio sekunder per mejl.</dd>
+    <dt>Radera</dt><dd>Tar bort den valda modellen från den här datorn.</dd>
+  </dl>
+</div>
+<div class="callout note">Modellen kommer från Hugging Face, som ser din internetadress och vilken modell du hämtar, men inget om dina mejl. Med ett grafikkort (Vulkan) som har tillräckligt med ledigt minne körs modellen där och behöver bara en bråkdel av dessa tider; annars körs den på processorn. Processorn måste ha AVX2, vilket de flesta processorer sedan 2015 har.</div>
+
+<h2>Etiketter från Claude eller ChatGPT</h2>
+<div class="callout note">När Claude eller ChatGPT är påslaget lämnar avsändaren, ämnet och upp till 2000 tecken av olästa mejl din dator och går till Anthropic eller OpenAI. Välj en modell på den här datorn, eller låt etiketterna vara av, om dina mejl måste stanna mellan dig och din leverantör.</div>
+
+<h2>Tangentbord</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+N</dt><dd>Nytt meddelande</dd>
+    <dt>Ctrl+R, Ctrl+Skift+R</dt><dd>Svara, svara alla</dd>
+    <dt>Ctrl+L, Ctrl+Skift+L</dt><dd>Vidarebefordra, vidarebefordra original</dd>
+    <dt>Ctrl+Enter</dt><dd>Skicka</dd>
+    <dt>Ctrl+A</dt><dd>Markera alla mejl i listan. Tryck först på <b>Visa äldre mejl</b> för att få med dem också. Ctrl eller Skift och ett klick markerar några av dem.</dd>
+    <dt>Delete</dt><dd>Flytta mejlet eller de markerade mejlen till papperskorgen; i papperskorgen raderas de för gott</dd>
+    <dt>Ctrl+Skift+G</dt><dd>Flagga mejlet eller de markerade mejlen, eller ta bort flaggan</dd>
+    <dt>F5</dt><dd>Sök efter ny e-post</dd>
+    <dt>Ctrl+F</dt><dd>Sök</dd>
+    <dt>Ctrl+Tab, Ctrl+W</dt><dd>Nästa flik, stäng flik</dd>
+    <dt>Ctrl++, Ctrl+-, Ctrl+0</dt><dd>Större, mindre, normal text (även Ctrl och mushjulet)</dd>
+    <dt>Ctrl+Skift+O</dt><dd>Kontakter</dd>
+    <dt>Ctrl+Skift+Delete</dt><dd>Bränn allt</dd>
+    <dt>Ctrl+, / F1</dt><dd>Inställningar, hjälp</dd>
+  </dl>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Ajutor BreezeMail</title>
+</head>
+<body>
+
+<h2>Bun venit la BreezeMail</h2>
+<p>BreezeMail este un <b>client de e-mail privat și ușor</b>: <i style="color:{{accent}}">fără greutate în mișcare, de neclintit în confidențialitate</i>. Vă citește e-mailul direct de la furnizor, îl ține numai în memorie și nu lasă niciodată un mesaj să-și contacteze expeditorul.</p>
+<div class="cards">
+  <div class="card"><h3>Mesajele nu sunt stocate</h3><p>Mesajele, imaginile și rezultatele căutărilor stau în memorie. Când BreezeMail se închide, dispar de pe acest computer; rămân pe serverul furnizorului.</p></div>
+  <div class="card"><h3>Numai conexiuni securizate</h3><p>Este necesar TLS 1.2 sau mai nou, iar certificatele sunt verificate întotdeauna. Nu se poate continua fără criptare.</p></div>
+  <div class="card"><h3>Fără imagini externe</h3><p>Expeditorii folosesc imagini externe ca să vadă când și unde citiți un mesaj. BreezeMail le încarcă numai când doriți.</p></div>
+  <div class="card"><h3>Urmărire eliminată</h3><p>Pixelii de urmărire și imaginile serviciilor de urmărire cunoscute nu se încarcă niciodată, nici pentru expeditorii de încredere.</p></div>
+  <div class="card"><h3>Mesaje inofensive</h3><p>Scripturile, formularele, cadrele și părțile ascunse sunt eliminate înainte de afișarea unui mesaj.</p></div>
+  <div class="card"><h3>DNS privat sau Tor</h3><p>Numele serverelor se caută prin DNS prin HTTPS sau totul trece prin Tor.</p></div>
+</div>
+
+<h2>Primii pași</h2>
+<p>La pornire, BreezeMail își arată introducerea timp de două secunde, își pune pictograma în <b>zona de notificare</b> (lângă ceas) și își deschide fereastra.</p>
+<ol>
+  <li>Apăsați <b>Adăugare cont</b> și alegeți furnizorul de e-mail: Gmail, iCloud Mail, QQ Mail și Yahoo Mail sunt deja configurate. Pentru oricare altul, introduceți doar adresa.</li>
+  <li>Introduceți numele, adresa de e-mail și parola. Dacă furnizorul cere o parolă de aplicație, BreezeMail vă spune cum o obțineți și deschide pagina potrivită.</li>
+  <li>La alt furnizor, verificați serverele. BreezeMail propune numele obișnuite fără să întrebe pe nimeni; paginile de ajutor ale furnizorului le indică pe cele corecte.</li>
+  <li>Apăsați <b>Adaugă</b>. Dosarele apar în stânga și se deschid mesajele primite.</li>
+</ol>
+<div class="callout note">Gmail, iCloud, Yahoo, AOL și Fastmail cer o <b>parolă de aplicație</b>, iar QQ Mail un <b>cod de autorizare</b>. Creați-l în setările contului de acolo și folosiți-l în locul parolei obișnuite.</div>
+<div class="callout note">Pentru <b>Outlook.com și Hotmail</b> vă conectați cu browserul, iar BreezeMail nu vă vede niciodată parola. Activați mai întâi IMAP în Outlook.com, la Setări &gt; E-mail &gt; Redirecționare și IMAP. Browserul nu folosește ruta Tor sau proxy a BreezeMail.</div>
+<div class="callout tip">Închiderea ferestrei nu oprește BreezeMail; continuă să verifice mesajele noi din zona de notificare. Numărul de pe pictogramă arată câte mesaje primite sunt necitite, iar mesajele noi sunt anunțate acolo timp de două secunde. Pentru a ieși, folosiți <b>BreezeMail &gt; Ieșire</b>.</div>
+
+<h2>Citirea mesajelor</h2>
+<div class="defs">
+  <dl>
+    <dt>Deschiderea unui mesaj</dt><dd>Faceți clic pe el pentru a-l citi în dreapta sau dublu clic pentru a-l deschide în propria filă.</dd>
+    <dt>Expeditor</dt><dd>Adresa este afișată întotdeauna lângă nume, deoarece numele sunt ușor de falsificat. Și adresele pot fi falsificate, așa că aveți grijă la mesajele neașteptate.</dd>
+    <dt>Imagini externe</dt><dd><b>Încarcă o dată</b> încarcă imaginile acestui mesaj. <b>Încredere în expeditor</b> adaugă expeditorul la contacte și încarcă întotdeauna imaginile din mesajele sale.</dd>
+    <dt>Numele din listă</dt><dd>Lista arată numele expeditorului, iar în dosarul cu mesaje trimise „Către:” și destinatarul. Când cineva are același nume ca dvs., de exemplu cealaltă adresă a dvs., se arată și adresa.</dd>
+    <dt>Buletine informative</dt><dd>Arată mai simplu decât într-un browser, deoarece BreezeMail nu conține unul. Cele foarte lungi pot avea nevoie de o clipă pentru a se deschide.</dd>
+    <dt>Linkuri</dt><dd>Indicați un link pentru a-i vedea adresa în partea de jos a ferestrei. Un clic arată mai întâi la ce site duce. Linkurile către pagini http sunt schimbate în https, iar codurile de urmărire sunt eliminate.</dd>
+    <dt>Fișiere atașate</dt><dd>Faceți clic pe unul pentru a-l salva. Pentru fișierele PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI și MKV, BreezeMail se oferă și să le deschidă cu programul pe care Windows îl folosește pentru ele. Windows află că fișierul vine de pe internet, așa că vă avertizează înainte de rularea unui fișier periculos. BreezeMail nu deschide niciodată un fișier fără să întrebe.</dd>
+    <dt>Steguleț</dt><dd>Stegulețul de deasupra unui mesaj îl marchează, ca să îl regăsiți în listă. Faceți clic dreapta în listă pentru a pune steguleț unui mesaj sau tuturor celor selectate. Stegulețul este păstrat de furnizor, așa că îl arată și celelalte programe de e-mail (unele îl numesc stea).</dd>
+    <dt>Etichete</dt><dd>Când le activați în setări, mesajele necitite dintre cele mai noi 50 primite sunt marcate cu <b>RĂSPUNDE</b> (galben: așteaptă răspuns), <b>OK</b> (verde: un mesaj care nu are nevoie de răspuns), <b>ARHIVEAZĂ</b> (albastru: corespondență de rutină) sau <b>SPAM</b> (roșu: posibil spam). <b>???</b> (negru, alb în modul întunecat) înseamnă că mesajul nu a fost verificat încă. Un mesaj este <b>OK</b> dacă modelul nu este destul de sigur de altceva. Etichetele dispar când BreezeMail se închide; alte programe de e-mail nu le văd. O etichetă este o presupunere și poate fi greșită. Nimic nu este mutat sau șters.</dd>
+    <dt>Șterge</dt><dd>Mută un mesaj la gunoi. În gunoi, mesajul este șters definitiv după o întrebare.</dd>
+    <dt>Caută</dt><dd>Scrieți în câmpul de sus și apăsați Enter. Serverul furnizorului caută în dosarul afișat; Escape arată din nou toate mesajele.</dd>
+  </dl>
+</div>
+
+<h2>Scrierea mesajelor</h2>
+<p>Apăsați <b>Mesaj nou</b> sau răspundeți la un mesaj cu săgețile de deasupra lui. Fiecare mesaj pe care îl scrieți are propria filă. Mesajele se trimit ca text simplu, pe care îl poate citi orice program și care nu poate ascunde nimic.</p>
+<div class="defs">
+  <dl>
+    <dt>Destinatari</dt><dd>Separați adresele prin virgule. Contactele sunt propuse în timp ce scrieți; apăsați Enter pentru a alege unul.</dd>
+    <dt>Redirecționează originalul</dt><dd>Butonul de lângă <b>Redirecționează</b> (plic cu un pătrat) începe un mesaj cu același subiect, text și aceleași fișiere atașate, dar fără „Fwd:” și fără expeditorul, data și destinatarii inițiali, ca un mesaj nou de la dvs.</dd>
+    <dt>Primul text de la un model lingvistic</dt><dd>Când în setări (la etichete) este configurat un model lingvistic, BreezeMail întreabă la răspuns, la răspuns tuturor și la redirecționare dacă acesta să scrie un prim text: pentru familie, un prieten, un coleg, o cunoștință sau formal. Tipul contactului este deja ales. Cu un model pe acest computer, mesajul rămâne aici; Claude și ChatGPT primesc numele expeditorului, subiectul și până la 4000 de caractere. Verificați textul, deoarece poate fi greșit sau inventat; nimic nu este trimis înainte să apăsați <b>Trimite</b>. Gemma 4 E4B scrie mult mai bine decât Qwen 3.5 2B.</dd>
+    <dt>Bcc</dt><dd>Acești destinatari primesc mesajul, dar nimeni altcineva nu îi vede.</dd>
+    <dt>Fișiere atașate</dt><dd>Apăsați <b>Atașează</b> sau trageți fișiere peste fereastră (până la 50 MB fiecare; mulți furnizori permit mai puțin).</dd>
+    <dt>Scanează</dt><dd>Dacă computerul are un scaner, <b>Scanează</b> de lângă <b>Atașează</b> scanează una sau mai multe pagini (A4) și le atașează ca un singur document PDF. BreezeMail ține paginile numai în memorie; programul scanerului poate funcționa diferit.</dd>
+    <dt>Copiază</dt><dd>O copie a fiecărui mesaj trimis se salvează în dosarul cu mesaje trimise al furnizorului.</dd>
+  </dl>
+</div>
+<div class="callout note">BreezeMail nu păstrează ciorne. Întreabă înainte de a închide o filă cu un mesaj netrimis.</div>
+<div class="callout ok">Mesajele dvs. nu dezvăluie nimic despre computer: nici numele programului, nici numele computerului, nici fusul orar.</div>
+
+<h2>Contacte și încredere</h2>
+<p>Deschideți <b>Contacte</b> pentru a adăuga, modifica și elimina persoane. Contactele sunt criptate pentru contul dvs. Windows. Alegeți un tip pentru fiecare contact: membru al familiei, prieten, coleg, cunoștință, persoană oficială sau altul.</p>
+<div class="trust" level="high"><b>Contact de încredere</b>: imaginile externe din mesajele sale se încarcă fără a întreba. Urmărirea rămâne blocată.</div>
+<div class="trust" level="medium"><b>Alte contacte</b>: adresele lor sunt propuse în timp ce scrieți. Imaginile externe se încarcă numai la cerere.</div>
+<div class="trust" level="low"><b>Toți ceilalți</b>: imaginile externe se încarcă numai la cerere.</div>
+
+<h2>Ardere</h2>
+<p><b>BreezeMail &gt; Arde tot</b> vă deconectează de la toate conturile, închide toate filele și șterge din memorie mesajele, imaginile și parolele nesalvate. Mesajele de pe server, conturile, contactele, cheile API și modelele lingvistice descărcate rămân.</p>
+
+<h2>Ce se salvează pe acest computer</h2>
+<div class="defs">
+  <dl>
+    <dt>Setări</dt><dd>Valorile din fereastra de setări și dimensiunea ferestrei principale.</dd>
+    <dt>Conturi</dt><dd>Nume, adrese și servere, criptate pentru contul dvs. Windows. Parola se salvează numai dacă bifați <b>Salvează parola</b>; altfel BreezeMail o cere la fiecare pornire. Pentru Outlook.com, <b>Rămâi conectat</b> salvează o cheie de la Microsoft în locul unei parole.</dd>
+    <dt>Contacte</dt><dd>Nume, adrese și tipuri, criptate pentru contul dvs. Windows.</dd>
+    <dt>Chei API</dt><dd>Chei pentru Claude sau ChatGPT, criptate pentru contul dvs. Windows.</dd>
+    <dt>Modele lingvistice</dt><dd>Numai când descărcați unul, în %LOCALAPPDATA%\BreezeMail\models. Nu conțin nimic despre dvs.; ștergeți-le din setări.</dd>
+    <dt>Fișiere atașate pe care le salvați</dt><dd>Numai acolo unde le salvați.</dd>
+    <dt>Fișiere atașate pe care le deschideți</dt><dd>O copie temporară, doar pentru citire, în %LOCALAPPDATA%\BreezeMail\opened. Este ștearsă când BreezeMail se închide sau când ardeți tot, ori la următoarea pornire dacă alt program o mai folosește. Acel program poate reține numele fișierului sau poate păstra propria copie.</dd>
+  </dl>
+</div>
+<p>Totul, cu excepția modelelor lingvistice și a fișierelor atașate salvate sau deschise, se află în registru, sub <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. Dezinstalarea BreezeMail elimină aceste date și modelele lingvistice; instalarea unei versiuni mai noi le păstrează.</p>
+<div class="callout note">Windows însuși poate scrie memoria în fișierul de paginare sau de hibernare. Activați BitLocker pentru a le proteja.</div>
+
+<h2>Setări</h2>
+<div class="defs">
+  <dl>
+    <dt>Pornește la conectare</dt><dd>Windows pornește BreezeMail când vă conectați. Rămâne în zona de notificare și verifică mesajele noi; fără o parolă salvată, își deschide fereastra pentru a o cere.</dd>
+    <dt>Limbă</dt><dd>Limba BreezeMail. Până când alegeți una, este limba Windows.</dd>
+    <dt>Mod întunecat</dt><dd>Trece BreezeMail la culori închise.</dd>
+    <dt>Rută</dt><dd><b>Directă</b> se conectează singură la servere. <b>Tor Browser</b> și <b>Serviciul Tor</b> vă ascund adresa față de furnizor; Tor trebuie să ruleze. <b>SOCKS5 propriu</b> folosește propriul dvs. proxy.</dd>
+    <dt>Server DNS prin HTTPS</dt><dd>Caută numele serverelor pentru ruta directă, astfel încât rețeaua dvs. să nu le vadă.</dd>
+    <dt>Strict numai TLS 1.3</dt><dd>Refuză serverele care cunosc doar TLS 1.2.</dd>
+    <dt>Blochează toate imaginile externe</dt><dd>Nu încarcă niciodată imagini externe, nici pentru contactele de încredere.</dd>
+    <dt>E-mail nou</dt><dd>Minute între două verificări; 0 oprește verificarea automată. Notificările numesc doar contul, niciodată expeditorul sau subiectul.</dd>
+    <dt>Etichetează mesajele cu</dt><dd>Dezactivat implicit. <b>Un model pe acest computer</b> vă păstrează mesajele aici (vedeți mai jos). <b>Claude</b> și <b>ChatGPT</b> cer o cheie API, pe care o creați la platform.claude.com sau platform.openai.com și o plătiți acolo; nu este același lucru cu un abonament la aplicațiile lor. Modelele mai mici costă mai puțin: apăsați <b>Încarcă modelele</b> pentru a alege unul.</dd>
+  </dl>
+</div>
+<p>Lacătul de lângă un cont arată cum este criptată conexiunea și ce certificat are serverul.</p>
+
+<h2>Etichete pe acest computer</h2>
+<p>Un model lingvistic vă poate eticheta mesajele fără a le trimite undeva. Trebuie descărcat o singură dată.</p>
+<ol>
+  <li>Deschideți <b>Setări</b> și setați <b>Etichetează mesajele cu</b> la <b>Un model pe acest computer</b>.</li>
+  <li>Alegeți un model și apăsați <b>Descarcă</b>. Puteți apăsa <b>Anulează</b> și merge mai departe ulterior cu <b>Continuă</b>.</li>
+  <li>Deschideți mesajele primite. Cele necitite arată întâi <b>???</b>, apoi își primesc etichetele unul după altul.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>Qwen 3.5 2B</dt><dd>Mai mic și mai rapid: 2,0 GB de descărcat, 2,3 GB de memorie liberă, de la una la circa zece secunde pentru un mesaj.</dd>
+    <dt>Gemma 4 E4B</dt><dd>Mai des corect, dar mai lent: 5,2 GB de descărcat, 5,6 GB de memorie liberă, de la două la circa douăzeci de secunde pentru un mesaj.</dd>
+    <dt>Ministral 3 3B</dt><dd>Mai des corect decât Qwen, dar mai lent: 3,7 GB de descărcat, 4,3 GB de memorie liberă, de la trei la circa treizeci de secunde pentru un mesaj.</dd>
+    <dt>EuroLLM 1.7B</dt><dd>Rapid, dar etichetele lui sunt în mare parte greșite, iar textele slabe: 1,8 GB de descărcat, 2,1 GB de memorie liberă, de la una la circa zece secunde pentru un mesaj.</dd>
+    <dt>Granite 4.2 3B</dt><dd>Corect cam la fel de des ca Qwen, dar mai lent: 3,9 GB de descărcat, 4,2 GB de memorie liberă, de la trei la circa treizeci de secunde pentru un mesaj.</dd>
+    <dt>Șterge</dt><dd>Elimină modelul ales de pe acest computer.</dd>
+  </dl>
+</div>
+<div class="callout note">Modelul vine de la Hugging Face, care vede adresa dvs. de internet și modelul descărcat, dar nimic despre mesaje. Cu o placă grafică (Vulkan) care are destulă memorie liberă, modelul rulează pe ea și are nevoie doar de o fracțiune din acești timpi; altfel rulează pe procesor. Procesorul trebuie să cunoască AVX2, ca majoritatea procesoarelor din 2015 încoace.</div>
+
+<h2>Etichete de la Claude sau ChatGPT</h2>
+<div class="callout note">Cu Claude sau ChatGPT activat, expeditorul, subiectul și până la 2000 de caractere din mesajele necitite părăsesc computerul și ajung la Anthropic sau OpenAI. Alegeți un model pe acest computer sau lăsați etichetele dezactivate dacă mesajele trebuie să rămână între dvs. și furnizor.</div>
+
+<h2>Tastatură</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+N</dt><dd>Mesaj nou</dd>
+    <dt>Ctrl+R, Ctrl+Shift+R</dt><dd>Răspunde, răspunde tuturor</dd>
+    <dt>Ctrl+L, Ctrl+Shift+L</dt><dd>Redirecționează, redirecționează originalul</dd>
+    <dt>Ctrl+Enter</dt><dd>Trimite</dd>
+    <dt>Ctrl+A</dt><dd>Selectează toate mesajele din listă. Apăsați mai întâi <b>Arată mesajele mai vechi</b> pentru a le include și pe acelea. Ctrl sau Shift și un clic selectează câteva dintre ele.</dd>
+    <dt>Del</dt><dd>Mută mesajul sau mesajele selectate la gunoi; în gunoi, le șterge definitiv</dd>
+    <dt>Ctrl+Shift+G</dt><dd>Pune steguleț mesajului sau mesajelor selectate ori îl elimină</dd>
+    <dt>F5</dt><dd>Verifică mesajele noi</dd>
+    <dt>Ctrl+F</dt><dd>Caută</dd>
+    <dt>Ctrl+Tab, Ctrl+W</dt><dd>Fila următoare, închide fila</dd>
+    <dt>Ctrl++, Ctrl+-, Ctrl+0</dt><dd>Text mai mare, mai mic, normal (și Ctrl cu rotița mouse-ului)</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Contacte</dd>
+    <dt>Ctrl+Shift+Del</dt><dd>Arde tot</dd>
+    <dt>Ctrl+, / F1</dt><dd>Setări, ajutor</dd>
+  </dl>
+</div>
+
+</body>
+</html>

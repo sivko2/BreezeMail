@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Nápověda BreezeMailu</title>
+</head>
+<body>
+
+<h2>Vítejte v BreezeMailu</h2>
+<p>BreezeMail je <b>soukromý, lehký e-mailový klient</b>: <i style="color:{{accent}}">beztížný v pohybu, neochvějný v soukromí</i>. Čte vaši poštu přímo u poskytovatele, drží ji jen v paměti a nikdy nedovolí, aby se zpráva ozvala svému odesílateli.</p>
+<div class="cards">
+  <div class="card"><h3>Zprávy se neukládají</h3><p>Zprávy, obrázky a výsledky hledání jsou v paměti. Po ukončení BreezeMailu z tohoto počítače zmizí; na serveru poskytovatele zůstanou.</p></div>
+  <div class="card"><h3>Jen zabezpečená připojení</h3><p>Vyžaduje se TLS 1.2 nebo novější a certifikáty se vždy kontrolují. Bez šifrování nelze pokračovat.</p></div>
+  <div class="card"><h3>Žádné vzdálené obrázky</h3><p>Odesílatelé pomocí vzdálených obrázků zjišťují, kdy a kde zprávu čtete. BreezeMail je načte, jen když chcete.</p></div>
+  <div class="card"><h3>Sledování odstraněno</h3><p>Sledovací pixely a obrázky známých sledovacích služeb se nikdy nenačítají, ani u důvěryhodných odesílatelů.</p></div>
+  <div class="card"><h3>Neškodné zprávy</h3><p>Skripty, formuláře, rámce a skryté části se před zobrazením zprávy zahodí.</p></div>
+  <div class="card"><h3>Soukromé DNS nebo Tor</h3><p>Názvy serverů se vyhledávají přes DNS přes HTTPS, nebo vše prochází přes Tor.</p></div>
+</div>
+
+<h2>Začínáme</h2>
+<p>Po spuštění BreezeMail na dvě sekundy zobrazí úvod, umístí svou ikonu do <b>oznamovací oblasti</b> (vedle hodin) a otevře své okno.</p>
+<ol>
+  <li>Stiskněte <b>Přidat účet</b> a zvolte poskytovatele e-mailu: Gmail, iCloud Mail, QQ Mail a Yahoo Mail jsou už nastaveny. U ostatních stačí zadat adresu.</li>
+  <li>Zadejte jméno, e-mailovou adresu a heslo. Pokud poskytovatel vyžaduje heslo aplikace, BreezeMail vám řekne, jak je získat, a otevře příslušnou stránku.</li>
+  <li>U jiného poskytovatele zkontrolujte servery. BreezeMail navrhuje obvyklé názvy, aniž by se někoho ptal; správné najdete v nápovědě poskytovatele.</li>
+  <li>Stiskněte <b>Přidat</b>. Vlevo se objeví složky a otevře se doručená pošta.</li>
+</ol>
+<div class="callout note">Gmail, iCloud, Yahoo, AOL a Fastmail vyžadují <b>heslo aplikace</b>, QQ Mail <b>autorizační kód</b>. Vytvořte jej v nastavení tamního účtu a použijte místo běžného hesla.</div>
+<div class="callout note">U služeb <b>Outlook.com a Hotmail</b> se přihlašujete prohlížečem a BreezeMail nikdy neuvidí vaše heslo. Nejprve zapněte IMAP v Outlook.com v části Nastavení &gt; Pošta &gt; Přeposílání a IMAP. Prohlížeč nepoužívá trasu BreezeMailu přes Tor nebo proxy.</div>
+<div class="callout tip">Zavření okna BreezeMail neukončí; z oznamovací oblasti dál kontroluje novou poštu. Číslo na ikoně udává počet nepřečtených zpráv v doručené poště a nová pošta se tam na dvě sekundy oznámí. Program ukončíte pomocí <b>BreezeMail &gt; Ukončit</b>.</div>
+
+<h2>Čtení pošty</h2>
+<div class="defs">
+  <dl>
+    <dt>Otevření zprávy</dt><dd>Kliknutím ji přečtete vpravo, dvojitým kliknutím ji otevřete na vlastní kartě.</dd>
+    <dt>Odesílatel</dt><dd>Adresa je vždy uvedena vedle jména, protože jména lze snadno zfalšovat. Zfalšovat lze i adresy, proto buďte u nečekaných zpráv opatrní.</dd>
+    <dt>Vzdálené obrázky</dt><dd><b>Načíst jednou</b> načte obrázky této zprávy. <b>Důvěřovat odesílateli</b> přidá odesílatele do kontaktů a obrázky jeho zpráv načítá vždy.</dd>
+    <dt>Jména v seznamu</dt><dd>Seznam ukazuje jméno odesílatele a ve složce odeslané pošty „Komu:“ a příjemce. Má-li někdo stejné jméno jako vy, například vaše druhá adresa, zobrazí se i adresa.</dd>
+    <dt>Zpravodaje</dt><dd>Vypadají jednodušeji než v prohlížeči, protože BreezeMail žádný neobsahuje. Otevření velmi dlouhých může chvíli trvat.</dd>
+    <dt>Odkazy</dt><dd>Ukažte na odkaz a dole v okně uvidíte jeho adresu. Kliknutí nejprve ukáže, na který web vede. Odkazy na stránky http se mění na https a sledovací kódy se odstraňují.</dd>
+    <dt>Přílohy</dt><dd>Kliknutím přílohu uložíte. Soubory PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI a MKV BreezeMail nabídne také otevřít v programu, který pro ně používá Windows. Windows se dozví, že soubor pochází z internetu, a proto vás před spuštěním nebezpečného souboru varuje. BreezeMail nikdy neotevře soubor bez zeptání.</dd>
+    <dt>Příznak</dt><dd>Příznak nad zprávou ji označí, abyste ji v seznamu znovu našli. Pravým tlačítkem v seznamu označíte zprávu nebo všechny vybrané zprávy. Příznak uchovává poskytovatel, takže ho ukazují i vaše další poštovní programy (některé mu říkají hvězdička).</dd>
+    <dt>Štítky</dt><dd>Když je zapnete v nastavení, nepřečtené zprávy mezi 50 nejnovějšími v doručené poště se označí jako <b>ODPOVĚDĚT</b> (žlutá: čeká na odpověď), <b>OK</b> (zelená: zpráva, která ji nepotřebuje), <b>ARCHIV</b> (modrá: běžná pošta) nebo <b>SPAM</b> (červená: možný spam). <b>???</b> (černá, v tmavém režimu bílá) znamená, že zpráva ještě nebyla zkontrolována. Zpráva je <b>OK</b>, pokud si model není dostatečně jistý něčím jiným. Po ukončení BreezeMailu štítky zmizí; jiné poštovní programy je nevidí. Štítek je odhad a může být chybný. Nic se nepřesouvá ani nemaže.</dd>
+    <dt>Smazat</dt><dd>Přesune zprávu do koše. V koši se zpráva po dotazu smaže natrvalo.</dd>
+    <dt>Hledat</dt><dd>Pište do pole nahoře a stiskněte Enter. Server poskytovatele prohledá zobrazenou složku; Escape opět zobrazí všechny zprávy.</dd>
+  </dl>
+</div>
+
+<h2>Psaní pošty</h2>
+<p>Stiskněte <b>Nová zpráva</b> nebo na zprávu odpovězte šipkami nad ní. Každá psaná zpráva má vlastní kartu. Zprávy se odesílají jako prostý text, který přečte každý program a v němž nelze nic skrýt.</p>
+<div class="defs">
+  <dl>
+    <dt>Příjemci</dt><dd>Adresy oddělujte čárkami. Během psaní se nabízejí kontakty; stisknutím klávesy Enter jeden vyberete.</dd>
+    <dt>Přeposlat originál</dt><dd>Tlačítko vedle <b>Přeposlat</b> (obálka se čtvercem) začne zprávu se stejným předmětem, textem a přílohami, ale bez „Fwd:“ a bez původního odesílatele, data a příjemců, jako vaši novou zprávu.</dd>
+    <dt>První text od jazykového modelu</dt><dd>Když je v nastavení připraven jazykový model (u štítků), BreezeMail se při odpovědi, odpovědi všem a přeposlání zeptá, zda má napsat první text: pro rodinu, přítele, kolegu, známého nebo formální. Typ kontaktu je už předvolen. S modelem v tomto počítači zpráva zůstává zde; Claude a ChatGPT dostanou jméno odesílatele, předmět a až 4000 znaků. Text zkontrolujte, protože může být chybný nebo vymyšlený; nic se neodešle, dokud nestisknete <b>Odeslat</b>. Gemma 4 E4B píše mnohem lépe než Qwen 3.5 2B.</dd>
+    <dt>Skrytá</dt><dd>Tito příjemci zprávu dostanou, ale nikdo jiný je nevidí.</dd>
+    <dt>Přílohy</dt><dd>Stiskněte <b>Přiložit</b> nebo přetáhněte soubory do okna (každý až 50 MB; mnozí poskytovatelé dovolují méně).</dd>
+    <dt>Skenovat</dt><dd>Má-li počítač skener, <b>Skenovat</b> vedle <b>Přiložit</b> naskenuje jednu nebo více stran (A4) a přiloží je jako jeden dokument PDF. BreezeMail drží strany jen v paměti; software vašeho skeneru může fungovat jinak.</dd>
+    <dt>Kopírovat</dt><dd>Kopie každé odeslané zprávy se uloží do složky odeslané pošty u vašeho poskytovatele.</dd>
+  </dl>
+</div>
+<div class="callout note">BreezeMail neuchovává koncepty. Před zavřením karty s neodeslanou zprávou se zeptá.</div>
+<div class="callout ok">Vaše zprávy neprozrazují nic o vašem počítači: ani název programu, ani název počítače, ani časové pásmo.</div>
+
+<h2>Kontakty a důvěra</h2>
+<p>V okně <b>Kontakty</b> můžete přidávat, měnit a odebírat osoby. Kontakty jsou šifrovány pro váš účet Windows. U každého kontaktu zvolte typ: člen rodiny, přítel, kolega, známý, úřední osoba nebo jiný.</p>
+<div class="trust" level="high"><b>Důvěryhodný kontakt</b>: vzdálené obrázky jeho zpráv se načítají bez ptaní. Sledovací prvky jsou stále blokovány.</div>
+<div class="trust" level="medium"><b>Ostatní kontakty</b>: jejich adresy se nabízejí během psaní. Vzdálené obrázky se načtou jen na požádání.</div>
+<div class="trust" level="low"><b>Všichni ostatní</b>: vzdálené obrázky se načtou jen na požádání.</div>
+
+<h2>Spálení</h2>
+<p><b>BreezeMail &gt; Spálit vše</b> vás odhlásí ze všech účtů, zavře všechny karty a vymaže z paměti zprávy, obrázky a neuložená hesla. Zprávy na serveru, účty, kontakty, klíče API a stažené jazykové modely zůstanou.</p>
+
+<h2>Co se ukládá v tomto počítači</h2>
+<div class="defs">
+  <dl>
+    <dt>Nastavení</dt><dd>Hodnoty okna nastavení a velikost hlavního okna.</dd>
+    <dt>Účty</dt><dd>Jména, adresy a servery, šifrované pro váš účet Windows. Heslo se uloží, jen když zaškrtnete <b>Uložit heslo</b>; jinak se na něj BreezeMail ptá po každém spuštění. U Outlook.com uloží <b>Zůstat přihlášen</b> místo hesla klíč od Microsoftu.</dd>
+    <dt>Kontakty</dt><dd>Jména, adresy a typy, šifrované pro váš účet Windows.</dd>
+    <dt>Klíče API</dt><dd>Klíče pro Claude nebo ChatGPT, šifrované pro váš účet Windows.</dd>
+    <dt>Jazykové modely</dt><dd>Jen když nějaký stáhnete, v %LOCALAPPDATA%\BreezeMail\models. Neobsahují nic o vás; smažete je v nastavení.</dd>
+    <dt>Přílohy, které uložíte</dt><dd>Jen tam, kam je uložíte.</dd>
+    <dt>Přílohy, které otevřete</dt><dd>Dočasná kopie jen pro čtení v %LOCALAPPDATA%\BreezeMail\opened. Smaže se při ukončení BreezeMailu nebo když vše spálíte, případně při dalším spuštění, pokud ji jiný program ještě používá. Ten program si může zapamatovat název souboru nebo si ponechat vlastní kopii.</dd>
+  </dl>
+</div>
+<p>Vše kromě jazykových modelů a uložených nebo otevřených příloh je v registru pod <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. Odinstalace BreezeMailu tyto údaje i jazykové modely odstraní; instalace novější verze je zachová.</p>
+<div class="callout note">Samotný systém Windows může zapsat paměť do stránkovacího nebo hibernačního souboru. Chraňte je zapnutím BitLocker.</div>
+
+<h2>Nastavení</h2>
+<div class="defs">
+  <dl>
+    <dt>Spustit po přihlášení</dt><dd>Windows spustí BreezeMail po vašem přihlášení. Zůstane v oznamovací oblasti a kontroluje novou poštu; bez uloženého hesla otevře okno a zeptá se na ně.</dd>
+    <dt>Jazyk</dt><dd>Jazyk BreezeMailu. Dokud si nějaký nezvolíte, je to jazyk Windows.</dd>
+    <dt>Tmavý režim</dt><dd>Přepne BreezeMail na tmavé barvy.</dd>
+    <dt>Trasa</dt><dd><b>Přímo</b> se k serverům připojuje samo. <b>Tor Browser</b> a <b>Služba Tor</b> skrývají vaši adresu před poskytovatelem; Tor musí běžet. <b>Vlastní SOCKS5</b> používá vaši proxy.</dd>
+    <dt>Překladač DNS přes HTTPS</dt><dd>Vyhledává názvy serverů pro přímou trasu, aby je vaše síť neviděla.</dd>
+    <dt>Přísně jen TLS 1.3</dt><dd>Odmítá servery, které umějí jen TLS 1.2.</dd>
+    <dt>Blokovat všechny vzdálené obrázky</dt><dd>Nikdy nenačítá vzdálené obrázky, ani u důvěryhodných kontaktů.</dd>
+    <dt>Nová pošta</dt><dd>Minuty mezi dvěma kontrolami; 0 vypne automatickou kontrolu. Oznámení uvádějí jen účet, nikdy odesílatele ani předmět.</dd>
+    <dt>Označovat zprávy pomocí</dt><dd>Ve výchozím stavu vypnuto. <b>Model v tomto počítači</b> ponechá vaše zprávy zde (viz níže). <b>Claude</b> a <b>ChatGPT</b> vyžadují klíč API, který vytvoříte na platform.claude.com nebo platform.openai.com a tam ho i platíte; není to totéž co předplatné jejich aplikací. Menší modely stojí méně: vyberte si stisknutím <b>Načíst modely</b>.</dd>
+  </dl>
+</div>
+<p>Zámek vedle účtu ukazuje, jak je připojení šifrováno a jaký certifikát má server.</p>
+
+<h2>Štítky v tomto počítači</h2>
+<p>Jazykový model může označovat vaše zprávy, aniž by je kamkoli posílal. Je třeba ho jednou stáhnout.</p>
+<ol>
+  <li>Otevřete <b>Nastavení</b> a nastavte <b>Označovat zprávy pomocí</b> na <b>Model v tomto počítači</b>.</li>
+  <li>Zvolte model a stiskněte <b>Stáhnout</b>. Můžete stisknout <b>Zrušit</b> a později pokračovat tlačítkem <b>Pokračovat</b>.</li>
+  <li>Otevřete doručenou poštu. Nepřečtené zprávy nejprve ukazují <b>???</b> a pak jedna po druhé dostanou štítky.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>Qwen 3.5 2B</dt><dd>Menší a rychlejší: 2,0 GB ke stažení, 2,3 GB volné paměti, jedna až asi deset sekund na zprávu.</dd>
+    <dt>Gemma 4 E4B</dt><dd>Častěji správný, ale pomalejší: 5,2 GB ke stažení, 5,6 GB volné paměti, dvě až asi dvacet sekund na zprávu.</dd>
+    <dt>Ministral 3 3B</dt><dd>Správný častěji než Qwen, ale pomalejší: 3,7 GB ke stažení, 4,3 GB volné paměti, tři až asi třicet sekund na zprávu.</dd>
+    <dt>EuroLLM 1.7B</dt><dd>Rychlý, ale jeho štítky jsou většinou chybné a texty slabé: 1,8 GB ke stažení, 2,1 GB volné paměti, jedna až asi deset sekund na zprávu.</dd>
+    <dt>Granite 4.2 3B</dt><dd>Správný zhruba stejně často jako Qwen, ale pomalejší: 3,9 GB ke stažení, 4,2 GB volné paměti, tři až asi třicet sekund na zprávu.</dd>
+    <dt>Smazat</dt><dd>Odebere zvolený model z tohoto počítače.</dd>
+  </dl>
+</div>
+<div class="callout note">Model pochází z Hugging Face, který vidí vaši internetovou adresu a stahovaný model, ale nic o vašich zprávách. S grafickou kartou (Vulkan), která má dost volné paměti, běží model na ní a stačí mu zlomek těchto časů; jinak běží na procesoru. Procesor musí umět AVX2, jako většina procesorů od roku 2015.</div>
+
+<h2>Štítky od Claude nebo ChatGPT</h2>
+<div class="callout note">Když je zapnutý Claude nebo ChatGPT, odesílatel, předmět a až 2000 znaků nepřečtených zpráv opouštějí váš počítač a putují k Anthropic nebo OpenAI. Mají-li zprávy zůstat mezi vámi a poskytovatelem, zvolte model v tomto počítači nebo nechte štítky vypnuté.</div>
+
+<h2>Klávesnice</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+N</dt><dd>Nová zpráva</dd>
+    <dt>Ctrl+R, Ctrl+Shift+R</dt><dd>Odpovědět, odpovědět všem</dd>
+    <dt>Ctrl+L, Ctrl+Shift+L</dt><dd>Přeposlat, přeposlat originál</dd>
+    <dt>Ctrl+Enter</dt><dd>Odeslat</dd>
+    <dt>Ctrl+A</dt><dd>Vybere všechny zprávy v seznamu. Chcete-li zahrnout i starší, stiskněte nejprve <b>Zobrazit starší zprávy</b>. Ctrl nebo Shift s kliknutím vybere jen některé.</dd>
+    <dt>Del</dt><dd>Přesune zprávu nebo vybrané zprávy do koše; v koši je smaže natrvalo</dd>
+    <dt>Ctrl+Shift+G</dt><dd>Přidá zprávě nebo vybraným zprávám příznak, nebo ho odebere</dd>
+    <dt>F5</dt><dd>Zkontrolovat novou poštu</dd>
+    <dt>Ctrl+F</dt><dd>Hledat</dd>
+    <dt>Ctrl+Tab, Ctrl+W</dt><dd>Další karta, zavřít kartu</dd>
+    <dt>Ctrl++, Ctrl+-, Ctrl+0</dt><dd>Větší, menší, běžný text (také Ctrl a kolečko myši)</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Kontakty</dd>
+    <dt>Ctrl+Shift+Del</dt><dd>Spálit vše</dd>
+    <dt>Ctrl+, / F1</dt><dd>Nastavení, nápověda</dd>
+  </dl>
+</div>
+
+</body>
+</html>

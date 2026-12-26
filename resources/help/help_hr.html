@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>Pomoć za BreezeMail</title>
+</head>
+<body>
+
+<h2>Dobro došli u BreezeMail</h2>
+<p>BreezeMail je <b>privatan, lagan klijent za e-poštu</b>: <i style="color:{{accent}}">bestežinski u pokretu, nepokolebljiv u privatnosti</i>. Vašu poštu čita izravno kod davatelja, drži je samo u memoriji i nikad ne dopušta poruci da se javi pošiljatelju.</p>
+<div class="cards">
+  <div class="card"><h3>Poruke se ne pohranjuju</h3><p>Poruke, slike i rezultati pretraživanja nalaze se u memoriji. Kad se BreezeMail zatvori, nestaju s ovog računala; ostaju na poslužitelju vašeg davatelja.</p></div>
+  <div class="card"><h3>Samo sigurne veze</h3><p>Obavezan je TLS 1.2 ili noviji, a certifikati se uvijek provjeravaju. Bez šifriranja nije moguće nastaviti.</p></div>
+  <div class="card"><h3>Bez udaljenih slika</h3><p>Pošiljatelji udaljenim slikama vide kada i gdje čitate poruku. BreezeMail ih učitava samo kad to želite.</p></div>
+  <div class="card"><h3>Pratitelji uklonjeni</h3><p>Pikseli za praćenje i slike poznatih pratitelja nikad se ne učitavaju, ni za pouzdane pošiljatelje.</p></div>
+  <div class="card"><h3>Bezopasne poruke</h3><p>Skripte, obrasci, okviri i skriveni dijelovi odbacuju se prije prikaza poruke.</p></div>
+  <div class="card"><h3>Privatni DNS ili Tor</h3><p>Imena poslužitelja traže se putem DNS-a preko HTTPS-a ili sve ide kroz Tor.</p></div>
+</div>
+
+<h2>Prvi koraci</h2>
+<p>Pri pokretanju BreezeMail dvije sekunde prikazuje uvod, stavlja svoju ikonu u <b>područje obavijesti</b> (pokraj sata) i otvara svoj prozor.</p>
+<ol>
+  <li>Pritisnite <b>Dodaj račun</b> i odaberite davatelja e-pošte: Gmail, iCloud Mail, QQ Mail i Yahoo Mail već su postavljeni. Za svakog drugog samo upišite svoju adresu.</li>
+  <li>Upišite ime, adresu e-pošte i lozinku. Ako vaš davatelj traži lozinku za aplikacije, BreezeMail objašnjava kako je dobiti i otvara stranicu za to.</li>
+  <li>Kod drugog davatelja provjerite poslužitelje. BreezeMail predlaže uobičajena imena, a da nikoga ne pita; prava su navedena na stranicama pomoći davatelja.</li>
+  <li>Pritisnite <b>Dodaj</b>. Mape se pojavljuju lijevo i otvara se ulazna pošta.</li>
+</ol>
+<div class="callout note">Gmail, iCloud, Yahoo, AOL i Fastmail traže <b>lozinku za aplikacije</b>, a QQ Mail <b>autorizacijski kôd</b>. Izradite ga u postavkama tamošnjeg računa i koristite umjesto uobičajene lozinke.</div>
+<div class="callout note">Za <b>Outlook.com i Hotmail</b> prijavljujete se preglednikom i BreezeMail nikad ne vidi vašu lozinku. Najprije uključite IMAP u Outlook.com pod Postavke &gt; Pošta &gt; Prosljeđivanje i IMAP. Preglednik ne koristi BreezeMailovu rutu kroz Tor ili proxy.</div>
+<div class="callout tip">Zatvaranje prozora ne zaustavlja BreezeMail; on i dalje provjerava novu poštu iz područja obavijesti. Broj na ikoni pokazuje koliko je nepročitanih poruka u ulaznoj pošti, a nova pošta ondje se najavljuje dvije sekunde. Za izlaz upotrijebite <b>BreezeMail &gt; Izlaz</b>.</div>
+
+<h2>Čitanje pošte</h2>
+<div class="defs">
+  <dl>
+    <dt>Otvaranje poruke</dt><dd>Kliknite je da je pročitate desno ili je dvokliknite da je otvorite u vlastitoj kartici.</dd>
+    <dt>Pošiljatelj</dt><dd>Adresa je uvijek prikazana uz ime jer je imena lako krivotvoriti. Krivotvoriti se mogu i adrese, zato budite oprezni s neočekivanim porukama.</dd>
+    <dt>Udaljene slike</dt><dd><b>Učitaj jednom</b> učitava slike ove poruke. <b>Vjeruj pošiljatelju</b> dodaje pošiljatelja u kontakte i uvijek učitava slike njegovih poruka.</dd>
+    <dt>Imena na popisu</dt><dd>Popis prikazuje ime pošiljatelja, a u mapi poslane pošte „Za:” i primatelja. Kad netko ima isto ime kao vi, na primjer vaša druga adresa, prikazuje se i adresa.</dd>
+    <dt>Bilteni</dt><dd>Izgledaju jednostavnije nego u pregledniku jer ga BreezeMail ne sadrži. Vrlo dugima za otvaranje može trebati trenutak.</dd>
+    <dt>Poveznice</dt><dd>Pokažite na poveznicu da vidite njezinu adresu na dnu prozora. Klik najprije pokazuje na koje web-mjesto vodi. Poveznice na http stranice mijenjaju se u https, a kodovi za praćenje uklanjaju se.</dd>
+    <dt>Privici</dt><dd>Kliknite privitak da ga spremite. Datoteke PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI i MKV BreezeMail nudi i otvoriti programom koji Windows za njih upotrebljava. Windows saznaje da datoteka dolazi s interneta, pa vas upozorava prije pokretanja opasne datoteke. BreezeMail nikad ne otvara datoteku bez pitanja.</dd>
+    <dt>Zastavica</dt><dd>Zastavica iznad poruke označava je da je ponovno nađete na popisu. Desnom tipkom kliknite popis da zastavicu dodate poruci ili svim odabranim porukama. Zastavicu čuva vaš davatelj, pa je prikazuju i vaši drugi programi za poštu (neki je zovu zvjezdica).</dd>
+    <dt>Oznake</dt><dd>Kad ih uključite u postavkama, nepročitane poruke među 50 najnovijih u ulaznoj pošti označavaju se s <b>ODGOVORI</b> (žuto: čeka odgovor), <b>OK</b> (zeleno: poruka kojoj odgovor ne treba), <b>ARHIVIRAJ</b> (plavo: rutinska pošta) ili <b>NEŽELJENO</b> (crveno: možda neželjena pošta). <b>???</b> (crno, u tamnom načinu bijelo) znači da poruka još nije provjerena. Poruka je <b>OK</b> osim ako je model dovoljno siguran u nešto drugo. Oznake nestaju kad se BreezeMail zatvori; drugi programi za poštu ih ne vide. Oznaka je nagađanje i može biti pogrešna. Ništa se ne premješta niti briše.</dd>
+    <dt>Izbriši</dt><dd>Premješta poruku u smeće. U smeću se poruka nakon pitanja trajno briše.</dd>
+    <dt>Traži</dt><dd>Upišite tekst u polje na vrhu i pritisnite Enter. Poslužitelj vašeg davatelja pretražuje prikazanu mapu; Escape ponovno prikazuje sve poruke.</dd>
+  </dl>
+</div>
+
+<h2>Pisanje pošte</h2>
+<p>Pritisnite <b>Nova poruka</b> ili odgovorite na poruku strelicama iznad nje. Svaka poruka koju pišete dobiva vlastitu karticu. Poruke se šalju kao običan tekst, koji može pročitati svaki program i u kojem se ništa ne može sakriti.</p>
+<div class="defs">
+  <dl>
+    <dt>Primatelji</dt><dd>Adrese odvojite zarezima. Kontakti se predlažu dok pišete; pritisnite Enter da odaberete jedan.</dd>
+    <dt>Proslijedi izvornik</dt><dd>Gumb pokraj <b>Proslijedi</b> (omotnica s kvadratom) započinje poruku s istim predmetom, tekstom i privicima, ali bez „Fwd:” i bez izvornog pošiljatelja, datuma i primatelja, kao novu vašu poruku.</dd>
+    <dt>Prvi tekst jezičnog modela</dt><dd>Kada je u postavkama postavljen jezični model (kod oznaka), BreezeMail pri odgovoru, odgovoru svima i prosljeđivanju pita treba li on napisati prvi tekst: za obitelj, prijatelja, kolegu, poznanika ili službeni. Vrsta kontakta već je odabrana. S modelom na ovom računalu poruka ostaje ovdje; Claude i ChatGPT dobivaju ime pošiljatelja, predmet i do 4000 znakova. Provjerite tekst jer može biti pogrešan ili izmišljen; ništa se ne šalje dok ne pritisnete <b>Pošalji</b>. Gemma 4 E4B piše mnogo bolje od modela Qwen 3.5 2B.</dd>
+    <dt>Skrivena kopija</dt><dd>Ovi primatelji dobivaju poruku, ali ih nitko drugi ne vidi.</dd>
+    <dt>Privici</dt><dd>Pritisnite <b>Priloži</b> ili ispustite datoteke na prozor (do 50 MB svaka; mnogi davatelji dopuštaju manje).</dd>
+    <dt>Skeniraj</dt><dd>Ako računalo ima skener, <b>Skeniraj</b> pokraj <b>Priloži</b> skenira jednu ili više stranica (A4) i prilaže ih kao jedan PDF dokument. BreezeMail drži stranice samo u memoriji; softver vašeg skenera može raditi drukčije.</dd>
+    <dt>Kopiraj</dt><dd>Kopija svake poslane poruke sprema se u mapu poslane pošte vašeg davatelja.</dd>
+  </dl>
+</div>
+<div class="callout note">BreezeMail ne čuva skice. Pita prije nego što zatvori karticu s neposlanom porukom.</div>
+<div class="callout ok">Vaše poruke ne otkrivaju ništa o vašem računalu: ni ime programa, ni ime računala, ni vremensku zonu.</div>
+
+<h2>Kontakti i povjerenje</h2>
+<p>Otvorite <b>Kontakti</b> da dodate, promijenite ili uklonite osobe. Kontakti su šifrirani za vaš Windows račun. Za svaki kontakt odaberite vrstu: član obitelji, prijatelj, kolega, poznanik, službena osoba ili ostalo.</p>
+<div class="trust" level="high"><b>Pouzdan kontakt</b>: udaljene slike njegovih poruka učitavaju se bez pitanja. Pratitelji su i dalje blokirani.</div>
+<div class="trust" level="medium"><b>Ostali kontakti</b>: njihove se adrese predlažu dok pišete. Udaljene slike učitavaju se samo na vaš zahtjev.</div>
+<div class="trust" level="low"><b>Svi drugi</b>: udaljene slike učitavaju se samo na vaš zahtjev.</div>
+
+<h2>Spaljivanje</h2>
+<p><b>BreezeMail &gt; Spali sve</b> odjavljuje sve račune, zatvara sve kartice te iz memorije briše poruke, slike i nespremljene lozinke. Poruke na poslužitelju, računi, kontakti, API ključevi i preuzeti jezični modeli ostaju.</p>
+
+<h2>Što se sprema na ovom računalu</h2>
+<div class="defs">
+  <dl>
+    <dt>Postavke</dt><dd>Vrijednosti prozora s postavkama i veličina glavnog prozora.</dd>
+    <dt>Računi</dt><dd>Imena, adrese i poslužitelji, šifrirani za vaš Windows račun. Lozinka se sprema samo ako označite <b>Spremi lozinku</b>; inače je BreezeMail traži nakon svakog pokretanja. Za Outlook.com, <b>Ostani prijavljen</b> umjesto lozinke sprema Microsoftov ključ.</dd>
+    <dt>Kontakti</dt><dd>Imena, adrese i vrste, šifrirani za vaš Windows račun.</dd>
+    <dt>API ključevi</dt><dd>Ključevi za Claude ili ChatGPT, šifrirani za vaš Windows račun.</dd>
+    <dt>Jezični modeli</dt><dd>Samo kad neki preuzmete, u %LOCALAPPDATA%\BreezeMail\models. Ne sadrže ništa o vama; izbrišite ih u postavkama.</dd>
+    <dt>Privici koje spremite</dt><dd>Samo ondje gdje ih spremite.</dd>
+    <dt>Privici koje otvorite</dt><dd>Privremena kopija samo za čitanje u %LOCALAPPDATA%\BreezeMail\opened. Briše se pri izlasku iz BreezeMaila ili kada sve spalite, ili pri sljedećem pokretanju ako je drugi program još upotrebljava. Taj program može zapamtiti naziv datoteke ili zadržati vlastitu kopiju.</dd>
+  </dl>
+</div>
+<p>Sve osim jezičnih modela i spremljenih ili otvorenih privitaka nalazi se u registru pod <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. Deinstalacija BreezeMaila uklanja to i jezične modele; instalacija novije verzije ih zadržava.</p>
+<div class="callout note">Sâm Windows može zapisati memoriju u datoteku za straničenje ili hibernaciju. Uključite BitLocker da ih zaštitite.</div>
+
+<h2>Postavke</h2>
+<div class="defs">
+  <dl>
+    <dt>Pokreni pri prijavi</dt><dd>Windows pokreće BreezeMail kad se prijavite. Ostaje u području obavijesti i provjerava novu poštu; bez spremljene lozinke otvara prozor da je zatraži.</dd>
+    <dt>Jezik</dt><dd>Jezik BreezeMaila. Dok ga ne odaberete, to je jezik sustava Windows.</dd>
+    <dt>Tamni način</dt><dd>Prebacuje BreezeMail na tamne boje.</dd>
+    <dt>Ruta</dt><dd><b>Izravno</b> se samo povezuje s poslužiteljima. <b>Tor Browser</b> i <b>Usluga Tor</b> skrivaju vašu adresu od davatelja; Tor mora raditi. <b>Vlastiti SOCKS5</b> koristi vaš proxy.</dd>
+    <dt>Razrješivač za DNS preko HTTPS-a</dt><dd>Traži imena poslužitelja za izravnu rutu, tako da ih vaša mreža ne vidi.</dd>
+    <dt>Strogo samo TLS 1.3</dt><dd>Odbija poslužitelje koji znaju samo TLS 1.2.</dd>
+    <dt>Blokiraj sve udaljene slike</dt><dd>Nikad ne učitava udaljene slike, ni za pouzdane kontakte.</dd>
+    <dt>Nova pošta</dt><dd>Minute između dviju provjera; 0 isključuje automatsku provjeru. Obavijesti navode samo račun, nikad pošiljatelja ni predmet.</dd>
+    <dt>Označi poruke pomoću</dt><dd>Zadano isključeno. <b>Model na ovom računalu</b> zadržava vaše poruke ovdje (vidi dolje). <b>Claude</b> i <b>ChatGPT</b> trebaju API ključ, koji izrađujete na platform.claude.com ili platform.openai.com i ondje plaćate; to nije isto što i pretplata na njihove aplikacije. Manji modeli su jeftiniji: pritisnite <b>Učitaj modele</b> da odaberete neki.</dd>
+  </dl>
+</div>
+<p>Lokot pokraj računa pokazuje kako je veza šifrirana i koji certifikat ima poslužitelj.</p>
+
+<h2>Oznake na ovom računalu</h2>
+<p>Jezični model može označavati vaše poruke, a da ih nikamo ne šalje. Treba ga jednom preuzeti.</p>
+<ol>
+  <li>Otvorite <b>Postavke</b> i postavite <b>Označi poruke pomoću</b> na <b>Model na ovom računalu</b>.</li>
+  <li>Odaberite model i pritisnite <b>Preuzmi</b>. Možete pritisnuti <b>Odustani</b> i kasnije nastaviti pomoću <b>Nastavi</b>.</li>
+  <li>Otvorite ulaznu poštu. Nepročitane poruke najprije pokazuju <b>???</b>, a zatim jedna za drugom dobivaju oznake.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>Qwen 3.5 2B</dt><dd>Manji i brži: 2,0 GB za preuzimanje, 2,3 GB slobodne memorije, od jedne do otprilike deset sekundi po poruci.</dd>
+    <dt>Gemma 4 E4B</dt><dd>Češće točan, ali sporiji: 5,2 GB za preuzimanje, 5,6 GB slobodne memorije, od dvije do otprilike dvadeset sekundi po poruci.</dd>
+    <dt>Ministral 3 3B</dt><dd>Češće točan od Qwena, ali sporiji: 3,7 GB za preuzimanje, 4,3 GB slobodne memorije, od tri do otprilike trideset sekundi po poruci.</dd>
+    <dt>EuroLLM 1.7B</dt><dd>Brz, ali su mu oznake uglavnom pogrešne, a tekstovi slabi: 1,8 GB za preuzimanje, 2,1 GB slobodne memorije, od jedne do otprilike deset sekundi po poruci.</dd>
+    <dt>Granite 4.2 3B</dt><dd>Točan otprilike jednako često kao Qwen, ali sporiji: 3,9 GB za preuzimanje, 4,2 GB slobodne memorije, od tri do otprilike trideset sekundi po poruci.</dd>
+    <dt>Izbriši</dt><dd>Uklanja odabrani model s ovog računala.</dd>
+  </dl>
+</div>
+<div class="callout note">Model dolazi s Hugging Face, koji vidi vašu internetsku adresu i koji model preuzimate, ali ništa o vašim porukama. Uz grafičku karticu (Vulkan) s dovoljno slobodne memorije model radi na njoj i treba mu samo djelić tih vremena; inače radi na procesoru. Procesor mora poznavati AVX2, kao većina procesora od 2015.</div>
+
+<h2>Oznake pomoću Claudea ili ChatGPT-a</h2>
+<div class="callout note">Kad je uključen Claude ili ChatGPT, pošiljatelj, predmet i do 2000 znakova nepročitanih poruka napuštaju vaše računalo i odlaze tvrtki Anthropic ili OpenAI. Odaberite model na ovom računalu ili ostavite oznake isključene ako vaše poruke moraju ostati između vas i vašeg davatelja.</div>
+
+<h2>Tipkovnica</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+N</dt><dd>Nova poruka</dd>
+    <dt>Ctrl+R, Ctrl+Shift+R</dt><dd>Odgovori, odgovori svima</dd>
+    <dt>Ctrl+L, Ctrl+Shift+L</dt><dd>Proslijedi, proslijedi izvornik</dd>
+    <dt>Ctrl+Enter</dt><dd>Pošalji</dd>
+    <dt>Ctrl+A</dt><dd>Odabire sve poruke na popisu. Najprije pritisnite <b>Prikaži starije poruke</b> da uključite i njih. Ctrl ili Shift i klik odabiru neke od njih.</dd>
+    <dt>Del</dt><dd>Premješta poruku ili odabrane poruke u smeće; u smeću ih trajno briše</dd>
+    <dt>Ctrl+Shift+G</dt><dd>Stavlja zastavicu na poruku ili odabrane poruke ili je uklanja</dd>
+    <dt>F5</dt><dd>Provjeri novu poštu</dd>
+    <dt>Ctrl+F</dt><dd>Traži</dd>
+    <dt>Ctrl+Tab, Ctrl+W</dt><dd>Sljedeća kartica, zatvori karticu</dd>
+    <dt>Ctrl++, Ctrl+-, Ctrl+0</dt><dd>Veći, manji, uobičajeni tekst (i Ctrl s kotačićem miša)</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Kontakti</dd>
+    <dt>Ctrl+Shift+Del</dt><dd>Spali sve</dd>
+    <dt>Ctrl+, / F1</dt><dd>Postavke, pomoć</dd>
+  </dl>
+</div>
+
+</body>
+</html>

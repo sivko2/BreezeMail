@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>BreezeMail-Hilfe</title>
+</head>
+<body>
+
+<h2>Willkommen bei BreezeMail</h2>
+<p>BreezeMail ist ein <b>privates, leichtgewichtiges E-Mail-Programm</b>: <i style="color:{{accent}}">schwerelos in Bewegung, kompromisslos privat</i>. Es liest Ihre E-Mails direkt bei Ihrem Anbieter, hält sie nur im Arbeitsspeicher und lässt keine E-Mail nach Hause telefonieren.</p>
+<div class="cards">
+  <div class="card"><h3>E-Mails werden nicht gespeichert</h3><p>E-Mails, Bilder und Suchergebnisse liegen im Arbeitsspeicher. Wenn BreezeMail beendet wird, sind sie von diesem Computer verschwunden; auf dem Server Ihres Anbieters bleiben sie.</p></div>
+  <div class="card"><h3>Nur sichere Verbindungen</h3><p>TLS 1.2 oder neuer ist Pflicht, und Zertifikate werden immer geprüft. Ohne Verschlüsselung geht es nicht weiter.</p></div>
+  <div class="card"><h3>Keine externen Bilder</h3><p>Absender nutzen externe Bilder, um zu sehen, wann und wo Sie eine E-Mail lesen. BreezeMail lädt sie nur, wenn Sie es wollen.</p></div>
+  <div class="card"><h3>Tracker entfernt</h3><p>Zählpixel und Bilder bekannter Tracker werden nie geladen, auch nicht bei vertrauenswürdigen Absendern.</p></div>
+  <div class="card"><h3>Harmlose E-Mails</h3><p>Skripte, Formulare, Frames und versteckte Teile werden entfernt, bevor eine E-Mail angezeigt wird.</p></div>
+  <div class="card"><h3>Privates DNS oder Tor</h3><p>Servernamen werden per DNS über HTTPS aufgelöst, oder alles läuft über Tor.</p></div>
+</div>
+
+<h2>Erste Schritte</h2>
+<p>Beim Start zeigt BreezeMail zwei Sekunden lang sein Startbild, legt sein Symbol in den <b>Infobereich</b> (neben der Uhr) und öffnet sein Fenster.</p>
+<ol>
+  <li>Drücken Sie auf <b>Konto hinzufügen</b> und wählen Sie Ihren E-Mail-Anbieter: Gmail, iCloud Mail, QQ Mail und Yahoo Mail sind bereits eingerichtet. Bei allen anderen geben Sie einfach Ihre Adresse ein.</li>
+  <li>Geben Sie Name, E-Mail-Adresse und Passwort ein. Verlangt Ihr Anbieter ein App-Passwort, erklärt BreezeMail, wie Sie es bekommen, und öffnet die Seite dafür.</li>
+  <li>Prüfen Sie bei einem anderen Anbieter die Server. BreezeMail schlägt die üblichen Namen vor, ohne jemanden zu fragen; die richtigen stehen auf den Hilfeseiten Ihres Anbieters.</li>
+  <li>Drücken Sie auf <b>Hinzufügen</b>. Links erscheinen die Ordner, und der Posteingang wird geöffnet.</li>
+</ol>
+<div class="callout note">Gmail, iCloud, Yahoo, AOL und Fastmail verlangen ein <b>App-Passwort</b>, QQ Mail einen <b>Autorisierungscode</b>. Erstellen Sie ihn dort in den Einstellungen Ihres Kontos und verwenden Sie ihn anstelle Ihres normalen Passworts.</div>
+<div class="callout note">Bei <b>Outlook.com und Hotmail</b> melden Sie sich mit Ihrem Browser an, und BreezeMail sieht Ihr Passwort nie. Aktivieren Sie zuerst IMAP in Outlook.com unter Einstellungen &gt; E-Mail &gt; Weiterleitung und IMAP. Der Browser nutzt nicht die Tor- oder Proxy-Route von BreezeMail.</div>
+<div class="callout tip">Das Schließen des Fensters beendet BreezeMail nicht; es sucht im Infobereich weiter nach neuen E-Mails. Die Zahl auf dem Symbol zählt die ungelesenen E-Mails in Ihren Posteingängen, und neue E-Mails werden dort zwei Sekunden lang gemeldet. Zum Beenden wählen Sie <b>BreezeMail &gt; Beenden</b>.</div>
+
+<h2>E-Mails lesen</h2>
+<div class="defs">
+  <dl>
+    <dt>Eine E-Mail öffnen</dt><dd>Klicken Sie sie an, um sie rechts zu lesen, oder doppelklicken Sie, um sie in einem eigenen Tab zu öffnen.</dd>
+    <dt>Absender</dt><dd>Die Adresse steht immer neben dem Namen, weil Namen leicht zu fälschen sind. Auch Adressen können gefälscht sein; seien Sie bei unerwarteten E-Mails vorsichtig.</dd>
+    <dt>Externe Bilder</dt><dd><b>Einmal laden</b> lädt die Bilder dieser E-Mail. <b>Absender vertrauen</b> nimmt den Absender in Ihre Kontakte auf und lädt die Bilder seiner E-Mails immer.</dd>
+    <dt>Namen in der Liste</dt><dd>Die Liste zeigt den Namen des Absenders und im Ordner der gesendeten E-Mails „An:“ und den Empfänger. Heißt jemand wie Sie, zum Beispiel Ihre andere Adresse, wird auch die Adresse angezeigt.</dd>
+    <dt>Newsletter</dt><dd>Sie sehen einfacher aus als in einem Browser, weil BreezeMail keinen enthält. Bei sehr langen kann das Öffnen einen Moment dauern.</dd>
+    <dt>Links</dt><dd>Zeigen Sie auf einen Link, um seine Adresse unten im Fenster zu sehen. Ein Klick zeigt zuerst, zu welcher Website er führt. Links zu http-Seiten werden in https geändert und Tracking-Codes entfernt.</dd>
+    <dt>Anhänge</dt><dd>Klicken Sie einen an, um ihn zu speichern. Dateien der Typen PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI und MKV kann BreezeMail auf Wunsch auch mit dem Programm öffnen, das Windows dafür verwendet. Windows erfährt, dass die Datei aus dem Internet kommt, und warnt Sie daher, bevor eine gefährliche Datei ausgeführt wird. BreezeMail öffnet nie eine Datei, ohne zu fragen.</dd>
+    <dt>Kennzeichnen</dt><dd>Die Flagge über einer E-Mail kennzeichnet sie, damit Sie sie in der Liste wiederfinden. Mit einem Rechtsklick auf die Liste kennzeichnen Sie eine E-Mail oder alle ausgewählten. Die Kennzeichnung liegt bei Ihrem Anbieter, daher zeigen auch andere E-Mail-Programme sie an (manche nennen sie Stern).</dd>
+    <dt>Markierungen</dt><dd>Wenn Sie sie in den Einstellungen einschalten, werden ungelesene E-Mails unter den neuesten 50 des Posteingangs markiert: <b>ANTWORTEN</b> (gelb: erwartet eine Antwort), <b>OK</b> (grün: eine Nachricht, die keine braucht), <b>ARCHIV</b> (blau: Routinepost) oder <b>SPAM</b> (rot: möglicher Spam). <b>???</b> (schwarz, im dunklen Modus weiß) bedeutet, dass die E-Mail noch nicht geprüft wurde. Eine E-Mail ist <b>OK</b>, solange das Modell nicht sicher genug etwas anderes vermutet. Die Markierungen verschwinden, wenn BreezeMail beendet wird; andere E-Mail-Programme sehen sie nicht. Eine Markierung ist eine Vermutung und kann falsch sein. Nichts wird verschoben oder gelöscht.</dd>
+    <dt>Löschen</dt><dd>Verschiebt eine E-Mail in den Papierkorb. Im Papierkorb wird sie nach einer Rückfrage endgültig gelöscht.</dd>
+    <dt>Suchen</dt><dd>Tippen Sie in das Feld oben und drücken Sie die Eingabetaste. Der Server Ihres Anbieters durchsucht den angezeigten Ordner; Escape zeigt wieder alle E-Mails.</dd>
+  </dl>
+</div>
+
+<h2>E-Mails schreiben</h2>
+<p>Drücken Sie auf <b>Neue Nachricht</b> oder beantworten Sie eine E-Mail mit den Pfeilen darüber. Jede E-Mail, die Sie schreiben, erhält einen eigenen Tab. E-Mails werden als reiner Text gesendet, den jedes Programm lesen kann und in dem sich nichts verstecken lässt.</p>
+<div class="defs">
+  <dl>
+    <dt>Empfänger</dt><dd>Trennen Sie Adressen mit Kommas. Beim Tippen werden Kontakte vorgeschlagen; mit der Eingabetaste übernehmen Sie einen.</dd>
+    <dt>Original weiterleiten</dt><dd>Die Schaltfläche neben <b>Weiterleiten</b> (Umschlag mit einem Quadrat) beginnt eine E-Mail mit demselben Betreff, Text und denselben Anhängen, aber ohne „Fwd:“ und ohne ursprünglichen Absender, Datum und Empfänger, wie eine neue E-Mail von Ihnen.</dd>
+    <dt>Erster Text vom Sprachmodell</dt><dd>Wenn in den Einstellungen ein Sprachmodell eingerichtet ist (bei den Etiketten), fragt BreezeMail beim Antworten, beim Antworten an alle und beim Weiterleiten, ob es einen ersten Text schreiben soll: für Familie, Freunde, Kollegen, Bekannte oder förmlich. Die Art des Kontakts ist schon ausgewählt. Mit einem Modell auf diesem Computer bleibt die E-Mail hier; Claude und ChatGPT erhalten den Namen des Absenders, den Betreff und bis zu 4000 Zeichen. Prüfen Sie den Text, denn er kann falsch oder erfunden sein; nichts wird gesendet, bevor Sie auf <b>Senden</b> drücken. Gemma 4 E4B schreibt viel besser als Qwen 3.5 2B.</dd>
+    <dt>Bcc</dt><dd>Diese Empfänger erhalten die E-Mail, aber niemand sonst sieht sie.</dd>
+    <dt>Anhänge</dt><dd>Drücken Sie auf <b>Anhängen</b> oder ziehen Sie Dateien auf das Fenster (bis zu je 50 MB; viele Anbieter erlauben weniger).</dd>
+    <dt>Scannen</dt><dd>Hat Ihr Computer einen Scanner, scannt <b>Scannen</b> neben <b>Anhängen</b> eine oder mehrere Seiten (A4) und hängt sie als ein PDF-Dokument an. BreezeMail hält die Seiten nur im Arbeitsspeicher; die Software Ihres Scanners arbeitet möglicherweise anders.</dd>
+    <dt>Kopieren</dt><dd>Eine Kopie jeder gesendeten E-Mail wird im Ordner der gesendeten E-Mails bei Ihrem Anbieter gespeichert.</dd>
+  </dl>
+</div>
+<div class="callout note">BreezeMail bewahrt keine Entwürfe auf. Es fragt nach, bevor ein Tab mit einer nicht gesendeten E-Mail geschlossen wird.</div>
+<div class="callout ok">Ihre E-Mails verraten nichts über Ihren Computer: keinen Programmnamen, keinen Computernamen, keine Zeitzone.</div>
+
+<h2>Kontakte und Vertrauen</h2>
+<p>Öffnen Sie <b>Kontakte</b>, um Personen hinzuzufügen, zu ändern und zu entfernen. Kontakte sind für Ihr Windows-Konto verschlüsselt. Wählen Sie für jeden Kontakt eine Art: Familienmitglied, Freund/in, Kollege/Kollegin, Bekannte/r, offizieller Kontakt oder Sonstige.</p>
+<div class="trust" level="high"><b>Vertrauenswürdiger Kontakt</b>: Externe Bilder seiner E-Mails werden ohne Nachfrage geladen. Tracker werden trotzdem blockiert.</div>
+<div class="trust" level="medium"><b>Andere Kontakte</b>: Ihre Adressen werden beim Tippen vorgeschlagen. Externe Bilder werden nur auf Ihren Wunsch geladen.</div>
+<div class="trust" level="low"><b>Alle anderen</b>: Externe Bilder werden nur auf Ihren Wunsch geladen.</div>
+
+<h2>Verbrennen</h2>
+<p><b>BreezeMail &gt; Alles verbrennen</b> meldet alle Konten ab, schließt alle Tabs und löscht E-Mails, Bilder und nicht gespeicherte Passwörter aus dem Speicher. Ihre E-Mails auf dem Server, Ihre Konten, Kontakte, API-Schlüssel und heruntergeladenen Sprachmodelle bleiben erhalten.</p>
+
+<h2>Was auf diesem Computer gespeichert wird</h2>
+<div class="defs">
+  <dl>
+    <dt>Einstellungen</dt><dd>Die Werte des Einstellungsfensters und die Größe des Hauptfensters.</dd>
+    <dt>Konten</dt><dd>Namen, Adressen und Server, verschlüsselt für Ihr Windows-Konto. Das Passwort wird nur gespeichert, wenn Sie <b>Passwort speichern</b> ankreuzen; sonst fragt BreezeMail nach jedem Start danach. Bei Outlook.com speichert <b>Angemeldet bleiben</b> einen Schlüssel von Microsoft statt eines Passworts.</dd>
+    <dt>Kontakte</dt><dd>Namen, Adressen und Arten, verschlüsselt für Ihr Windows-Konto.</dd>
+    <dt>API-Schlüssel</dt><dd>Schlüssel für Claude oder ChatGPT, verschlüsselt für Ihr Windows-Konto.</dd>
+    <dt>Sprachmodelle</dt><dd>Nur wenn Sie eines herunterladen, in %LOCALAPPDATA%\BreezeMail\models. Sie enthalten nichts über Sie; löschen können Sie sie in den Einstellungen.</dd>
+    <dt>Anhänge, die Sie speichern</dt><dd>Nur dort, wo Sie sie speichern.</dd>
+    <dt>Anhänge, die Sie öffnen</dt><dd>Eine vorübergehende, schreibgeschützte Kopie in %LOCALAPPDATA%\BreezeMail\opened. Sie wird gelöscht, wenn BreezeMail beendet wird oder Sie alles verbrennen, oder beim nächsten Start, falls ein anderes Programm sie noch verwendet. Dieses Programm kann sich den Dateinamen merken oder eine eigene Kopie behalten.</dd>
+  </dl>
+</div>
+<p>Alles außer Sprachmodellen und gespeicherten oder geöffneten Anhängen steht in der Registrierung unter <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. Beim Deinstallieren von BreezeMail werden diese Daten und die Sprachmodelle entfernt; beim Installieren einer neueren Version bleiben sie erhalten.</p>
+<div class="callout note">Windows selbst kann Arbeitsspeicher in seine Auslagerungsdatei oder Ruhezustandsdatei schreiben. Schalten Sie BitLocker ein, um diese zu schützen.</div>
+
+<h2>Einstellungen</h2>
+<div class="defs">
+  <dl>
+    <dt>Bei der Anmeldung starten</dt><dd>Windows startet BreezeMail, wenn Sie sich anmelden. Es bleibt im Infobereich und sucht nach neuen E-Mails; ohne gespeichertes Passwort öffnet es sein Fenster, um danach zu fragen.</dd>
+    <dt>Sprache</dt><dd>Die Sprache von BreezeMail. Bis Sie eine wählen, ist es die Sprache von Windows.</dd>
+    <dt>Dunkler Modus</dt><dd>Stellt BreezeMail auf dunkle Farben um.</dd>
+    <dt>Route</dt><dd><b>Direkt</b> verbindet sich selbst mit den Servern. <b>Tor Browser</b> und <b>Tor-Dienst</b> verbergen Ihre Adresse vor Ihrem Anbieter; Tor muss laufen. <b>Eigener SOCKS5</b> verwendet Ihren eigenen Proxy.</dd>
+    <dt>Resolver für DNS über HTTPS</dt><dd>Löst Servernamen für die direkte Route auf, sodass Ihr Netzwerk sie nicht sieht.</dd>
+    <dt>Strikt nur TLS 1.3</dt><dd>Lehnt Server ab, die nur TLS 1.2 sprechen.</dd>
+    <dt>Alle externen Bilder blockieren</dt><dd>Lädt nie externe Bilder, auch nicht bei vertrauenswürdigen Kontakten.</dd>
+    <dt>Neue E-Mail</dt><dd>Minuten zwischen zwei Prüfungen; 0 schaltet die automatische Prüfung aus. Benachrichtigungen nennen nur das Konto, nie Absender oder Betreff.</dd>
+    <dt>E-Mails markieren mit</dt><dd>Standardmäßig aus. <b>Ein Modell auf diesem Computer</b> behält Ihre E-Mails hier (siehe unten). <b>Claude</b> und <b>ChatGPT</b> brauchen einen API-Schlüssel, den Sie auf platform.claude.com oder platform.openai.com erstellen und dort bezahlen; das ist nicht dasselbe wie ein Abonnement ihrer Apps. Kleinere Modelle kosten weniger: Drücken Sie auf <b>Modelle laden</b>, um eines zu wählen.</dd>
+  </dl>
+</div>
+<p>Das Schloss neben einem Konto zeigt, wie die Verbindung verschlüsselt ist und welches Zertifikat der Server hat.</p>
+
+<h2>Markierungen auf diesem Computer</h2>
+<p>Ein Sprachmodell kann Ihre E-Mails markieren, ohne sie irgendwohin zu senden. Es muss einmal heruntergeladen werden.</p>
+<ol>
+  <li>Öffnen Sie <b>Einstellungen</b> und stellen Sie <b>E-Mails markieren mit</b> auf <b>Ein Modell auf diesem Computer</b>.</li>
+  <li>Wählen Sie ein Modell und drücken Sie auf <b>Herunterladen</b>. Sie können auf <b>Abbrechen</b> drücken und später mit <b>Fortsetzen</b> weitermachen.</li>
+  <li>Öffnen Sie einen Posteingang. Ungelesene E-Mails zeigen zuerst <b>???</b> und erhalten dann nacheinander ihre Markierungen.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>Qwen 3.5 2B</dt><dd>Kleiner und schneller: 2,0 GB Download, 2,3 GB freier Arbeitsspeicher, eine bis etwa zehn Sekunden pro E-Mail.</dd>
+    <dt>Gemma 4 E4B</dt><dd>Öfter richtig, aber langsamer: 5,2 GB Download, 5,6 GB freier Arbeitsspeicher, zwei bis etwa zwanzig Sekunden pro E-Mail.</dd>
+    <dt>Ministral 3 3B</dt><dd>Öfter richtig als Qwen, aber langsamer: 3,7 GB Download, 4,3 GB freier Arbeitsspeicher, drei bis etwa dreißig Sekunden pro E-Mail.</dd>
+    <dt>EuroLLM 1.7B</dt><dd>Schnell, aber seine Etiketten sind meist falsch und seine Texte schwach: 1,8 GB Download, 2,1 GB freier Arbeitsspeicher, eine bis etwa zehn Sekunden pro E-Mail.</dd>
+    <dt>Granite 4.2 3B</dt><dd>Etwa so oft richtig wie Qwen, aber langsamer: 3,9 GB Download, 4,2 GB freier Arbeitsspeicher, drei bis etwa dreißig Sekunden pro E-Mail.</dd>
+    <dt>Löschen</dt><dd>Entfernt das gewählte Modell von diesem Computer.</dd>
+  </dl>
+</div>
+<div class="callout note">Das Modell kommt von Hugging Face. Dort sieht man Ihre Internetadresse und welches Modell Sie herunterladen, aber nichts über Ihre E-Mails. Mit einer Grafikkarte (Vulkan), die genug freien Speicher hat, läuft das Modell dort und braucht nur einen Bruchteil dieser Zeiten; sonst läuft es auf dem Prozessor. Der Prozessor muss AVX2 beherrschen, wie die meisten Prozessoren seit 2015.</div>
+
+<h2>Markierungen durch Claude oder ChatGPT</h2>
+<div class="callout note">Ist Claude oder ChatGPT eingeschaltet, verlassen Absender, Betreff und bis zu 2000 Zeichen ungelesener E-Mails Ihren Computer und gehen an Anthropic oder OpenAI. Wählen Sie ein Modell auf diesem Computer oder lassen Sie die Markierungen aus, wenn Ihre E-Mails zwischen Ihnen und Ihrem Anbieter bleiben müssen.</div>
+
+<h2>Tastatur</h2>
+<div class="defs">
+  <dl>
+    <dt>Strg+N</dt><dd>Neue Nachricht</dd>
+    <dt>Strg+R, Strg+Umschalt+R</dt><dd>Antworten, allen antworten</dd>
+    <dt>Strg+L, Strg+Umschalt+L</dt><dd>Weiterleiten, original weiterleiten</dd>
+    <dt>Strg+Enter</dt><dd>Senden</dd>
+    <dt>Strg+A</dt><dd>Alle E-Mails der Liste auswählen. Drücken Sie zuerst auf <b>Ältere E-Mails anzeigen</b>, um auch diese einzubeziehen. Strg oder Umschalt und ein Klick wählen einzelne aus.</dd>
+    <dt>Entf</dt><dd>Die E-Mail oder die ausgewählten E-Mails in den Papierkorb verschieben; im Papierkorb endgültig löschen</dd>
+    <dt>Strg+Umschalt+G</dt><dd>Die E-Mail oder die ausgewählten E-Mails kennzeichnen oder die Kennzeichnung entfernen</dd>
+    <dt>F5</dt><dd>Nach neuen E-Mails suchen</dd>
+    <dt>Strg+F</dt><dd>Suchen</dd>
+    <dt>Strg+Tab, Strg+W</dt><dd>Nächster Tab, Tab schließen</dd>
+    <dt>Strg++, Strg+-, Strg+0</dt><dd>Größerer, kleinerer, normaler Text (auch Strg und Mausrad)</dd>
+    <dt>Strg+Umschalt+O</dt><dd>Kontakte</dd>
+    <dt>Strg+Umschalt+Entf</dt><dd>Alles verbrennen</dd>
+    <dt>Strg+, / F1</dt><dd>Einstellungen, hilfe</dd>
+  </dl>
+</div>
+
+</body>
+</html>
