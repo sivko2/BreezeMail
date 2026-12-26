@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>BreezeMail-hulp</title>
+</head>
+<body>
+
+<h2>Welkom bij BreezeMail</h2>
+<p>BreezeMail is een <b>privé, lichtgewicht e-mailprogramma</b>: <i style="color:{{accent}}">gewichtloos in beweging, onverbrekelijk privé</i>. Het leest je e-mail rechtstreeks bij je provider, houdt die alleen in het geheugen en laat nooit een e-mail naar huis bellen.</p>
+<div class="cards">
+  <div class="card"><h3>E-mails worden niet opgeslagen</h3><p>E-mails, afbeeldingen en zoekresultaten staan in het geheugen. Als BreezeMail wordt afgesloten, zijn ze van deze computer verdwenen; op de server van je provider blijven ze staan.</p></div>
+  <div class="card"><h3>Alleen beveiligde verbindingen</h3><p>TLS 1.2 of nieuwer is verplicht en certificaten worden altijd gecontroleerd. Zonder versleuteling kun je niet verder.</p></div>
+  <div class="card"><h3>Geen externe afbeeldingen</h3><p>Afzenders gebruiken externe afbeeldingen om te zien wanneer en waar je een e-mail leest. BreezeMail laadt ze alleen als jij dat wilt.</p></div>
+  <div class="card"><h3>Trackers verwijderd</h3><p>Trackingpixels en afbeeldingen van bekende trackers worden nooit geladen, ook niet bij vertrouwde afzenders.</p></div>
+  <div class="card"><h3>Onschadelijke e-mails</h3><p>Scripts, formulieren, frames en verborgen delen worden weggegooid voordat een e-mail wordt getoond.</p></div>
+  <div class="card"><h3>Privé-DNS of Tor</h3><p>Servernamen worden opgezocht met DNS via HTTPS, of alles gaat via Tor.</p></div>
+</div>
+
+<h2>Aan de slag</h2>
+<p>Bij het starten toont BreezeMail twee seconden zijn intro, zet het zijn pictogram in het <b>systeemvak</b> (naast de klok) en opent het zijn venster.</p>
+<ol>
+  <li>Druk op <b>Account toevoegen</b> en kies je e-mailprovider: Gmail, iCloud Mail, QQ Mail en Yahoo Mail zijn al ingesteld. Voer bij elke andere gewoon je adres in.</li>
+  <li>Voer je naam, e-mailadres en wachtwoord in. Als je provider een app-wachtwoord vereist, vertelt BreezeMail hoe je dat krijgt en opent het de pagina ervoor.</li>
+  <li>Controleer bij een andere provider de servers. BreezeMail stelt de gebruikelijke namen voor zonder iemand iets te vragen; de juiste staan op de hulppagina's van je provider.</li>
+  <li>Druk op <b>Toevoegen</b>. Links verschijnen de mappen en Postvak IN wordt geopend.</li>
+</ol>
+<div class="callout note">Gmail, iCloud, Yahoo, AOL en Fastmail vereisen een <b>app-wachtwoord</b>, QQ Mail een <b>autorisatiecode</b>. Maak die daar in de instellingen van je account en gebruik die in plaats van je gewone wachtwoord.</div>
+<div class="callout note">Bij <b>Outlook.com en Hotmail</b> meld je je aan met je browser en ziet BreezeMail je wachtwoord nooit. Zet eerst IMAP aan in Outlook.com onder Instellingen &gt; E-mail &gt; Doorsturen en IMAP. De browser gebruikt de Tor- of proxyroute van BreezeMail niet.</div>
+<div class="callout tip">Het venster sluiten stopt BreezeMail niet; het blijft vanuit het systeemvak op nieuwe e-mail controleren. Het getal op het pictogram telt de ongelezen e-mails in je Postvak IN, en nieuwe e-mail wordt daar twee seconden gemeld. Gebruik <b>BreezeMail &gt; Afsluiten</b> om te stoppen.</div>
+
+<h2>E-mail lezen</h2>
+<div class="defs">
+  <dl>
+    <dt>Een e-mail openen</dt><dd>Klik erop om hem rechts te lezen, of dubbelklik om hem in een eigen tabblad te openen.</dd>
+    <dt>Afzender</dt><dd>Het adres staat altijd naast de naam, omdat namen makkelijk te vervalsen zijn. Ook adressen kunnen vervalst zijn, dus wees voorzichtig met onverwachte e-mails.</dd>
+    <dt>Externe afbeeldingen</dt><dd><b>Eén keer laden</b> laadt de afbeeldingen van deze e-mail. <b>Afzender vertrouwen</b> voegt de afzender toe aan je contacten en laadt de afbeeldingen in diens e-mails altijd.</dd>
+    <dt>Namen in de lijst</dt><dd>De lijst toont de naam van de afzender, en in de map met verzonden e-mail "Aan:" en de ontvanger. Als iemand dezelfde naam heeft als jij, bijvoorbeeld je andere adres, wordt ook het adres getoond.</dd>
+    <dt>Nieuwsbrieven</dt><dd>Ze zien er eenvoudiger uit dan in een browser, omdat BreezeMail er geen bevat. Heel lange kunnen even nodig hebben om te openen.</dd>
+    <dt>Links</dt><dd>Wijs een link aan om het adres onder in het venster te zien. Een klik toont eerst naar welke website hij leidt. Links naar http-pagina's worden in https veranderd en trackingcodes worden verwijderd.</dd>
+    <dt>Bijlagen</dt><dd>Klik op een bijlage om die op te slaan. Bestanden van het type PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI en MKV biedt BreezeMail ook aan te openen met het programma dat Windows ervoor gebruikt. Windows krijgt te horen dat het bestand van internet komt en waarschuwt je dus voordat een gevaarlijk bestand wordt uitgevoerd. BreezeMail opent nooit een bestand zonder het te vragen.</dd>
+    <dt>Vlag</dt><dd>De vlag boven een e-mail markeert die, zodat je hem terugvindt in de lijst. Klik met de rechtermuisknop op de lijst om een e-mail of alle geselecteerde e-mails een vlag te geven. De vlag wordt bij je provider bewaard, dus je andere e-mailprogramma's tonen die ook (sommige noemen het een ster).</dd>
+    <dt>Labels</dt><dd>Als je ze in de instellingen aanzet, worden ongelezen e-mails onder de nieuwste 50 van Postvak IN gemarkeerd als <b>ANTWOORD</b> (geel: vraagt om een antwoord), <b>OK</b> (groen: een bericht dat er geen nodig heeft), <b>ARCHIEF</b> (blauw: routinepost) of <b>SPAM</b> (rood: mogelijke spam). <b>???</b> (zwart, wit in de donkere modus) betekent dat de e-mail nog niet is gecontroleerd. Een e-mail is <b>OK</b> tenzij het model zeker genoeg is van iets anders. De labels verdwijnen als BreezeMail wordt afgesloten; andere e-mailprogramma's zien ze niet. Een label is een gok en kan fout zijn. Er wordt niets verplaatst of gewist.</dd>
+    <dt>Wissen</dt><dd>Verplaatst een e-mail naar de prullenbak. In de prullenbak wordt de e-mail na een vraag definitief gewist.</dd>
+    <dt>Zoeken</dt><dd>Typ in het veld bovenaan en druk op Enter. De server van je provider doorzoekt de getoonde map; Escape toont weer alle e-mails.</dd>
+  </dl>
+</div>
+
+<h2>E-mail schrijven</h2>
+<p>Druk op <b>Nieuw bericht</b> of beantwoord een e-mail met de pijlen erboven. Elke e-mail die je schrijft krijgt een eigen tabblad. E-mails worden verzonden als platte tekst, die elk programma kan lezen en waarin niets verborgen kan worden.</p>
+<div class="defs">
+  <dl>
+    <dt>Ontvangers</dt><dd>Scheid adressen met komma's. Tijdens het typen worden contacten voorgesteld; druk op Enter om er een te kiezen.</dd>
+    <dt>Origineel doorsturen</dt><dd>De knop naast <b>Doorsturen</b> (envelop met een vierkant) begint een e-mail met hetzelfde onderwerp, dezelfde tekst en bijlagen, maar zonder "Fwd:" en zonder de oorspronkelijke afzender, datum en ontvangers, als een nieuwe e-mail van jou.</dd>
+    <dt>Eerste tekst van een taalmodel</dt><dd>Als er in de instellingen een taalmodel is ingesteld (bij de labels), vraagt BreezeMail bij beantwoorden, allen beantwoorden en doorsturen of het een eerste tekst moet schrijven: voor familie, een vriend, een collega, een kennis of formeel. Het type van het contact is al gekozen. Met een model op deze computer blijft de mail hier; Claude en ChatGPT krijgen de naam van de afzender, het onderwerp en maximaal 4000 tekens. Controleer de tekst, want die kan fout of verzonnen zijn; er wordt niets verstuurd voordat je op <b>Verzenden</b> drukt. Gemma 4 E4B schrijft veel beter dan Qwen 3.5 2B.</dd>
+    <dt>Bcc</dt><dd>Deze ontvangers krijgen de e-mail, maar niemand anders ziet hen.</dd>
+    <dt>Bijlagen</dt><dd>Druk op <b>Bijvoegen</b> of sleep bestanden naar het venster (tot 50 MB per stuk; veel providers staan minder toe).</dd>
+    <dt>Scannen</dt><dd>Als je computer een scanner heeft, scant <b>Scannen</b> naast <b>Bijvoegen</b> een of meer pagina's (A4) en voegt ze toe als één PDF-document. BreezeMail houdt de pagina's alleen in het geheugen; de software van je scanner kan anders werken.</dd>
+    <dt>Kopiëren</dt><dd>Een kopie van elke verzonden e-mail wordt opgeslagen in de map met verzonden e-mail bij je provider.</dd>
+  </dl>
+</div>
+<div class="callout note">BreezeMail bewaart geen concepten. Het vraagt het eerst voordat een tabblad met een niet-verzonden e-mail wordt gesloten.</div>
+<div class="callout ok">Je e-mails verraden niets over je computer: geen programmanaam, geen computernaam, geen tijdzone.</div>
+
+<h2>Contacten en vertrouwen</h2>
+<p>Open <b>Contacten</b> om personen toe te voegen, te wijzigen en te verwijderen. Contacten zijn versleuteld voor je Windows-account. Kies voor elk contact een type: familielid, vriend, collega, kennis, formeel contact of overig.</p>
+<div class="trust" level="high"><b>Vertrouwd contact</b>: externe afbeeldingen in deze e-mails worden zonder vragen geladen. Trackers blijven geblokkeerd.</div>
+<div class="trust" level="medium"><b>Andere contacten</b>: hun adressen worden tijdens het typen voorgesteld. Externe afbeeldingen worden alleen geladen als je erom vraagt.</div>
+<div class="trust" level="low"><b>Alle anderen</b>: externe afbeeldingen worden alleen geladen als je erom vraagt.</div>
+
+<h2>Verbranden</h2>
+<p><b>BreezeMail &gt; Alles verbranden</b> meldt je af bij alle accounts, sluit alle tabbladen en wist e-mails, afbeeldingen en niet-opgeslagen wachtwoorden uit het geheugen. Je e-mails op de server, je accounts, contacten, API-sleutels en gedownloade taalmodellen blijven.</p>
+
+<h2>Wat op deze computer wordt opgeslagen</h2>
+<div class="defs">
+  <dl>
+    <dt>Instellingen</dt><dd>De waarden van het instellingenvenster en de grootte van het hoofdvenster.</dd>
+    <dt>Accounts</dt><dd>Namen, adressen en servers, versleuteld voor je Windows-account. Het wachtwoord wordt alleen opgeslagen als je <b>Wachtwoord opslaan</b> aanvinkt; anders vraagt BreezeMail er na elke start om. Bij Outlook.com slaat <b>Aangemeld blijven</b> een sleutel van Microsoft op in plaats van een wachtwoord.</dd>
+    <dt>Contacten</dt><dd>Namen, adressen en typen, versleuteld voor je Windows-account.</dd>
+    <dt>API-sleutels</dt><dd>Sleutels voor Claude of ChatGPT, versleuteld voor je Windows-account.</dd>
+    <dt>Taalmodellen</dt><dd>Alleen als je er een downloadt, in %LOCALAPPDATA%\BreezeMail\models. Ze bevatten niets over jou; wis ze in de instellingen.</dd>
+    <dt>Bijlagen die je opslaat</dt><dd>Alleen waar je ze opslaat.</dd>
+    <dt>Bijlagen die je opent</dt><dd>Een tijdelijke alleen-lezen kopie in %LOCALAPPDATA%\BreezeMail\opened. Die wordt gewist wanneer BreezeMail wordt afgesloten of wanneer je alles verbrandt, of bij de volgende start als een ander programma hem nog gebruikt. Dat programma kan de bestandsnaam onthouden of een eigen kopie bewaren.</dd>
+  </dl>
+</div>
+<p>Alles behalve taalmodellen en opgeslagen of geopende bijlagen staat in het register onder <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. BreezeMail verwijderen wist dit en de taalmodellen; een nieuwere versie installeren behoudt ze.</p>
+<div class="callout note">Windows zelf kan geheugen naar het wisselbestand of het slaapstandbestand schrijven. Zet BitLocker aan om die te beschermen.</div>
+
+<h2>Instellingen</h2>
+<div class="defs">
+  <dl>
+    <dt>Starten bij aanmelden</dt><dd>Windows start BreezeMail wanneer je je aanmeldt. Het blijft in het systeemvak en controleert op nieuwe e-mail; zonder opgeslagen wachtwoord opent het zijn venster om erom te vragen.</dd>
+    <dt>Taal</dt><dd>De taal van BreezeMail. Tot je er een kiest, is het de taal van Windows.</dd>
+    <dt>Donkere modus</dt><dd>Schakelt BreezeMail over op donkere kleuren.</dd>
+    <dt>Route</dt><dd><b>Direct</b> maakt zelf verbinding met de servers. <b>Tor Browser</b> en <b>Tor-service</b> verbergen je adres voor je provider; Tor moet actief zijn. <b>Eigen SOCKS5</b> gebruikt je eigen proxy.</dd>
+    <dt>Resolver voor DNS via HTTPS</dt><dd>Zoekt servernamen op voor de directe route, zodat je netwerk ze niet ziet.</dd>
+    <dt>Uitsluitend TLS 1.3</dt><dd>Weigert servers die alleen TLS 1.2 kennen.</dd>
+    <dt>Alle externe afbeeldingen blokkeren</dt><dd>Laadt nooit externe afbeeldingen, ook niet voor vertrouwde contacten.</dd>
+    <dt>Nieuwe e-mail</dt><dd>Minuten tussen twee controles; 0 zet de automatische controle uit. Meldingen noemen alleen het account, nooit de afzender of het onderwerp.</dd>
+    <dt>E-mails labelen met</dt><dd>Standaard uit. <b>Een model op deze computer</b> houdt je e-mails hier (zie hieronder). <b>Claude</b> en <b>ChatGPT</b> vereisen een API-sleutel, die je maakt op platform.claude.com of platform.openai.com en waarvoor je daar betaalt; dat is niet hetzelfde als een abonnement op hun apps. Kleinere modellen kosten minder: druk op <b>Modellen laden</b> om er een te kiezen.</dd>
+  </dl>
+</div>
+<p>Het slotje naast een account toont hoe de verbinding is versleuteld en welk certificaat de server heeft.</p>
+
+<h2>Labels op deze computer</h2>
+<p>Een taalmodel kan je e-mails labelen zonder ze ergens heen te sturen. Het moet één keer worden gedownload.</p>
+<ol>
+  <li>Open <b>Instellingen</b> en zet <b>E-mails labelen met</b> op <b>Een model op deze computer</b>.</li>
+  <li>Kies een model en druk op <b>Downloaden</b>. Je kunt op <b>Annuleren</b> drukken en later verdergaan met <b>Doorgaan</b>.</li>
+  <li>Open een Postvak IN. Ongelezen e-mails tonen eerst <b>???</b> en krijgen dan een voor een hun label.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>Qwen 3.5 2B</dt><dd>Kleiner en sneller: 2,0 GB downloaden, 2,3 GB vrij geheugen, een tot ongeveer tien seconden per e-mail.</dd>
+    <dt>Gemma 4 E4B</dt><dd>Vaker juist, maar trager: 5,2 GB downloaden, 5,6 GB vrij geheugen, twee tot ongeveer twintig seconden per e-mail.</dd>
+    <dt>Ministral 3 3B</dt><dd>Vaker juist dan Qwen, maar trager: 3,7 GB downloaden, 4,3 GB vrij geheugen, drie tot ongeveer dertig seconden per e-mail.</dd>
+    <dt>EuroLLM 1.7B</dt><dd>Snel, maar de labels zijn meestal fout en de teksten zwak: 1,8 GB downloaden, 2,1 GB vrij geheugen, een tot ongeveer tien seconden per e-mail.</dd>
+    <dt>Granite 4.2 3B</dt><dd>Ongeveer even vaak juist als Qwen, maar trager: 3,9 GB downloaden, 4,2 GB vrij geheugen, drie tot ongeveer dertig seconden per e-mail.</dd>
+    <dt>Wissen</dt><dd>Verwijdert het gekozen model van deze computer.</dd>
+  </dl>
+</div>
+<div class="callout note">Het model komt van Hugging Face, dat je internetadres ziet en welk model je downloadt, maar niets over je e-mails. Met een grafische kaart (Vulkan) die genoeg vrij geheugen heeft, draait het model daarop en heeft het maar een fractie van deze tijden nodig; anders draait het op de processor. De processor moet AVX2 kennen, zoals de meeste processors sinds 2015.</div>
+
+<h2>Labels door Claude of ChatGPT</h2>
+<div class="callout note">Met Claude of ChatGPT ingeschakeld verlaten de afzender, het onderwerp en maximaal 2000 tekens van ongelezen e-mails je computer en gaan ze naar Anthropic of OpenAI. Kies een model op deze computer, of laat labels uit, als je e-mails tussen jou en je provider moeten blijven.</div>
+
+<h2>Toetsenbord</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+N</dt><dd>Nieuw bericht</dd>
+    <dt>Ctrl+R, Ctrl+Shift+R</dt><dd>Beantwoorden, allen beantwoorden</dd>
+    <dt>Ctrl+L, Ctrl+Shift+L</dt><dd>Doorsturen, origineel doorsturen</dd>
+    <dt>Ctrl+Enter</dt><dd>Verzenden</dd>
+    <dt>Ctrl+A</dt><dd>Alle e-mails in de lijst selecteren. Druk eerst op <b>Oudere e-mails tonen</b> om ook die mee te nemen. Met Ctrl of Shift en een klik selecteer je er enkele.</dd>
+    <dt>Del</dt><dd>De e-mail of de geselecteerde e-mails naar de prullenbak verplaatsen; in de prullenbak definitief wissen</dd>
+    <dt>Ctrl+Shift+G</dt><dd>De e-mail of de geselecteerde e-mails een vlag geven, of de vlag verwijderen</dd>
+    <dt>F5</dt><dd>Controleren op nieuwe e-mail</dd>
+    <dt>Ctrl+F</dt><dd>Zoeken</dd>
+    <dt>Ctrl+Tab, Ctrl+W</dt><dd>Volgend tabblad, tabblad sluiten</dd>
+    <dt>Ctrl++, Ctrl+-, Ctrl+0</dt><dd>Grotere, kleinere, normale tekst (ook Ctrl en het muiswiel)</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Contacten</dd>
+    <dt>Ctrl+Shift+Del</dt><dd>Alles verbranden</dd>
+    <dt>Ctrl+, / F1</dt><dd>Instellingen, hulp</dd>
+  </dl>
+</div>
+
+</body>
+</html>

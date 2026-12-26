@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Guida di BreezeMail</title>
+</head>
+<body>
+
+<h2>Ti diamo il benvenuto in BreezeMail</h2>
+<p>BreezeMail è un <b>client di posta privato e leggero</b>: <i style="color:{{accent}}">senza peso nel movimento, intatto nella privacy</i>. Legge la posta direttamente dal tuo fornitore, la tiene solo in memoria e non permette mai a un messaggio di contattare chi lo ha inviato.</p>
+<div class="cards">
+  <div class="card"><h3>I messaggi non vengono archiviati</h3><p>Messaggi, immagini e risultati di ricerca restano in memoria. Quando BreezeMail si chiude, spariscono da questo computer; restano sul server del tuo fornitore.</p></div>
+  <div class="card"><h3>Solo connessioni sicure</h3><p>È richiesto TLS 1.2 o successivo e i certificati vengono sempre controllati. Non è possibile proseguire senza crittografia.</p></div>
+  <div class="card"><h3>Nessuna immagine remota</h3><p>I mittenti usano le immagini remote per vedere quando e dove leggi un messaggio. BreezeMail le carica solo quando lo vuoi tu.</p></div>
+  <div class="card"><h3>Tracciatori rimossi</h3><p>I pixel di tracciamento e le immagini di tracciatori noti non vengono mai caricati, nemmeno per i mittenti attendibili.</p></div>
+  <div class="card"><h3>Messaggi innocui</h3><p>Script, moduli, frame e parti nascoste vengono eliminati prima di mostrare un messaggio.</p></div>
+  <div class="card"><h3>DNS privato o Tor</h3><p>I nomi dei server vengono cercati tramite DNS su HTTPS, oppure tutto passa attraverso Tor.</p></div>
+</div>
+
+<h2>Per iniziare</h2>
+<p>All'avvio BreezeMail mostra l'introduzione per due secondi, mette la sua icona nell'<b>area di notifica</b> (accanto all'orologio) e apre la sua finestra.</p>
+<ol>
+  <li>Premi <b>Aggiungi account</b> e scegli il tuo fornitore di posta: Gmail, iCloud Mail, QQ Mail e Yahoo Mail sono già configurati. Per qualsiasi altro, inserisci semplicemente il tuo indirizzo.</li>
+  <li>Inserisci nome, indirizzo di posta e password. Se il tuo fornitore richiede una password per le app, BreezeMail ti spiega come ottenerla e apre la pagina apposita.</li>
+  <li>Con un altro fornitore, controlla i server. BreezeMail propone i nomi abituali senza chiedere a nessuno; le pagine di aiuto del tuo fornitore indicano quelli giusti.</li>
+  <li>Premi <b>Aggiungi</b>. Le cartelle compaiono a sinistra e si apre la posta in arrivo.</li>
+</ol>
+<div class="callout note">Gmail, iCloud, Yahoo, AOL e Fastmail richiedono una <b>password per le app</b>, QQ Mail un <b>codice di autorizzazione</b>. Crealo nelle impostazioni del tuo account presso di loro e usalo al posto della tua password normale.</div>
+<div class="callout note">Per <b>Outlook.com e Hotmail</b> accedi con il browser e BreezeMail non vede mai la tua password. Prima attiva IMAP in Outlook.com in Impostazioni &gt; Posta &gt; Inoltro e IMAP. Il browser non usa il percorso Tor o proxy di BreezeMail.</div>
+<div class="callout tip">Chiudere la finestra non ferma BreezeMail; continua a controllare la nuova posta dall'area di notifica. Il numero sull'icona conta i messaggi non letti nella posta in arrivo, e la nuova posta viene annunciata lì per due secondi. Per uscire usa <b>BreezeMail &gt; Esci</b>.</div>
+
+<h2>Leggere la posta</h2>
+<div class="defs">
+  <dl>
+    <dt>Aprire un messaggio</dt><dd>Fai clic per leggerlo a destra, oppure doppio clic per aprirlo in una scheda propria.</dd>
+    <dt>Mittente</dt><dd>L'indirizzo è sempre mostrato accanto al nome, perché i nomi sono facili da falsificare. Anche gli indirizzi possono essere falsificati, quindi fai attenzione ai messaggi inattesi.</dd>
+    <dt>Immagini remote</dt><dd><b>Carica una volta</b> carica le immagini di questo messaggio. <b>Fidati del mittente</b> aggiunge il mittente ai tuoi contatti e carica sempre le immagini dei suoi messaggi.</dd>
+    <dt>Nomi nell'elenco</dt><dd>L'elenco mostra il nome del mittente e, nella cartella della posta inviata, "A:" e il destinatario. Quando qualcuno ha il tuo stesso nome, per esempio il tuo altro indirizzo, viene mostrato anche l'indirizzo.</dd>
+    <dt>Newsletter</dt><dd>Appaiono più semplici che in un browser, perché BreezeMail non ne contiene uno. Quelle molto lunghe possono richiedere un momento per aprirsi.</dd>
+    <dt>Link</dt><dd>Punta un link per vederne l'indirizzo in fondo alla finestra. Un clic mostra prima a quale sito web porta. I link a pagine http vengono cambiati in https e i codici di tracciamento vengono rimossi.</dd>
+    <dt>Allegati</dt><dd>Fai clic su un allegato per salvarlo. Per i file PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI e MKV BreezeMail propone anche di aprirli con il programma che Windows usa per loro. Windows viene informato che il file proviene da internet, quindi ti avvisa prima di eseguire un file pericoloso. BreezeMail non apre mai un file senza chiedere.</dd>
+    <dt>Contrassegna</dt><dd>La bandierina sopra un messaggio lo contrassegna, così lo ritrovi nell'elenco. Fai clic con il pulsante destro sull'elenco per contrassegnare un messaggio o tutti quelli selezionati. Il contrassegno è conservato dal tuo fornitore, quindi lo mostrano anche gli altri tuoi programmi di posta (alcuni lo chiamano stella).</dd>
+    <dt>Etichette</dt><dd>Quando le attivi nelle impostazioni, i messaggi non letti tra i 50 più recenti della posta in arrivo vengono segnati con <b>RISPONDI</b> (giallo: attende risposta), <b>OK</b> (verde: un messaggio che non la richiede), <b>ARCHIVIA</b> (blu: posta di routine) o <b>SPAM</b> (rosso: possibile spam). <b>???</b> (nero, bianco in modalità scura) significa che il messaggio non è ancora stato controllato. Un messaggio è <b>OK</b> a meno che il modello non sia abbastanza sicuro di qualcos'altro. Le etichette spariscono quando BreezeMail si chiude; gli altri programmi di posta non le vedono. Un'etichetta è un'ipotesi e può essere sbagliata. Nulla viene spostato o eliminato.</dd>
+    <dt>Elimina</dt><dd>Sposta un messaggio nel cestino. Nel cestino, il messaggio viene eliminato definitivamente dopo una domanda.</dd>
+    <dt>Cerca</dt><dd>Scrivi nel campo in alto e premi Invio. Il server del tuo fornitore cerca nella cartella mostrata; Esc mostra di nuovo tutti i messaggi.</dd>
+  </dl>
+</div>
+
+<h2>Scrivere messaggi</h2>
+<p>Premi <b>Nuovo messaggio</b> o rispondi a un messaggio con le frecce sopra di esso. Ogni messaggio che scrivi ha una sua scheda. I messaggi vengono inviati come testo semplice, che ogni programma può leggere e che non può nascondere nulla.</p>
+<div class="defs">
+  <dl>
+    <dt>Destinatari</dt><dd>Separa gli indirizzi con virgole. I contatti vengono proposti mentre scrivi; premi Invio per sceglierne uno.</dd>
+    <dt>Inoltra originale</dt><dd>Il pulsante accanto a <b>Inoltra</b> (busta con un quadrato) inizia un messaggio con lo stesso oggetto, testo e allegati, ma senza "Fwd:" e senza mittente, data e destinatari originali, come un tuo nuovo messaggio.</dd>
+    <dt>Primo testo di un modello linguistico</dt><dd>Quando nelle impostazioni è configurato un modello linguistico (nelle etichette), BreezeMail chiede, per rispondere, rispondere a tutti e inoltrare, se deve scrivere un primo testo: per la famiglia, un amico, un collega, un conoscente o formale. Il tipo del contatto è già scelto. Con un modello su questo computer il messaggio resta qui; Claude e ChatGPT ricevono il nome del mittente, l'oggetto e fino a 4000 caratteri. Controlla il testo, perché può essere sbagliato o inventato; nulla viene inviato prima che tu prema <b>Invia</b>. Gemma 4 E4B scrive molto meglio di Qwen 3.5 2B.</dd>
+    <dt>Ccn</dt><dd>Questi destinatari ricevono il messaggio, ma nessun altro li vede.</dd>
+    <dt>Allegati</dt><dd>Premi <b>Allega</b> o trascina i file sulla finestra (fino a 50 MB ciascuno; molti fornitori ne consentono meno).</dd>
+    <dt>Scansiona</dt><dd>Se il computer ha uno scanner, <b>Scansiona</b> accanto a <b>Allega</b> acquisisce una o più pagine (A4) e le allega come un unico documento PDF. BreezeMail tiene le pagine solo in memoria; il software del tuo scanner può funzionare diversamente.</dd>
+    <dt>Copia</dt><dd>Una copia di ogni messaggio inviato viene salvata nella cartella della posta inviata del tuo fornitore.</dd>
+  </dl>
+</div>
+<div class="callout note">BreezeMail non conserva bozze. Chiede conferma prima di chiudere una scheda con un messaggio non inviato.</div>
+<div class="callout ok">I tuoi messaggi non rivelano nulla del tuo computer: né nome del programma, né nome del computer, né fuso orario.</div>
+
+<h2>Contatti e fiducia</h2>
+<p>Apri <b>Contatti</b> per aggiungere, modificare e rimuovere persone. I contatti sono crittografati per il tuo account Windows. Scegli un tipo per ogni contatto: familiare, amico, collega, conoscente, contatto formale o altro.</p>
+<div class="trust" level="high"><b>Contatto attendibile</b>: le immagini remote dei suoi messaggi vengono caricate senza chiedere. I tracciatori restano bloccati.</div>
+<div class="trust" level="medium"><b>Altri contatti</b>: i loro indirizzi vengono proposti mentre scrivi. Le immagini remote vengono caricate solo su tua richiesta.</div>
+<div class="trust" level="low"><b>Tutti gli altri</b>: le immagini remote vengono caricate solo su tua richiesta.</div>
+
+<h2>Bruciare</h2>
+<p><b>BreezeMail &gt; Brucia tutto</b> disconnette tutti gli account, chiude tutte le schede e cancella dalla memoria messaggi, immagini e password non salvate. Restano i messaggi sul server, gli account, i contatti, le chiavi API e i modelli linguistici scaricati.</p>
+
+<h2>Che cosa viene salvato su questo computer</h2>
+<div class="defs">
+  <dl>
+    <dt>Impostazioni</dt><dd>I valori della finestra delle impostazioni e la dimensione della finestra principale.</dd>
+    <dt>Account di posta</dt><dd>Nomi, indirizzi e server, crittografati per il tuo account Windows. La password viene salvata solo se selezioni <b>Salva la password</b>; altrimenti BreezeMail la chiede a ogni avvio. Per Outlook.com, <b>Resta connesso</b> salva una chiave di Microsoft al posto di una password.</dd>
+    <dt>Contatti</dt><dd>Nomi, indirizzi e tipi, crittografati per il tuo account Windows.</dd>
+    <dt>Chiavi API</dt><dd>Chiavi per Claude o ChatGPT, crittografate per il tuo account Windows.</dd>
+    <dt>Modelli linguistici</dt><dd>Solo se ne scarichi uno, in %LOCALAPPDATA%\BreezeMail\models. Non contengono nulla su di te; eliminali nelle impostazioni.</dd>
+    <dt>Allegati che salvi</dt><dd>Solo dove li salvi.</dd>
+    <dt>Allegati che apri</dt><dd>Una copia temporanea di sola lettura in %LOCALAPPDATA%\BreezeMail\opened. Viene eliminata quando BreezeMail si chiude o quando bruci tutto, oppure al prossimo avvio se un altro programma la usa ancora. Quel programma può ricordare il nome del file o conservarne una propria copia.</dd>
+  </dl>
+</div>
+<p>Tutto, tranne i modelli linguistici e gli allegati salvati o aperti, si trova nel registro di sistema sotto <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. Disinstallando BreezeMail vengono rimossi questi dati e i modelli linguistici; installando una versione più recente vengono conservati.</p>
+<div class="callout note">Windows stesso può scrivere la memoria nel file di paging o di ibernazione. Attiva BitLocker per proteggerli.</div>
+
+<h2>Impostazioni</h2>
+<div class="defs">
+  <dl>
+    <dt>Avvia all'accesso</dt><dd>Windows avvia BreezeMail quando accedi. Resta nell'area di notifica e controlla la nuova posta; senza una password salvata apre la finestra per chiederla.</dd>
+    <dt>Lingua</dt><dd>La lingua di BreezeMail. Finché non ne scegli una, è quella di Windows.</dd>
+    <dt>Modalità scura</dt><dd>Passa BreezeMail ai colori scuri.</dd>
+    <dt>Percorso</dt><dd><b>Diretto</b> si connette da sé ai server. <b>Tor Browser</b> e <b>Servizio Tor</b> nascondono il tuo indirizzo al fornitore; Tor deve essere in esecuzione. <b>SOCKS5 personalizzato</b> usa il tuo proxy.</dd>
+    <dt>Resolver DNS su HTTPS</dt><dd>Cerca i nomi dei server per il percorso diretto, così la tua rete non li vede.</dd>
+    <dt>Solo TLS 1.3</dt><dd>Rifiuta i server che supportano solo TLS 1.2.</dd>
+    <dt>Blocca tutte le immagini remote</dt><dd>Non carica mai immagini remote, nemmeno per i contatti attendibili.</dd>
+    <dt>Nuova posta</dt><dd>Minuti tra due controlli; 0 disattiva il controllo automatico. Le notifiche nominano solo l'account, mai il mittente o l'oggetto.</dd>
+    <dt>Etichetta i messaggi con</dt><dd>Disattivato per impostazione predefinita. <b>Un modello su questo computer</b> tiene qui i tuoi messaggi (vedi sotto). <b>Claude</b> e <b>ChatGPT</b> richiedono una chiave API, che crei su platform.claude.com o platform.openai.com e paghi lì; non è la stessa cosa di un abbonamento alle loro app. I modelli più piccoli costano meno: premi <b>Carica modelli</b> per sceglierne uno.</dd>
+  </dl>
+</div>
+<p>Il lucchetto accanto a un account mostra come è crittografata la connessione e quale certificato ha il server.</p>
+
+<h2>Etichette su questo computer</h2>
+<p>Un modello linguistico può etichettare i tuoi messaggi senza inviarli da nessuna parte. Va scaricato una volta.</p>
+<ol>
+  <li>Apri <b>Impostazioni</b> e imposta <b>Etichetta i messaggi con</b> su <b>Un modello su questo computer</b>.</li>
+  <li>Scegli un modello e premi <b>Scarica</b>. Puoi premere <b>Annulla</b> e proseguire più tardi con <b>Continua</b>.</li>
+  <li>Apri una posta in arrivo. I messaggi non letti mostrano prima <b>???</b> e poi ricevono le etichette uno dopo l'altro.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>Qwen 3.5 2B</dt><dd>Più piccolo e veloce: 2,0 GB da scaricare, 2,3 GB di memoria libera, da uno a circa dieci secondi per messaggio.</dd>
+    <dt>Gemma 4 E4B</dt><dd>Più spesso corretto, ma più lento: 5,2 GB da scaricare, 5,6 GB di memoria libera, da due a circa venti secondi per messaggio.</dd>
+    <dt>Ministral 3 3B</dt><dd>Più spesso corretto di Qwen, ma più lento: 3,7 GB da scaricare, 4,3 GB di memoria libera, da tre a circa trenta secondi per messaggio.</dd>
+    <dt>EuroLLM 1.7B</dt><dd>Veloce, ma le sue etichette sono per lo più sbagliate e i suoi testi scarsi: 1,8 GB da scaricare, 2,1 GB di memoria libera, da uno a circa dieci secondi per messaggio.</dd>
+    <dt>Granite 4.2 3B</dt><dd>Corretto più o meno quanto Qwen, ma più lento: 3,9 GB da scaricare, 4,2 GB di memoria libera, da tre a circa trenta secondi per messaggio.</dd>
+    <dt>Elimina</dt><dd>Rimuove il modello scelto da questo computer.</dd>
+  </dl>
+</div>
+<div class="callout note">Il modello proviene da Hugging Face, che vede il tuo indirizzo internet e quale modello scarichi, ma nulla dei tuoi messaggi. Con una scheda grafica (Vulkan) che ha abbastanza memoria libera, il modello funziona lì e richiede solo una frazione di questi tempi; altrimenti funziona sul processore. Il processore deve supportare AVX2, come la maggior parte dei processori dal 2015.</div>
+
+<h2>Etichette di Claude o ChatGPT</h2>
+<div class="callout note">Con Claude o ChatGPT attivo, il mittente, l'oggetto e fino a 2000 caratteri dei messaggi non letti lasciano il tuo computer e vanno ad Anthropic o OpenAI. Scegli un modello su questo computer, o lascia disattivate le etichette, se i tuoi messaggi devono restare tra te e il tuo fornitore.</div>
+
+<h2>Tastiera</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+N</dt><dd>Nuovo messaggio</dd>
+    <dt>Ctrl+R, Ctrl+Maiusc+R</dt><dd>Rispondi, rispondi a tutti</dd>
+    <dt>Ctrl+L, Ctrl+Maiusc+L</dt><dd>Inoltra, inoltra originale</dd>
+    <dt>Ctrl+Enter</dt><dd>Invia</dd>
+    <dt>Ctrl+A</dt><dd>Seleziona tutti i messaggi dell'elenco. Premi prima <b>Mostra messaggi meno recenti</b> per includere anche quelli. Ctrl o Maiusc e un clic ne selezionano alcuni.</dd>
+    <dt>Canc</dt><dd>Sposta nel cestino il messaggio o i messaggi selezionati; nel cestino li elimina definitivamente</dd>
+    <dt>Ctrl+Maiusc+G</dt><dd>Contrassegna il messaggio o i messaggi selezionati, o rimuove il contrassegno</dd>
+    <dt>F5</dt><dd>Controlla la nuova posta</dd>
+    <dt>Ctrl+F</dt><dd>Cerca</dd>
+    <dt>Ctrl+Tab, Ctrl+W</dt><dd>Scheda successiva, chiudi scheda</dd>
+    <dt>Ctrl++, Ctrl+-, Ctrl+0</dt><dd>Testo più grande, più piccolo, normale (anche Ctrl e la rotellina del mouse)</dd>
+    <dt>Ctrl+Maiusc+O</dt><dd>Contatti</dd>
+    <dt>Ctrl+Maiusc+Canc</dt><dd>Brucia tutto</dd>
+    <dt>Ctrl+, / F1</dt><dd>Impostazioni, aiuto</dd>
+  </dl>
+</div>
+
+</body>
+</html>

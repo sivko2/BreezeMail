@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<title>BreezeMailin ohje</title>
+</head>
+<body>
+
+<h2>Tervetuloa BreezeMailiin</h2>
+<p>BreezeMail on <b>yksityinen, kevyt sähköpostiohjelma</b>: <i style="color:{{accent}}">painoton liikkeessä, murtumaton yksityisyys</i>. Se lukee postisi suoraan palvelustasi, pitää sen vain muistissa eikä koskaan anna viestin ottaa yhteyttä lähettäjäänsä.</p>
+<div class="cards">
+  <div class="card"><h3>Viestejä ei tallenneta</h3><p>Viestit, kuvat ja hakutulokset ovat muistissa. Kun BreezeMail lopetetaan, ne katoavat tältä tietokoneelta; palvelun palvelimella ne säilyvät.</p></div>
+  <div class="card"><h3>Vain suojattuja yhteyksiä</h3><p>TLS 1.2 tai uudempi vaaditaan, ja varmenteet tarkistetaan aina. Ilman salausta ei voi jatkaa.</p></div>
+  <div class="card"><h3>Ei ulkoisia kuvia</h3><p>Lähettäjät käyttävät ulkoisia kuvia nähdäkseen, milloin ja missä luet viestin. BreezeMail lataa ne vain, kun haluat.</p></div>
+  <div class="card"><h3>Seuraimet poistetaan</h3><p>Seurantapikseleitä ja tunnettujen seurainten kuvia ei koskaan ladata, ei edes luotetuilta lähettäjiltä.</p></div>
+  <div class="card"><h3>Vaarattomat viestit</h3><p>Komentosarjat, lomakkeet, kehykset ja piilotetut osat poistetaan ennen viestin näyttämistä.</p></div>
+  <div class="card"><h3>Yksityinen DNS tai Tor</h3><p>Palvelinten nimet haetaan DNS:llä HTTPS:n kautta, tai kaikki kulkee Torin läpi.</p></div>
+</div>
+
+<h2>Alkuun pääseminen</h2>
+<p>Käynnistyessään BreezeMail näyttää aloituskuvan kahden sekunnin ajan, laittaa kuvakkeensa <b>ilmaisinalueelle</b> (kellon viereen) ja avaa ikkunansa.</p>
+<ol>
+  <li>Valitse <b>Lisää tili</b> ja sitten sähköpostipalvelusi: Gmail, iCloud Mail, QQ Mail ja Yahoo Mail on jo määritetty. Muille riittää, että annat osoitteesi.</li>
+  <li>Anna nimesi, sähköpostiosoitteesi ja salasanasi. Jos palvelu vaatii sovellussalasanan, BreezeMail kertoo, miten sen saa, ja avaa oikean sivun.</li>
+  <li>Jos käytät muuta palvelua, tarkista palvelimet. BreezeMail ehdottaa tavallisia nimiä kysymättä keneltäkään; oikeat löytyvät palvelun ohjesivuilta.</li>
+  <li>Valitse <b>Lisää</b>. Kansiot ilmestyvät vasemmalle ja Saapuneet avautuu.</li>
+</ol>
+<div class="callout note">Gmail, iCloud, Yahoo, AOL ja Fastmail vaativat <b>sovellussalasanan</b>, QQ Mail <b>valtuutuskoodin</b>. Luo se tilisi asetuksissa kyseisessä palvelussa ja käytä sitä tavallisen salasanasi sijaan.</div>
+<div class="callout note"><b>Outlook.comiin ja Hotmailiin</b> kirjaudut selaimella, eikä BreezeMail koskaan näe salasanaasi. Ota ensin IMAP käyttöön Outlook.comissa kohdassa Asetukset &gt; Sähköposti &gt; Edelleenlähetys ja IMAP. Selain ei käytä BreezeMailin Tor- tai välityspalvelinreittiä.</div>
+<div class="callout tip">Ikkunan sulkeminen ei lopeta BreezeMailia; se tarkistaa yhä uusia viestejä ilmaisinalueelta. Kuvakkeen luku kertoo saapuneiden lukemattomien viestien määrän, ja uusista viesteistä ilmoitetaan siellä kahden sekunnin ajan. Lopeta valitsemalla <b>BreezeMail &gt; Lopeta</b>.</div>
+
+<h2>Viestien lukeminen</h2>
+<div class="defs">
+  <dl>
+    <dt>Viestin avaaminen</dt><dd>Napsauta viestiä lukeaksesi sen oikealla tai kaksoisnapsauta avataksesi sen omassa välilehdessä.</dd>
+    <dt>Lähettäjätieto</dt><dd>Osoite näkyy aina nimen vieressä, koska nimiä on helppo väärentää. Myös osoitteita voi väärentää, joten ole varovainen odottamattomien viestien kanssa.</dd>
+    <dt>Ulkoiset kuvat</dt><dd><b>Lataa kerran</b> lataa tämän viestin kuvat. <b>Luota lähettäjään</b> lisää lähettäjän yhteystietoihisi ja lataa aina hänen viestiensä kuvat.</dd>
+    <dt>Nimet luettelossa</dt><dd>Luettelossa näkyy lähettäjän nimi ja lähetettyjen kansiossa ”Vastaanottaja:” ja vastaanottaja. Jos jollakulla on sama nimi kuin sinulla, esimerkiksi toisella osoitteellasi, myös osoite näytetään.</dd>
+    <dt>Uutiskirjeet</dt><dd>Ne näyttävät yksinkertaisemmilta kuin selaimessa, koska BreezeMailissa ei ole selainta. Hyvin pitkien avaaminen voi kestää hetken.</dd>
+    <dt>Linkit</dt><dd>Osoita linkkiä, niin näet sen osoitteen ikkunan alareunassa. Napsautus näyttää ensin, mille sivustolle linkki vie. Linkit http-sivuille muutetaan https-linkeiksi ja seurantakoodit poistetaan.</dd>
+    <dt>Liitteet</dt><dd>Tallenna liite napsauttamalla sitä. Tiedostot PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI ja MKV BreezeMail tarjoutuu myös avaamaan ohjelmalla, jota Windows käyttää niille. Windowsille kerrotaan, että tiedosto on peräisin internetistä, joten se varoittaa ennen vaarallisen tiedoston suorittamista. BreezeMail ei koskaan avaa tiedostoa kysymättä.</dd>
+    <dt>Lippu</dt><dd>Viestin yläpuolella oleva lippu merkitsee viestin, jotta löydät sen taas luettelosta. Napsauta luetteloa hiiren kakkospainikkeella merkitäksesi viestin tai kaikki valitut viestit. Lippu säilyy palvelussasi, joten myös muut sähköpostiohjelmasi näyttävät sen (jotkin kutsuvat sitä tähdeksi).</dd>
+    <dt>Merkinnät</dt><dd>Kun otat ne käyttöön asetuksissa, saapuneiden 50 uusimman joukossa olevat lukemattomat viestit saavat merkinnän <b>VASTAA</b> (keltainen: odottaa vastausta), <b>OK</b> (vihreä: viesti, joka ei vaadi vastausta), <b>ARKISTO</b> (sininen: rutiinipostia) tai <b>ROSKA</b> (punainen: mahdollista roskapostia). <b>???</b> (musta, tummassa tilassa valkoinen) tarkoittaa, ettei viestiä ole vielä tarkistettu. Viesti on <b>OK</b>, ellei malli ole tarpeeksi varma jostain muusta. Merkinnät katoavat, kun BreezeMail lopetetaan; muut sähköpostiohjelmat eivät näe niitä. Merkintä on arvaus ja voi olla väärä. Mitään ei siirretä tai poisteta.</dd>
+    <dt>Poista</dt><dd>Siirtää viestin roskakoriin. Roskakorissa viesti poistetaan kysymyksen jälkeen lopullisesti.</dd>
+    <dt>Hae</dt><dd>Kirjoita yläreunan kenttään ja paina Enter. Palvelusi palvelin hakee näkyvästä kansiosta; Escape näyttää taas kaikki viestit.</dd>
+  </dl>
+</div>
+
+<h2>Viestien kirjoittaminen</h2>
+<p>Valitse <b>Uusi viesti</b> tai vastaa viestiin sen yläpuolella olevilla nuolilla. Jokainen kirjoittamasi viesti saa oman välilehden. Viestit lähetetään pelkkänä tekstinä, jonka jokainen ohjelma osaa lukea ja johon ei voi piilottaa mitään.</p>
+<div class="defs">
+  <dl>
+    <dt>Vastaanottajat</dt><dd>Erota osoitteet pilkuilla. Yhteystietoja ehdotetaan kirjoittaessasi; valitse yksi painamalla Enter.</dd>
+    <dt>Lähetä alkuperäinen edelleen</dt><dd>Painike kohdan <b>Lähetä edelleen</b> vieressä (kirjekuori, jossa on neliö) aloittaa viestin, jossa on sama aihe, teksti ja liitteet mutta ei ”Fwd:”-merkintää eikä alkuperäistä lähettäjää, päivämäärää ja vastaanottajia, kuin uusi viesti sinulta.</dd>
+    <dt>Kielimallin ensimmäinen teksti</dt><dd>Kun asetuksissa on määritetty kielimalli (tunnisteiden kohdalla), BreezeMail kysyy vastattaessa, kaikille vastattaessa ja välitettäessä, kirjoittaako se ensimmäisen tekstin: perheelle, ystävälle, työtoverille, tuttavalle vai virallisen. Yhteystiedon tyyppi on jo valittuna. Tällä tietokoneella olevaa mallia käytettäessä viesti pysyy täällä; Claude ja ChatGPT saavat lähettäjän nimen, aiheen ja enintään 4000 merkkiä. Tarkista teksti, koska se voi olla väärä tai keksitty; mitään ei lähetetä, ennen kuin painat <b>Lähetä</b>. Gemma 4 E4B kirjoittaa paljon paremmin kuin Qwen 3.5 2B.</dd>
+    <dt>Piilokopio</dt><dd>Nämä vastaanottajat saavat viestin, mutta kukaan muu ei näe heitä.</dd>
+    <dt>Liitteet</dt><dd>Valitse <b>Liitä tiedosto</b> tai pudota tiedostoja ikkunaan (enintään 50 Mt kukin; monet palvelut sallivat vähemmän).</dd>
+    <dt>Skannaa</dt><dd>Jos tietokoneessa on skanneri, <b>Skannaa</b> kohdan <b>Liitä tiedosto</b> vieressä skannaa yhden tai useamman sivun (A4) ja liittää ne yhtenä PDF-asiakirjana. BreezeMail pitää sivut vain muistissa; skannerisi ohjelmisto voi toimia toisin.</dd>
+    <dt>Kopioi</dt><dd>Jokaisesta lähetetystä viestistä tallennetaan kopio palvelusi lähetettyjen kansioon.</dd>
+  </dl>
+</div>
+<div class="callout note">BreezeMail ei säilytä luonnoksia. Se kysyy ennen kuin lähettämättömän viestin välilehti suljetaan.</div>
+<div class="callout ok">Viestisi eivät paljasta mitään tietokoneestasi: ei ohjelman nimeä, ei tietokoneen nimeä, ei aikavyöhykettä.</div>
+
+<h2>Yhteystiedot ja luottamus</h2>
+<p>Avaa <b>Yhteystiedot</b>, kun haluat lisätä, muuttaa tai poistaa henkilöitä. Yhteystiedot on salattu Windows-tilillesi. Valitse kullekin yhteystiedolle tyyppi: perheenjäsen, ystävä, työtoveri, tuttava, virallinen henkilö tai muu.</p>
+<div class="trust" level="high"><b>Luotettu yhteystieto</b>: viestien ulkoiset kuvat ladataan kysymättä. Seuraimet estetään silti.</div>
+<div class="trust" level="medium"><b>Muut yhteystiedot</b>: osoitteita ehdotetaan kirjoittaessasi. Ulkoiset kuvat ladataan vain pyynnöstäsi.</div>
+<div class="trust" level="low"><b>Kaikki muut</b>: ulkoiset kuvat ladataan vain pyynnöstäsi.</div>
+
+<h2>Polttaminen</h2>
+<p><b>BreezeMail &gt; Polta kaikki</b> kirjaa ulos kaikilta tileiltä, sulkee kaikki välilehdet ja pyyhkii muistista viestit, kuvat ja tallentamattomat salasanat. Viestit palvelimella, tilit, yhteystiedot, API-avaimet ja ladatut kielimallit säilyvät.</p>
+
+<h2>Mitä tälle tietokoneelle tallennetaan</h2>
+<div class="defs">
+  <dl>
+    <dt>Asetukset</dt><dd>Asetusikkunan arvot ja pääikkunan koko.</dd>
+    <dt>Tilit</dt><dd>Nimet, osoitteet ja palvelimet, salattuina Windows-tilillesi. Salasana tallennetaan vain, kun valitset <b>Tallenna salasana</b>; muuten BreezeMail kysyy sitä jokaisen käynnistyksen jälkeen. Outlook.comissa <b>Pysy kirjautuneena</b> tallentaa salasanan sijaan Microsoftin avaimen.</dd>
+    <dt>Yhteystiedot</dt><dd>Nimet, osoitteet ja tyypit, salattuina Windows-tilillesi.</dd>
+    <dt>API-avaimet</dt><dd>Avaimet Claudea tai ChatGPT:tä varten, salattuina Windows-tilillesi.</dd>
+    <dt>Kielimallit</dt><dd>Vain kun lataat sellaisen, kansiossa %LOCALAPPDATA%\BreezeMail\models. Ne eivät sisällä mitään sinusta; poista ne asetuksissa.</dd>
+    <dt>Tallentamasi liitteet</dt><dd>Vain sinne, minne ne tallennat.</dd>
+    <dt>Avaamasi liitteet</dt><dd>Väliaikainen vain luku -kopio kansiossa %LOCALAPPDATA%\BreezeMail\opened. Se poistetaan, kun BreezeMail suljetaan tai kun poltat kaiken, tai seuraavassa käynnistyksessä, jos toinen ohjelma käyttää sitä vielä. Kyseinen ohjelma voi muistaa tiedoston nimen tai säilyttää oman kopionsa.</dd>
+  </dl>
+</div>
+<p>Kaikki muu paitsi kielimallit ja tallennetut tai avatut liitteet on rekisterissä kohdassa <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. BreezeMailin asennuksen poistaminen poistaa nämä tiedot ja kielimallit; uudemman version asentaminen säilyttää ne.</p>
+<div class="callout note">Windows itse voi kirjoittaa muistia sivutus- tai lepotilatiedostoonsa. Suojaa ne ottamalla BitLocker käyttöön.</div>
+
+<h2>Asetukset</h2>
+<div class="defs">
+  <dl>
+    <dt>Käynnistä kirjauduttaessa</dt><dd>Windows käynnistää BreezeMailin, kun kirjaudut. Se pysyy ilmaisinalueella ja tarkistaa uusia viestejä; ilman tallennettua salasanaa se avaa ikkunansa kysyäkseen sitä.</dd>
+    <dt>Kieli</dt><dd>BreezeMailin kieli. Kunnes valitset kielen, käytössä on Windowsin kieli.</dd>
+    <dt>Tumma tila</dt><dd>Vaihtaa BreezeMailiin tummat värit.</dd>
+    <dt>Reitti</dt><dd><b>Suora</b> yhdistää palvelimiin itse. <b>Tor Browser</b> ja <b>Tor-palvelu</b> piilottavat osoitteesi palvelultasi; Torin on oltava käynnissä. <b>Oma SOCKS5</b> käyttää omaa välityspalvelintasi.</dd>
+    <dt>DNS HTTPS:n kautta -palvelu</dt><dd>Hakee palvelinten nimet suoraa reittiä varten, jotta verkkosi ei näe niitä.</dd>
+    <dt>Vain TLS 1.3</dt><dd>Torjuu palvelimet, jotka osaavat vain TLS 1.2:n.</dd>
+    <dt>Estä kaikki ulkoiset kuvat</dt><dd>Ei koskaan lataa ulkoisia kuvia, ei edes luotetuille yhteystiedoille.</dd>
+    <dt>Uutta postia</dt><dd>Minuutit kahden tarkistuksen välillä; 0 poistaa automaattisen tarkistuksen käytöstä. Ilmoituksissa mainitaan vain tili, ei koskaan lähettäjää tai aihetta.</dd>
+    <dt>Merkitse viestit</dt><dd>Oletuksena pois. <b>Tämän tietokoneen malli</b> pitää viestisi täällä (katso alla). <b>Claude</b> ja <b>ChatGPT</b> vaativat API-avaimen, jonka luot osoitteessa platform.claude.com tai platform.openai.com ja josta maksat siellä; se ei ole sama asia kuin niiden sovellusten tilaus. Pienemmät mallit maksavat vähemmän: valitse malli painamalla <b>Hae mallit</b>.</dd>
+  </dl>
+</div>
+<p>Tilin vieressä oleva lukko näyttää, miten yhteys on salattu ja mikä varmenne palvelimella on.</p>
+
+<h2>Merkinnät tällä tietokoneella</h2>
+<p>Kielimalli voi merkitä viestisi lähettämättä niitä mihinkään. Se on ladattava kerran.</p>
+<ol>
+  <li>Avaa <b>Asetukset</b> ja aseta kohtaan <b>Merkitse viestit</b> vaihtoehto <b>Tämän tietokoneen malli</b>.</li>
+  <li>Valitse malli ja paina <b>Lataa</b>. Voit painaa <b>Peruuta</b> ja jatkaa myöhemmin painamalla <b>Jatka</b>.</li>
+  <li>Avaa Saapuneet. Lukemattomissa viesteissä näkyy ensin <b>???</b>, ja sitten ne saavat merkintänsä yksi kerrallaan.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>Qwen 3.5 2B</dt><dd>Pienempi ja nopeampi: ladattavaa 2,0 Gt, vapaata muistia 2,3 Gt, yhdestä noin kymmeneen sekuntia viestiä kohti.</dd>
+    <dt>Gemma 4 E4B</dt><dd>Useammin oikeassa mutta hitaampi: ladattavaa 5,2 Gt, vapaata muistia 5,6 Gt, kahdesta noin kahteenkymmeneen sekuntia viestiä kohti.</dd>
+    <dt>Ministral 3 3B</dt><dd>Useammin oikeassa kuin Qwen mutta hitaampi: ladattavaa 3,7 Gt, vapaata muistia 4,3 Gt, kolmesta noin kolmeenkymmeneen sekuntia viestiä kohti.</dd>
+    <dt>EuroLLM 1.7B</dt><dd>Nopea, mutta sen tunnisteet ovat enimmäkseen vääriä ja tekstit heikkoja: ladattavaa 1,8 Gt, vapaata muistia 2,1 Gt, yhdestä noin kymmeneen sekuntia viestiä kohti.</dd>
+    <dt>Granite 4.2 3B</dt><dd>Oikeassa suunnilleen yhtä usein kuin Qwen mutta hitaampi: ladattavaa 3,9 Gt, vapaata muistia 4,2 Gt, kolmesta noin kolmeenkymmeneen sekuntia viestiä kohti.</dd>
+    <dt>Poista</dt><dd>Poistaa valitun mallin tältä tietokoneelta.</dd>
+  </dl>
+</div>
+<div class="callout note">Malli tulee Hugging Face -palvelusta, joka näkee verkko-osoitteesi ja ladattavan mallin mutta ei mitään viesteistäsi. Jos näytönohjaimessa (Vulkan) on riittävästi vapaata muistia, malli toimii siinä ja tarvitsee vain murto-osan näistä ajoista; muuten se toimii suorittimella. Suorittimen on tuettava AVX2:ta, kuten useimmat suorittimet vuodesta 2015 alkaen.</div>
+
+<h2>Merkinnät Claudelta tai ChatGPT:ltä</h2>
+<div class="callout note">Kun Claude tai ChatGPT on käytössä, lukemattomien viestien lähettäjä, aihe ja enintään 2000 merkkiä lähtevät tietokoneeltasi Anthropicille tai OpenAI:lle. Valitse tämän tietokoneen malli tai pidä merkinnät pois päältä, jos viestien on pysyttävä sinun ja palvelusi välillä.</div>
+
+<h2>Näppäimistö</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+N</dt><dd>Uusi viesti</dd>
+    <dt>Ctrl+R, Ctrl+Vaihto+R</dt><dd>Vastaa, vastaa kaikille</dd>
+    <dt>Ctrl+L, Ctrl+Vaihto+L</dt><dd>Lähetä edelleen, lähetä alkuperäinen edelleen</dd>
+    <dt>Ctrl+Enter</dt><dd>Lähetä</dd>
+    <dt>Ctrl+A</dt><dd>Valitsee kaikki luettelon viestit. Paina ensin <b>Näytä vanhempia viestejä</b>, jotta nekin tulevat mukaan. Ctrl tai Vaihto ja napsautus valitsevat osan niistä.</dd>
+    <dt>Delete</dt><dd>Siirtää viestin tai valitut viestit roskakoriin; roskakorissa poistaa ne lopullisesti</dd>
+    <dt>Ctrl+Vaihto+G</dt><dd>Merkitsee viestin tai valitut viestit lipulla tai poistaa lipun</dd>
+    <dt>F5</dt><dd>Tarkista uudet viestit</dd>
+    <dt>Ctrl+F</dt><dd>Hae</dd>
+    <dt>Ctrl+Tab, Ctrl+W</dt><dd>Seuraava välilehti, sulje välilehti</dd>
+    <dt>Ctrl++, Ctrl+-, Ctrl+0</dt><dd>Suurempi, pienempi, normaali teksti (myös Ctrl ja hiiren rulla)</dd>
+    <dt>Ctrl+Vaihto+O</dt><dd>Yhteystiedot</dd>
+    <dt>Ctrl+Vaihto+Delete</dt><dd>Polta kaikki</dd>
+    <dt>Ctrl+, / F1</dt><dd>Asetukset, ohje</dd>
+  </dl>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>BreezeMail Help</title>
+</head>
+<body>
+
+<h2>Welcome to BreezeMail</h2>
+<p>BreezeMail is a <b>private, light-weight email client</b>:
+<i style="color:{{accent}}">weightless in motion, unbroken in privacy</i>. It reads your mail directly from your
+provider, keeps it in memory only and never lets a mail call home.</p>
+<div class="cards">
+  <div class="card"><h3>Mails are not stored</h3><p>Mails, pictures and search results live in memory. When BreezeMail exits they are gone from this computer; they stay on your provider's server.</p></div>
+  <div class="card"><h3>Secure connections only</h3><p>TLS 1.2 or newer is required and certificates are always checked. There is no way to go on without encryption.</p></div>
+  <div class="card"><h3>No remote pictures</h3><p>Senders use remote pictures to see when and where you read a mail. BreezeMail loads them only when you want it.</p></div>
+  <div class="card"><h3>Trackers removed</h3><p>Tracking pixels and pictures of known trackers are never loaded, not even for trusted senders.</p></div>
+  <div class="card"><h3>Harmless mails</h3><p>Scripts, forms, frames and hidden parts are thrown away before a mail is shown.</p></div>
+  <div class="card"><h3>Private DNS or Tor</h3><p>Server names are looked up over DNS over HTTPS, or everything goes through Tor.</p></div>
+</div>
+
+<h2>Getting started</h2>
+<p>When BreezeMail starts, it shows its intro for two seconds, puts its icon into the <b>system tray</b> (next to the
+clock) and opens its window.</p>
+<ol>
+  <li>Press <b>Add account</b> and choose your mail provider: Gmail, iCloud Mail, QQ Mail and Yahoo Mail are set up already. For any other one, just enter your address.</li>
+  <li>Enter your name, mail address and password. If your provider needs an app password, BreezeMail tells you how to get one and opens the page for it.</li>
+  <li>With another provider, check the servers. BreezeMail proposes the usual names without asking anybody; your provider's help pages list the right ones.</li>
+  <li>Press <b>Add</b>. The folders appear on the left and the inbox opens.</li>
+</ol>
+<div class="callout note">Gmail, iCloud, Yahoo, AOL and Fastmail need an <b>app password</b>, QQ Mail an <b>authorization code</b>. Create it in the settings of your account there and use it instead of your normal password.</div>
+<div class="callout note">For <b>Outlook.com and Hotmail</b> you sign in with your browser, and BreezeMail never sees your password. First turn on IMAP in Outlook.com under Settings &gt; Mail &gt; Forwarding and IMAP. The browser does not use the Tor or proxy route of BreezeMail.</div>
+<div class="callout tip">Closing the window does not stop BreezeMail; it keeps looking for new mail from the tray. The number on the tray icon counts the unread mails in your inboxes, and new mail is announced there for two seconds. Use <b>BreezeMail &gt; Exit</b> to quit.</div>
+
+<h2>Reading mail</h2>
+<div class="defs">
+  <dl>
+    <dt>Open a mail</dt><dd>Click it to read it on the right, or double-click it to open it in its own tab.</dd>
+    <dt>Sender</dt><dd>The address is always shown next to the name, because names are easy to fake. Addresses can be faked too, so be careful with unexpected mails.</dd>
+    <dt>Remote pictures</dt><dd><b>Load once</b> loads the pictures of this mail. <b>Trust sender</b> adds the sender to your contacts and always loads the pictures of their mails.</dd>
+    <dt>Names in the list</dt><dd>The list shows the name of the sender, and in the sent folder &quot;To:&quot; and the recipient. When somebody has the same name as you, for example your other address, the address is shown too.</dd>
+    <dt>Newsletters</dt><dd>They look simpler than in a browser, because BreezeMail contains none. Very long ones may take a moment to open.</dd>
+    <dt>Links</dt><dd>Point at a link to see its address at the bottom of the window. A click first shows which website it leads to. Links to http pages are changed to https and tracking codes are removed.</dd>
+    <dt>Attachments</dt><dd>Click one to save it. For PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI and MKV files, BreezeMail also offers to open them with the program Windows uses for them. Windows is told that the file comes from the internet, so it warns you before a dangerous file runs. BreezeMail never opens a file without asking.</dd>
+    <dt>Flag</dt><dd>The flag above a mail marks it, so you find it again in the list. Right-click the list to flag a mail or all selected mails. The flag is kept by your provider, so your other mail programs show it too (some call it a star).</dd>
+    <dt>Labels</dt><dd>When you turn them on in the settings, unread mails among the newest 50 of the inbox are marked <b>REPLY</b> (yellow: expects an answer), <b>OK</b> (green: a message that needs none), <b>ARCHIVE</b> (blue: routine mail) or <b>SPAM</b> (red: possible spam). <b>???</b> (black, white in dark mode) means that the mail was not checked yet. A mail is <b>OK</b> unless the model is sure enough of something else. The labels are gone when BreezeMail exits; other mail programs do not see them. A label is a guess and can be wrong. Nothing is moved or deleted.</dd>
+    <dt>Delete</dt><dd>Moves a mail to the trash. In the trash, the mail is deleted for good after a question.</dd>
+    <dt>Search</dt><dd>Type into the field at the top and press Enter. Your provider's server searches the folder that is shown; Escape shows all mails again.</dd>
+  </dl>
+</div>
+
+<h2>Writing mail</h2>
+<p>Press <b>New message</b>, or answer a mail with the arrows above it. Every mail you write gets its own tab. Mails are
+sent as plain text, which every program can read and which cannot hide anything.</p>
+<div class="defs">
+  <dl>
+    <dt>Recipients</dt><dd>Separate addresses with commas. Contacts are proposed while you type; press Enter to take one.</dd>
+    <dt>Forward original</dt><dd>The button next to <b>Forward</b> (envelope with a square) starts a mail with the same subject, text and attachments, but without &quot;Fwd:&quot; and without the original sender, date and recipients, like a new mail from you.</dd>
+    <dt>First text by a language model</dt><dd>When a language model is set up in the settings (under labels), BreezeMail asks when you reply, reply to all or forward whether it shall write a first text: for family, a friend, a colleague, an acquaintance or formal. The type of the contact is already chosen. With a model on this computer the mail stays here; Claude and ChatGPT get the name of the sender, the subject and up to 4000 characters. Check the text, because it can be wrong or made up; nothing is sent before you press <b>Send</b>. Gemma 4 E4B writes much better than Qwen 3.5 2B.</dd>
+    <dt>Bcc</dt><dd>These recipients get the mail, but nobody else sees them.</dd>
+    <dt>Attachments</dt><dd>Press <b>Attach</b> or drop files on the window (up to 50 MB each; many providers allow less).</dd>
+    <dt>Scan</dt><dd>When your computer has a scanner, <b>Scan</b> next to <b>Attach</b> scans one or more pages (A4) and attaches them as one PDF document. BreezeMail keeps the pages in memory only; the software of your scanner may work differently.</dd>
+    <dt>Copy</dt><dd>A copy of every sent mail is stored in the sent folder of your provider.</dd>
+  </dl>
+</div>
+<div class="callout note">BreezeMail does not keep drafts. It asks before a tab with an unsent mail is closed.</div>
+<div class="callout ok">Your mails give away nothing about your computer: no program name, no computer name, no time zone.</div>
+
+<h2>Contacts and trust</h2>
+<p>Open <b>Contacts</b> to add, change and remove people. Contacts are encrypted for your Windows account. Choose a type for each contact: family member, friend, colleague, acquaintance, formal person or other.</p>
+<div class="trust" level="high"><b>Trusted contact</b>: remote pictures of their mails are loaded without asking. Trackers are still blocked.</div>
+<div class="trust" level="medium"><b>Other contacts</b>: their addresses are proposed while you type. Remote pictures are loaded only when you ask.</div>
+<div class="trust" level="low"><b>Everybody else</b>: remote pictures are loaded only when you ask.</div>
+
+<h2>Burn</h2>
+<p><b>BreezeMail &gt; Burn everything</b> signs out of all accounts, closes all tabs and wipes mails, pictures and
+passwords that are not saved from memory. Your mails on the server, your accounts, your contacts, API keys and downloaded language models stay.</p>
+
+<h2>What is stored on this computer</h2>
+<div class="defs">
+  <dl>
+    <dt>Settings</dt><dd>The values of the settings window and the size of the main window.</dd>
+    <dt>Accounts</dt><dd>Names, addresses and servers, encrypted for your Windows account. The password is only stored when you tick <b>Save the password</b>; otherwise BreezeMail asks for it after every start. For Outlook.com, <b>Stay signed in</b> stores a key from Microsoft instead of a password.</dd>
+    <dt>Contacts</dt><dd>Names, addresses and types, encrypted for your Windows account.</dd>
+    <dt>API keys</dt><dd>Keys for Claude or ChatGPT, encrypted for your Windows account.</dd>
+    <dt>Language models</dt><dd>Only when you download one, in %LOCALAPPDATA%\BreezeMail\models. They contain nothing about you; delete them in the settings.</dd>
+    <dt>Attachments you save</dt><dd>Only where you save them.</dd>
+    <dt>Attachments you open</dt><dd>A temporary, read-only copy in %LOCALAPPDATA%\BreezeMail\opened. It is deleted when BreezeMail exits or you burn everything, or at the next start if another program still uses it. That program may remember the file name or keep a copy of its own.</dd>
+  </dl>
+</div>
+<p>Everything except language models and saved or opened attachments is in the registry below <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>.
+Uninstalling BreezeMail removes it and the language models; installing a newer version keeps them.</p>
+<div class="callout note">Windows itself may write memory to its page file or hibernation file. Turn on BitLocker to protect those.</div>
+
+<h2>Settings</h2>
+<div class="defs">
+  <dl>
+    <dt>Start at login</dt><dd>Windows starts BreezeMail when you log in. It stays in the system tray and looks for new mail; without a saved password it opens its window to ask for it.</dd>
+    <dt>Language</dt><dd>The language of BreezeMail. Until you choose one, it is the language of Windows.</dd>
+    <dt>Dark mode</dt><dd>Switches BreezeMail to dark colours.</dd>
+    <dt>Route</dt><dd><b>Direct</b> connects to the servers itself. <b>Tor Browser</b> and <b>Tor service</b> hide your address from your provider; Tor must be running. <b>Custom SOCKS5</b> uses your own proxy.</dd>
+    <dt>DNS over HTTPS resolver</dt><dd>Looks up server names for the direct route, so your network does not see them.</dd>
+    <dt>Strict TLS 1.3 only</dt><dd>Refuses servers that only speak TLS 1.2.</dd>
+    <dt>Block all remote pictures</dt><dd>Never loads remote pictures, not even for trusted contacts.</dd>
+    <dt>New mail</dt><dd>Minutes between two checks; 0 turns the automatic check off. Notifications name the account only, never the sender or subject.</dd>
+    <dt>Label mails with</dt><dd>Off by default. <b>A model on this computer</b> keeps your mails here (see below). <b>Claude</b> and <b>ChatGPT</b> need an API key, which you create at platform.claude.com or platform.openai.com and pay for there; it is not the same as a subscription to their apps. Smaller models cost less: press <b>Load models</b> to choose one.</dd>
+  </dl>
+</div>
+<p>The lock next to an account shows how the connection is encrypted and which certificate the server has.</p>
+
+<h2>Labels on this computer</h2>
+<p>A language model can label your mails without sending them anywhere. It has to be downloaded once.</p>
+<ol>
+  <li>Open <b>Settings</b> and set <b>Label mails with</b> to <b>A model on this computer</b>.</li>
+  <li>Choose a model and press <b>Download</b>. You can press <b>Cancel</b> and go on later with <b>Continue</b>.</li>
+  <li>Open an inbox. Unread mails first show <b>???</b> and then get their labels one after another.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>Qwen 3.5 2B</dt><dd>Smaller and faster: 2.0 GB to download, 2.3 GB of free memory, one to about ten seconds for a mail.</dd>
+    <dt>Gemma 4 E4B</dt><dd>More often right, but slower: 5.2 GB to download, 5.6 GB of free memory, two to about twenty seconds for a mail.</dd>
+    <dt>Ministral 3 3B</dt><dd>More often right than Qwen, but slower: 3.7 GB to download, 4.3 GB of free memory, three to about thirty seconds for a mail.</dd>
+    <dt>EuroLLM 1.7B</dt><dd>Fast, but its labels are mostly wrong and its texts poor: 1.8 GB to download, 2.1 GB of free memory, one to about ten seconds for a mail.</dd>
+    <dt>Granite 4.2 3B</dt><dd>Right about as often as Qwen, but slower: 3.9 GB to download, 4.2 GB of free memory, three to about thirty seconds for a mail.</dd>
+    <dt>Delete</dt><dd>Removes the chosen model from this computer.</dd>
+  </dl>
+</div>
+<div class="callout note">The model comes from Hugging Face, who see your internet address and which model you download, but nothing about your mails. With a graphics card (Vulkan) that has enough free memory, the model runs there and needs only a fraction of these times; otherwise it runs on the processor. The processor must know AVX2, as most processors since 2015 do.</div>
+
+<h2>Labels by Claude or ChatGPT</h2>
+<div class="callout note">With Claude or ChatGPT turned on, the sender, the subject and up to 2000 characters of unread mails leave your computer and go to Anthropic or OpenAI. Choose a model on this computer, or leave labels off, if your mails must stay between you and your provider.</div>
+
+<h2>Keyboard</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+N</dt><dd>New message</dd>
+    <dt>Ctrl+R, Ctrl+Shift+R</dt><dd>Reply, reply to all</dd>
+    <dt>Ctrl+L, Ctrl+Shift+L</dt><dd>Forward, forward original</dd>
+    <dt>Ctrl+Enter</dt><dd>Send</dd>
+    <dt>Ctrl+A</dt><dd>Select all mails of the list. Press <b>Show older mails</b> first to include those. Ctrl or Shift and a click select some of them.</dd>
+    <dt>Delete</dt><dd>Move the mail or the selected mails to the trash; in the trash, delete them for good</dd>
+    <dt>Ctrl+Shift+G</dt><dd>Flag the mail or the selected mails, or remove the flag</dd>
+    <dt>F5</dt><dd>Check for new mail</dd>
+    <dt>Ctrl+F</dt><dd>Search</dd>
+    <dt>Ctrl+Tab, Ctrl+W</dt><dd>Next tab, close tab</dd>
+    <dt>Ctrl++, Ctrl+-, Ctrl+0</dt><dd>Larger, smaller, normal text (also Ctrl and the mouse wheel)</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Contacts</dd>
+    <dt>Ctrl+Shift+Delete</dt><dd>Burn everything</dd>
+    <dt>Ctrl+, and F1</dt><dd>Settings and help</dd>
+  </dl>
+</div>
+
+</body>
+</html>

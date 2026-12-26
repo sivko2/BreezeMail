@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<title>BreezeMail palīdzība</title>
+</head>
+<body>
+
+<h2>Laipni lūdzam programmā BreezeMail</h2>
+<p>BreezeMail ir <b>privāta, viegla e-pasta programma</b>: <i style="color:{{accent}}">bezsvara kustībā, nesatricināma privātumā</i>. Tā lasa jūsu pastu tieši no pakalpojuma sniedzēja, glabā to tikai atmiņā un nekad neļauj vēstulei sazināties ar sūtītāju.</p>
+<div class="cards">
+  <div class="card"><h3>Vēstules netiek glabātas</h3><p>Vēstules, attēli un meklēšanas rezultāti atrodas atmiņā. Kad BreezeMail tiek aizvērta, tie pazūd no šī datora; pakalpojuma serverī tie paliek.</p></div>
+  <div class="card"><h3>Tikai droši savienojumi</h3><p>Nepieciešams TLS 1.2 vai jaunāks, un sertifikāti vienmēr tiek pārbaudīti. Bez šifrēšanas turpināt nevar.</p></div>
+  <div class="card"><h3>Bez attāliem attēliem</h3><p>Sūtītāji izmanto attālos attēlus, lai redzētu, kad un kur lasāt vēstuli. BreezeMail tos ielādē tikai tad, kad vēlaties.</p></div>
+  <div class="card"><h3>Izsekotāji noņemti</h3><p>Izsekošanas pikseļi un zināmu izsekotāju attēli nekad netiek ielādēti, pat ne uzticamiem sūtītājiem.</p></div>
+  <div class="card"><h3>Nekaitīgas vēstules</h3><p>Skripti, veidlapas, ietvari un paslēptās daļas tiek izmestas, pirms vēstule tiek parādīta.</p></div>
+  <div class="card"><h3>Privāts DNS vai Tor</h3><p>Serveru nosaukumi tiek meklēti ar DNS pār HTTPS, vai arī viss iet caur Tor.</p></div>
+</div>
+
+<h2>Darba sākšana</h2>
+<p>Startējot BreezeMail divas sekundes rāda ievadu, ievieto savu ikonu <b>paziņojumu apgabalā</b> (blakus pulkstenim) un atver savu logu.</p>
+<ol>
+  <li>Nospiediet <b>Pievienot kontu</b> un izvēlieties pasta pakalpojumu: Gmail, iCloud Mail, QQ Mail un Yahoo Mail jau ir iestatīti. Jebkuram citam vienkārši ievadiet savu adresi.</li>
+  <li>Ievadiet vārdu, e-pasta adresi un paroli. Ja pakalpojumam vajadzīga lietotnes parole, BreezeMail paskaidro, kā to iegūt, un atver attiecīgo lapu.</li>
+  <li>Ja izmantojat citu pakalpojumu, pārbaudiet serverus. BreezeMail piedāvā parastos nosaukumus, nevienam nejautājot; pareizie ir norādīti pakalpojuma palīdzības lapās.</li>
+  <li>Nospiediet <b>Pievienot</b>. Kreisajā pusē parādās mapes, un atveras iesūtne.</li>
+</ol>
+<div class="callout note">Gmail, iCloud, Yahoo, AOL un Fastmail pieprasa <b>lietotnes paroli</b>, QQ Mail – <b>autorizācijas kodu</b>. Izveidojiet to tur sava konta iestatījumos un lietojiet parastās paroles vietā.</div>
+<div class="callout note"><b>Outlook.com un Hotmail</b> pierakstāties pārlūkā, un BreezeMail nekad neredz jūsu paroli. Vispirms ieslēdziet IMAP vietnē Outlook.com: Iestatījumi &gt; Pasts &gt; Pārsūtīšana un IMAP. Pārlūks neizmanto BreezeMail maršrutu caur Tor vai starpniekserveri.</div>
+<div class="callout tip">Loga aizvēršana neaptur BreezeMail; tā turpina pārbaudīt jaunas vēstules no paziņojumu apgabala. Skaitlis uz ikonas rāda nelasītās vēstules iesūtnēs, un par jaunām vēstulēm tur tiek paziņots divas sekundes. Lai izietu, izmantojiet <b>BreezeMail &gt; Iziet</b>.</div>
+
+<h2>Vēstuļu lasīšana</h2>
+<div class="defs">
+  <dl>
+    <dt>Vēstules atvēršana</dt><dd>Noklikšķiniet uz tās, lai lasītu labajā pusē, vai veiciet dubultklikšķi, lai atvērtu atsevišķā cilnē.</dd>
+    <dt>Sūtītājs</dt><dd>Adrese vienmēr ir redzama blakus vārdam, jo vārdus ir viegli viltot. Viltot var arī adreses, tāpēc esiet uzmanīgi ar negaidītām vēstulēm.</dd>
+    <dt>Attālie attēli</dt><dd><b>Ielādēt vienreiz</b> ielādē šīs vēstules attēlus. <b>Uzticēties sūtītājam</b> pievieno sūtītāju kontaktpersonām un vienmēr ielādē viņa vēstuļu attēlus.</dd>
+    <dt>Vārdi sarakstā</dt><dd>Sarakstā redzams sūtītāja vārds, bet nosūtīto vēstuļu mapē – “Kam:” un saņēmējs. Ja kādam ir tāds pats vārds kā jums, piemēram, jūsu otrajai adresei, tiek rādīta arī adrese.</dd>
+    <dt>Biļeteni</dt><dd>Tie izskatās vienkāršāki nekā pārlūkā, jo BreezeMail to nesatur. Ļoti garu biļetenu atvēršana var aizņemt brīdi.</dd>
+    <dt>Saites</dt><dd>Norādiet uz saiti, lai loga apakšā redzētu tās adresi. Klikšķis vispirms parāda, uz kuru vietni tā ved. Saites uz http lapām tiek mainītas uz https, un izsekošanas kodi tiek noņemti.</dd>
+    <dt>Pielikumi</dt><dd>Noklikšķiniet uz pielikuma, lai to saglabātu. PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI un MKV failus BreezeMail piedāvā arī atvērt ar programmu, ko tiem izmanto Windows. Windows uzzina, ka fails nāk no interneta, tāpēc brīdina pirms bīstama faila palaišanas. BreezeMail nekad neatver failu bez jautāšanas.</dd>
+    <dt>Karodziņš</dt><dd>Karodziņš virs vēstules to atzīmē, lai jūs to atkal atrastu sarakstā. Ar peles labo pogu noklikšķiniet uz saraksta, lai pieliktu karodziņu vēstulei vai visām atlasītajām. Karodziņu glabā pakalpojuma sniedzējs, tāpēc to rāda arī citas jūsu pasta programmas (dažas to sauc par zvaigznīti).</dd>
+    <dt>Marķējumi</dt><dd>Kad tos ieslēdzat iestatījumos, nelasītās vēstules starp 50 jaunākajām iesūtnē tiek atzīmētas ar <b>ATBILDĒT</b> (dzeltens: gaida atbildi), <b>OK</b> (zaļš: vēstule, kurai atbilde nav vajadzīga), <b>ARHĪVS</b> (zils: ikdienas pasts) vai <b>MĒSTULE</b> (sarkans: iespējama mēstule). <b>???</b> (melns, tumšajā režīmā balts) nozīmē, ka vēstule vēl nav pārbaudīta. Vēstule ir <b>OK</b>, ja vien modelis nav pietiekami pārliecināts par ko citu. Marķējumi pazūd, kad BreezeMail tiek aizvērta; citas pasta programmas tos neredz. Marķējums ir minējums un var būt nepareizs. Nekas netiek pārvietots vai dzēsts.</dd>
+    <dt>Dzēst</dt><dd>Pārvieto vēstuli uz atkritni. Atkritnē vēstule pēc jautājuma tiek neatgriezeniski dzēsta.</dd>
+    <dt>Meklēt</dt><dd>Rakstiet laukā augšpusē un nospiediet Enter. Pakalpojuma serveris meklē redzamajā mapē; Escape atkal parāda visas vēstules.</dd>
+  </dl>
+</div>
+
+<h2>Vēstuļu rakstīšana</h2>
+<p>Nospiediet <b>Jauna vēstule</b> vai atbildiet uz vēstuli ar bultiņām virs tās. Katrai rakstāmajai vēstulei ir sava cilne. Vēstules tiek sūtītas kā vienkāršs teksts, ko var izlasīt jebkura programma un kurā neko nevar paslēpt.</p>
+<div class="defs">
+  <dl>
+    <dt>Saņēmēji</dt><dd>Atdaliet adreses ar komatiem. Rakstot tiek piedāvātas kontaktpersonas; nospiediet Enter, lai izvēlētos.</dd>
+    <dt>Pārsūtīt oriģinālu</dt><dd>Poga blakus <b>Pārsūtīt</b> (aploksne ar kvadrātu) sāk vēstuli ar to pašu tematu, tekstu un pielikumiem, bet bez “Fwd:” un bez sākotnējā sūtītāja, datuma un saņēmējiem, kā jaunu vēstuli no jums.</dd>
+    <dt>Valodas modeļa pirmais teksts</dt><dd>Ja iestatījumos (pie etiķetēm) ir iestatīts valodas modelis, BreezeMail, atbildot, atbildot visiem un pārsūtot, jautā, vai tam uzrakstīt pirmo tekstu: ģimenei, draugam, kolēģim, paziņam vai oficiālu. Kontaktpersonas veids jau ir izvēlēts. Ar modeli šajā datorā vēstule paliek šeit; Claude un ChatGPT saņem sūtītāja vārdu, tematu un līdz 4000 rakstzīmēm. Pārbaudiet tekstu, jo tas var būt kļūdains vai izdomāts; nekas netiek nosūtīts, pirms nospiežat <b>Sūtīt</b>. Gemma 4 E4B raksta daudz labāk nekā Qwen 3.5 2B.</dd>
+    <dt>Diskrētā kopija</dt><dd>Šie saņēmēji saņem vēstuli, bet neviens cits viņus neredz.</dd>
+    <dt>Pielikumi</dt><dd>Nospiediet <b>Pievienot failu</b> vai nometiet failus uz loga (katrs līdz 50 MB; daudzi pakalpojumi atļauj mazāk).</dd>
+    <dt>Skenēt</dt><dd>Ja datoram ir skeneris, <b>Skenēt</b> blakus <b>Pievienot failu</b> skenē vienu vai vairākas lapas (A4) un pievieno tās kā vienu PDF dokumentu. BreezeMail glabā lapas tikai atmiņā; jūsu skenera programmatūra var darboties citādi.</dd>
+    <dt>Kopēt</dt><dd>Katras nosūtītās vēstules kopija tiek saglabāta pakalpojuma nosūtīto vēstuļu mapē.</dd>
+  </dl>
+</div>
+<div class="callout note">BreezeMail nesaglabā melnrakstus. Tā pajautā, pirms tiek aizvērta cilne ar nenosūtītu vēstuli.</div>
+<div class="callout ok">Jūsu vēstules neko neatklāj par jūsu datoru: ne programmas nosaukumu, ne datora nosaukumu, ne laika joslu.</div>
+
+<h2>Kontaktpersonas un uzticēšanās</h2>
+<p>Atveriet <b>Kontaktpersonas</b>, lai pievienotu, mainītu un noņemtu personas. Kontaktpersonas ir šifrētas jūsu Windows kontam. Katrai kontaktpersonai izvēlieties veidu: ģimenes loceklis, draugs, kolēģis, paziņa, oficiāla persona vai cits.</p>
+<div class="trust" level="high"><b>Uzticama kontaktpersona</b>: attālie attēli tās vēstulēs tiek ielādēti bez jautāšanas. Izsekotāji joprojām tiek bloķēti.</div>
+<div class="trust" level="medium"><b>Citas kontaktpersonas</b>: to adreses tiek piedāvātas rakstot. Attālie attēli tiek ielādēti tikai pēc pieprasījuma.</div>
+<div class="trust" level="low"><b>Visi pārējie</b>: attālie attēli tiek ielādēti tikai pēc pieprasījuma.</div>
+
+<h2>Sadedzināšana</h2>
+<p><b>BreezeMail &gt; Sadedzināt visu</b> izrakstās no visiem kontiem, aizver visas cilnes un izdzēš no atmiņas vēstules, attēlus un nesaglabātās paroles. Vēstules serverī, konti, kontaktpersonas, API atslēgas un lejupielādētie valodas modeļi paliek.</p>
+
+<h2>Kas tiek glabāts šajā datorā</h2>
+<div class="defs">
+  <dl>
+    <dt>Iestatījumi</dt><dd>Iestatījumu loga vērtības un galvenā loga izmērs.</dd>
+    <dt>Konti</dt><dd>Vārdi, adreses un serveri, šifrēti jūsu Windows kontam. Parole tiek saglabāta tikai tad, ja atzīmējat <b>Saglabāt paroli</b>; citādi BreezeMail to prasa pēc katras startēšanas. Outlook.com gadījumā <b>Palikt pierakstītam</b> paroles vietā saglabā Microsoft atslēgu.</dd>
+    <dt>Kontaktpersonas</dt><dd>Vārdi, adreses un veidi, šifrēti jūsu Windows kontam.</dd>
+    <dt>API atslēgas</dt><dd>Claude vai ChatGPT atslēgas, šifrētas jūsu Windows kontam.</dd>
+    <dt>Valodas modeļi</dt><dd>Tikai tad, ja kādu lejupielādējat, mapē %LOCALAPPDATA%\BreezeMail\models. Tajos nav nekā par jums; izdzēsiet tos iestatījumos.</dd>
+    <dt>Jūsu saglabātie pielikumi</dt><dd>Tikai tur, kur tos saglabājat.</dd>
+    <dt>Jūsu atvērtie pielikumi</dt><dd>Pagaidu kopija tikai lasīšanai mapē %LOCALAPPDATA%\BreezeMail\opened. Tā tiek izdzēsta, kad BreezeMail tiek aizvērta vai kad visu sadedzināt, vai nākamajā palaišanas reizē, ja to vēl izmanto cita programma. Tā programma var atcerēties faila nosaukumu vai paturēt savu kopiju.</dd>
+  </dl>
+</div>
+<p>Viss, izņemot valodas modeļus un saglabātos vai atvērtos pielikumus, atrodas reģistrā zem <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. Atinstalējot BreezeMail, šie dati un valodas modeļi tiek noņemti; instalējot jaunāku versiju, tie paliek.</p>
+<div class="callout note">Pati Windows sistēma var ierakstīt atmiņu lapošanas vai hibernācijas failā. Lai tos aizsargātu, ieslēdziet BitLocker.</div>
+
+<h2>Iestatījumi</h2>
+<div class="defs">
+  <dl>
+    <dt>Startēt pēc pierakstīšanās</dt><dd>Windows startē BreezeMail, kad pierakstāties. Tā paliek paziņojumu apgabalā un pārbauda jaunas vēstules; ja parole nav saglabāta, tā atver logu, lai to pajautātu.</dd>
+    <dt>Valoda</dt><dd>BreezeMail valoda. Kamēr neizvēlaties citu, tā ir Windows valoda.</dd>
+    <dt>Tumšais režīms</dt><dd>Pārslēdz BreezeMail uz tumšām krāsām.</dd>
+    <dt>Maršruts</dt><dd><b>Tieši</b> pati izveido savienojumu ar serveriem. <b>Tor Browser</b> un <b>Tor pakalpojums</b> slēpj jūsu adresi no pasta pakalpojuma; Tor ir jādarbojas. <b>Savs SOCKS5</b> izmanto jūsu starpniekserveri.</dd>
+    <dt>DNS pār HTTPS pakalpojums</dt><dd>Atrod serveru nosaukumus tiešajam maršrutam, lai jūsu tīkls tos neredzētu.</dd>
+    <dt>Stingri tikai TLS 1.3</dt><dd>Noraida serverus, kas prot tikai TLS 1.2.</dd>
+    <dt>Bloķēt visus attālos attēlus</dt><dd>Nekad neielādē attālos attēlus, pat ne uzticamām kontaktpersonām.</dd>
+    <dt>Jauns pasts</dt><dd>Minūtes starp divām pārbaudēm; 0 izslēdz automātisko pārbaudi. Paziņojumos minēts tikai konts, nekad sūtītājs vai temats.</dd>
+    <dt>Marķēt vēstules ar</dt><dd>Pēc noklusējuma izslēgts. <b>Modelis šajā datorā</b> patur jūsu vēstules šeit (skatīt zemāk). <b>Claude</b> un <b>ChatGPT</b> pieprasa API atslēgu, ko izveidojat vietnē platform.claude.com vai platform.openai.com un par ko maksājat tur; tas nav tas pats, kas to lietotņu abonements. Mazāki modeļi maksā mazāk: nospiediet <b>Ielādēt modeļus</b>, lai izvēlētos.</dd>
+  </dl>
+</div>
+<p>Slēdzene blakus kontam rāda, kā savienojums ir šifrēts un kāds sertifikāts ir serverim.</p>
+
+<h2>Marķējumi šajā datorā</h2>
+<p>Valodas modelis var marķēt jūsu vēstules, nekur tās nesūtot. Tas vienreiz jālejupielādē.</p>
+<ol>
+  <li>Atveriet <b>Iestatījumi</b> un iestatiet <b>Marķēt vēstules ar</b> uz <b>Modelis šajā datorā</b>.</li>
+  <li>Izvēlieties modeli un nospiediet <b>Lejupielādēt</b>. Varat nospiest <b>Atcelt</b> un vēlāk turpināt ar <b>Turpināt</b>.</li>
+  <li>Atveriet iesūtni. Nelasītās vēstules vispirms rāda <b>???</b> un tad cita pēc citas saņem marķējumus.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>Qwen 3.5 2B</dt><dd>Mazāks un ātrāks: lejupielāde 2,0 GB, 2,3 GB brīvas atmiņas, no vienas līdz apmēram desmit sekundēm vēstulei.</dd>
+    <dt>Gemma 4 E4B</dt><dd>Biežāk pareizs, bet lēnāks: lejupielāde 5,2 GB, 5,6 GB brīvas atmiņas, no divām līdz apmēram divdesmit sekundēm vēstulei.</dd>
+    <dt>Ministral 3 3B</dt><dd>Biežāk pareizs nekā Qwen, bet lēnāks: lejupielāde 3,7 GB, 4,3 GB brīvas atmiņas, no trim līdz apmēram trīsdesmit sekundēm vēstulei.</dd>
+    <dt>EuroLLM 1.7B</dt><dd>Ātrs, bet tā etiķetes lielākoties ir nepareizas un teksti vāji: lejupielāde 1,8 GB, 2,1 GB brīvas atmiņas, no vienas līdz apmēram desmit sekundēm vēstulei.</dd>
+    <dt>Granite 4.2 3B</dt><dd>Pareizs apmēram tikpat bieži kā Qwen, bet lēnāks: lejupielāde 3,9 GB, 4,2 GB brīvas atmiņas, no trim līdz apmēram trīsdesmit sekundēm vēstulei.</dd>
+    <dt>Dzēst</dt><dd>Noņem izvēlēto modeli no šī datora.</dd>
+  </dl>
+</div>
+<div class="callout note">Modelis nāk no Hugging Face, kas redz jūsu interneta adresi un lejupielādējamo modeli, bet neko par jūsu vēstulēm. Ja videokartei (Vulkan) ir pietiekami daudz brīvas atmiņas, modelis darbojas tajā un tam vajag tikai daļu no šī laika; citādi tas darbojas procesorā. Procesoram jāatbalsta AVX2, kā lielākajai daļai procesoru kopš 2015. gada.</div>
+
+<h2>Claude vai ChatGPT marķējumi</h2>
+<div class="callout note">Ja ir ieslēgts Claude vai ChatGPT, nelasīto vēstuļu sūtītājs, temats un līdz 2000 rakstzīmēm pamet jūsu datoru un nonāk uzņēmumā Anthropic vai OpenAI. Izvēlieties modeli šajā datorā vai atstājiet marķējumus izslēgtus, ja vēstulēm jāpaliek starp jums un pakalpojuma sniedzēju.</div>
+
+<h2>Tastatūra</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+N</dt><dd>Jauna vēstule</dd>
+    <dt>Ctrl+R, Ctrl+Shift+R</dt><dd>Atbildēt, atbildēt visiem</dd>
+    <dt>Ctrl+L, Ctrl+Shift+L</dt><dd>Pārsūtīt, pārsūtīt oriģinālu</dd>
+    <dt>Ctrl+Enter</dt><dd>Sūtīt</dd>
+    <dt>Ctrl+A</dt><dd>Atlasa visas saraksta vēstules. Lai iekļautu arī vecākās, vispirms nospiediet <b>Rādīt vecākas vēstules</b>. Ctrl vai Shift un klikšķis atlasa dažas no tām.</dd>
+    <dt>Del</dt><dd>Pārvieto vēstuli vai atlasītās vēstules uz atkritni; atkritnē tās neatgriezeniski dzēš</dd>
+    <dt>Ctrl+Shift+G</dt><dd>Pieliek karodziņu vēstulei vai atlasītajām vēstulēm vai to noņem</dd>
+    <dt>F5</dt><dd>Pārbaudīt jaunas vēstules</dd>
+    <dt>Ctrl+F</dt><dd>Meklēt</dd>
+    <dt>Ctrl+Tab, Ctrl+W</dt><dd>Nākamā cilne, aizvērt cilni</dd>
+    <dt>Ctrl++, Ctrl+-, Ctrl+0</dt><dd>Lielāks, mazāks, parasts teksts (arī Ctrl un peles ritenītis)</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Kontaktpersonas</dd>
+    <dt>Ctrl+Shift+Del</dt><dd>Sadedzināt visu</dd>
+    <dt>Ctrl+, / F1</dt><dd>Iestatījumi, palīdzība</dd>
+  </dl>
+</div>
+
+</body>
+</html>

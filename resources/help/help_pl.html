@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Pomoc BreezeMail</title>
+</head>
+<body>
+
+<h2>Witamy w BreezeMail</h2>
+<p>BreezeMail to <b>prywatny, lekki klient poczty e-mail</b>: <i style="color:{{accent}}">lekkość w ruchu, niezachwiana prywatność</i>. Czyta pocztę bezpośrednio u dostawcy, przechowuje ją tylko w pamięci i nigdy nie pozwala wiadomości skontaktować się z nadawcą.</p>
+<div class="cards">
+  <div class="card"><h3>Wiadomości nie są zapisywane</h3><p>Wiadomości, obrazy i wyniki wyszukiwania znajdują się w pamięci. Po zakończeniu programu BreezeMail znikają z tego komputera; pozostają na serwerze dostawcy.</p></div>
+  <div class="card"><h3>Tylko bezpieczne połączenia</h3><p>Wymagany jest TLS 1.2 lub nowszy, a certyfikaty są zawsze sprawdzane. Bez szyfrowania nie można przejść dalej.</p></div>
+  <div class="card"><h3>Bez zdalnych obrazów</h3><p>Nadawcy używają zdalnych obrazów, aby zobaczyć, kiedy i gdzie czytasz wiadomość. BreezeMail wczytuje je tylko wtedy, gdy tego chcesz.</p></div>
+  <div class="card"><h3>Usuwanie elementów śledzących</h3><p>Piksele śledzące i obrazy znanych firm śledzących nigdy nie są wczytywane, nawet od zaufanych nadawców.</p></div>
+  <div class="card"><h3>Nieszkodliwe wiadomości</h3><p>Skrypty, formularze, ramki i ukryte części są usuwane przed wyświetleniem wiadomości.</p></div>
+  <div class="card"><h3>Prywatny DNS lub Tor</h3><p>Nazwy serwerów są wyszukiwane przez DNS przez HTTPS albo wszystko przechodzi przez Tor.</p></div>
+</div>
+
+<h2>Pierwsze kroki</h2>
+<p>Po uruchomieniu BreezeMail przez dwie sekundy pokazuje ekran powitalny, umieszcza ikonę w <b>zasobniku systemowym</b> (obok zegara) i otwiera okno.</p>
+<ol>
+  <li>Naciśnij <b>Dodaj konto</b> i wybierz dostawcę poczty: Gmail, iCloud Mail, QQ Mail i Yahoo Mail są już skonfigurowane. W przypadku innych po prostu podaj swój adres.</li>
+  <li>Podaj imię i nazwisko, adres e-mail i hasło. Jeśli dostawca wymaga hasła do aplikacji, BreezeMail powie, jak je uzyskać, i otworzy odpowiednią stronę.</li>
+  <li>W przypadku innego dostawcy sprawdź serwery. BreezeMail proponuje typowe nazwy, nikogo nie pytając; właściwe znajdziesz na stronach pomocy dostawcy.</li>
+  <li>Naciśnij <b>Dodaj</b>. Po lewej pojawią się foldery i otworzy się folder Odebrane.</li>
+</ol>
+<div class="callout note">Gmail, iCloud, Yahoo, AOL i Fastmail wymagają <b>hasła do aplikacji</b>, a QQ Mail <b>kodu autoryzacji</b>. Utwórz go w ustawieniach konta u dostawcy i używaj zamiast zwykłego hasła.</div>
+<div class="callout note">W przypadku <b>Outlook.com i Hotmail</b> logujesz się w przeglądarce, a BreezeMail nigdy nie widzi Twojego hasła. Najpierw włącz IMAP w Outlook.com w Ustawienia &gt; Poczta &gt; Przesyłanie dalej i IMAP. Przeglądarka nie używa trasy Tor ani proxy programu BreezeMail.</div>
+<div class="callout tip">Zamknięcie okna nie kończy programu BreezeMail; nadal sprawdza on nową pocztę z zasobnika. Liczba na ikonie to liczba nieprzeczytanych wiadomości w folderach Odebrane, a nowa poczta jest tam ogłaszana przez dwie sekundy. Aby zakończyć, użyj <b>BreezeMail &gt; Zakończ</b>.</div>
+
+<h2>Czytanie poczty</h2>
+<div class="defs">
+  <dl>
+    <dt>Otwieranie wiadomości</dt><dd>Kliknij ją, aby przeczytać po prawej, albo kliknij dwukrotnie, aby otworzyć ją na osobnej karcie.</dd>
+    <dt>Nadawca</dt><dd>Adres jest zawsze pokazany obok nazwy, bo nazwy łatwo sfałszować. Adresy też można sfałszować, więc uważaj na nieoczekiwane wiadomości.</dd>
+    <dt>Zdalne obrazy</dt><dd><b>Wczytaj raz</b> wczytuje obrazy tej wiadomości. <b>Zaufaj nadawcy</b> dodaje nadawcę do kontaktów i zawsze wczytuje obrazy z jego wiadomości.</dd>
+    <dt>Nazwy na liście</dt><dd>Lista pokazuje nazwę nadawcy, a w folderze wysłanych „Do:” i odbiorcę. Gdy ktoś nazywa się tak samo jak Ty, na przykład Twój drugi adres, pokazany jest też adres.</dd>
+    <dt>Biuletyny</dt><dd>Wyglądają prościej niż w przeglądarce, bo BreezeMail jej nie zawiera. Otwarcie bardzo długich może chwilę potrwać.</dd>
+    <dt>Linki</dt><dd>Wskaż link, aby zobaczyć jego adres u dołu okna. Kliknięcie najpierw pokazuje, do jakiej witryny prowadzi. Linki do stron http są zmieniane na https, a kody śledzące usuwane.</dd>
+    <dt>Załączniki</dt><dd>Kliknij załącznik, aby go zapisać. Pliki PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI i MKV BreezeMail proponuje także otworzyć w programie, którego Windows do nich używa. Windows otrzymuje informację, że plik pochodzi z internetu, więc ostrzega przed uruchomieniem niebezpiecznego pliku. BreezeMail nigdy nie otwiera pliku bez pytania.</dd>
+    <dt>Flaga</dt><dd>Flaga nad wiadomością oznacza ją, aby łatwo było ją znaleźć na liście. Kliknij listę prawym przyciskiem, aby oflagować wiadomość lub wszystkie wybrane. Flagę przechowuje dostawca, więc pokazują ją też inne Twoje programy pocztowe (niektóre nazywają ją gwiazdką).</dd>
+    <dt>Etykiety</dt><dd>Gdy włączysz je w ustawieniach, nieprzeczytane wiadomości spośród 50 najnowszych w folderze Odebrane są oznaczane jako <b>ODPOWIEDZ</b> (żółty: czeka na odpowiedź), <b>OK</b> (zielony: wiadomość, która jej nie wymaga), <b>ARCHIWUM</b> (niebieski: rutynowa poczta) lub <b>SPAM</b> (czerwony: możliwy spam). <b>???</b> (czarny, w trybie ciemnym biały) oznacza, że wiadomość nie została jeszcze sprawdzona. Wiadomość ma etykietę <b>OK</b>, chyba że model jest wystarczająco pewny czegoś innego. Etykiety znikają po zakończeniu programu BreezeMail; inne programy pocztowe ich nie widzą. Etykieta to przypuszczenie i może być błędna. Nic nie jest przenoszone ani usuwane.</dd>
+    <dt>Usuń</dt><dd>Przenosi wiadomość do kosza. W koszu wiadomość jest po pytaniu usuwana trwale.</dd>
+    <dt>Szukaj</dt><dd>Wpisz tekst w polu u góry i naciśnij Enter. Serwer dostawcy przeszukuje wyświetlany folder; Escape ponownie pokazuje wszystkie wiadomości.</dd>
+  </dl>
+</div>
+
+<h2>Pisanie poczty</h2>
+<p>Naciśnij <b>Nowa wiadomość</b> albo odpowiedz na wiadomość strzałkami nad nią. Każda pisana wiadomość ma własną kartę. Wiadomości są wysyłane jako zwykły tekst, który odczyta każdy program i w którym nie da się niczego ukryć.</p>
+<div class="defs">
+  <dl>
+    <dt>Odbiorcy</dt><dd>Oddzielaj adresy przecinkami. Podczas pisania podpowiadane są kontakty; naciśnij Enter, aby wybrać jeden z nich.</dd>
+    <dt>Prześlij oryginał</dt><dd>Przycisk obok <b>Prześlij dalej</b> (koperta z kwadratem) rozpoczyna wiadomość z tym samym tematem, tekstem i załącznikami, ale bez „Fwd:” i bez pierwotnego nadawcy, daty i odbiorców, jak nową wiadomość od Ciebie.</dd>
+    <dt>Pierwszy tekst z modelu językowego</dt><dd>Gdy w ustawieniach (przy etykietach) skonfigurowany jest model językowy, BreezeMail przy odpowiadaniu, odpowiadaniu wszystkim i przekazywaniu pyta, czy ma on napisać pierwszy tekst: dla rodziny, przyjaciela, współpracownika, znajomego lub oficjalny. Typ kontaktu jest już wybrany. Z modelem na tym komputerze wiadomość pozostaje tutaj; Claude i ChatGPT otrzymują nazwę nadawcy, temat i do 4000 znaków. Sprawdź tekst, bo może być błędny lub zmyślony; nic nie zostanie wysłane, zanim naciśniesz <b>Wyślij</b>. Gemma 4 E4B pisze znacznie lepiej niż Qwen 3.5 2B.</dd>
+    <dt>UDW</dt><dd>Ci odbiorcy otrzymują wiadomość, ale nikt inny ich nie widzi.</dd>
+    <dt>Załączniki</dt><dd>Naciśnij <b>Załącz</b> lub upuść pliki na okno (do 50 MB każdy; wielu dostawców pozwala na mniej).</dd>
+    <dt>Skanuj</dt><dd>Jeśli komputer ma skaner, <b>Skanuj</b> obok <b>Załącz</b> skanuje jedną lub więcej stron (A4) i dołącza je jako jeden dokument PDF. BreezeMail przechowuje strony tylko w pamięci; oprogramowanie Twojego skanera może działać inaczej.</dd>
+    <dt>Kopiuj</dt><dd>Kopia każdej wysłanej wiadomości jest zapisywana w folderze wysłanych u dostawcy.</dd>
+  </dl>
+</div>
+<div class="callout note">BreezeMail nie przechowuje wersji roboczych. Pyta przed zamknięciem karty z niewysłaną wiadomością.</div>
+<div class="callout ok">Twoje wiadomości nie zdradzają niczego o Twoim komputerze: ani nazwy programu, ani nazwy komputera, ani strefy czasowej.</div>
+
+<h2>Kontakty i zaufanie</h2>
+<p>Otwórz <b>Kontakty</b>, aby dodawać, zmieniać i usuwać osoby. Kontakty są szyfrowane dla Twojego konta Windows. Wybierz typ każdego kontaktu: członek rodziny, przyjaciel, współpracownik, znajomy, osoba oficjalna lub inny.</p>
+<div class="trust" level="high"><b>Zaufany kontakt</b>: zdalne obrazy z jego wiadomości są wczytywane bez pytania. Elementy śledzące nadal są blokowane.</div>
+<div class="trust" level="medium"><b>Inne kontakty</b>: ich adresy są podpowiadane podczas pisania. Zdalne obrazy są wczytywane tylko na żądanie.</div>
+<div class="trust" level="low"><b>Wszyscy inni</b>: zdalne obrazy są wczytywane tylko na żądanie.</div>
+
+<h2>Spalanie</h2>
+<p><b>BreezeMail &gt; Spal wszystko</b> wylogowuje ze wszystkich kont, zamyka wszystkie karty i wymazuje z pamięci wiadomości, obrazy i niezapisane hasła. Wiadomości na serwerze, konta, kontakty, klucze API i pobrane modele językowe pozostają.</p>
+
+<h2>Co jest zapisywane na tym komputerze</h2>
+<div class="defs">
+  <dl>
+    <dt>Ustawienia</dt><dd>Wartości z okna ustawień i rozmiar głównego okna.</dd>
+    <dt>Konta</dt><dd>Nazwy, adresy i serwery, szyfrowane dla Twojego konta Windows. Hasło jest zapisywane tylko po zaznaczeniu <b>Zapisz hasło</b>; w przeciwnym razie BreezeMail pyta o nie po każdym uruchomieniu. W przypadku Outlook.com opcja <b>Nie wylogowuj</b> zapisuje klucz od firmy Microsoft zamiast hasła.</dd>
+    <dt>Kontakty</dt><dd>Nazwy, adresy i typy, szyfrowane dla Twojego konta Windows.</dd>
+    <dt>Klucze API</dt><dd>Klucze do Claude lub ChatGPT, szyfrowane dla Twojego konta Windows.</dd>
+    <dt>Modele językowe</dt><dd>Tylko jeśli jakiś pobierzesz, w %LOCALAPPDATA%\BreezeMail\models. Nie zawierają niczego o Tobie; usuniesz je w ustawieniach.</dd>
+    <dt>Zapisane przez Ciebie załączniki</dt><dd>Tylko tam, gdzie je zapiszesz.</dd>
+    <dt>Otwierane przez Ciebie załączniki</dt><dd>Tymczasowa kopia tylko do odczytu w %LOCALAPPDATA%\BreezeMail\opened. Jest usuwana przy zamknięciu programu BreezeMail lub gdy wszystko spalisz, albo przy następnym uruchomieniu, jeśli inny program jeszcze jej używa. Ten program może zapamiętać nazwę pliku lub zachować własną kopię.</dd>
+  </dl>
+</div>
+<p>Wszystko oprócz modeli językowych i zapisanych lub otwartych załączników znajduje się w rejestrze pod <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. Odinstalowanie programu BreezeMail usuwa te dane i modele językowe; instalacja nowszej wersji je zachowuje.</p>
+<div class="callout note">Sam system Windows może zapisywać pamięć w pliku stronicowania lub hibernacji. Włącz BitLocker, aby je chronić.</div>
+
+<h2>Ustawienia</h2>
+<div class="defs">
+  <dl>
+    <dt>Uruchamiaj po zalogowaniu</dt><dd>Windows uruchamia BreezeMail po zalogowaniu. Program pozostaje w zasobniku i sprawdza nową pocztę; bez zapisanego hasła otwiera okno, aby o nie zapytać.</dd>
+    <dt>Język</dt><dd>Język programu BreezeMail. Dopóki go nie wybierzesz, jest to język systemu Windows.</dd>
+    <dt>Tryb ciemny</dt><dd>Przełącza BreezeMail na ciemne kolory.</dd>
+    <dt>Trasa</dt><dd><b>Bezpośrednio</b> łączy się z serwerami samodzielnie. <b>Tor Browser</b> i <b>Usługa Tor</b> ukrywają Twój adres przed dostawcą; Tor musi działać. <b>Własne SOCKS5</b> używa Twojego proxy.</dd>
+    <dt>Serwer DNS przez HTTPS</dt><dd>Wyszukuje nazwy serwerów dla trasy bezpośredniej, aby Twoja sieć ich nie widziała.</dd>
+    <dt>Wyłącznie TLS 1.3</dt><dd>Odrzuca serwery obsługujące tylko TLS 1.2.</dd>
+    <dt>Blokuj wszystkie zdalne obrazy</dt><dd>Nigdy nie wczytuje zdalnych obrazów, nawet dla zaufanych kontaktów.</dd>
+    <dt>Nowa poczta</dt><dd>Minuty między dwoma sprawdzeniami; 0 wyłącza automatyczne sprawdzanie. Powiadomienia podają tylko konto, nigdy nadawcę ani temat.</dd>
+    <dt>Oznaczaj wiadomości za pomocą</dt><dd>Domyślnie wyłączone. <b>Model na tym komputerze</b> zatrzymuje wiadomości tutaj (patrz niżej). <b>Claude</b> i <b>ChatGPT</b> wymagają klucza API, który tworzysz na platform.claude.com lub platform.openai.com i tam za niego płacisz; to nie to samo co subskrypcja ich aplikacji. Mniejsze modele kosztują mniej: naciśnij <b>Wczytaj modele</b>, aby wybrać jeden z nich.</dd>
+  </dl>
+</div>
+<p>Kłódka obok konta pokazuje, jak szyfrowane jest połączenie i jaki certyfikat ma serwer.</p>
+
+<h2>Etykiety na tym komputerze</h2>
+<p>Model językowy może oznaczać wiadomości bez wysyłania ich dokądkolwiek. Trzeba go raz pobrać.</p>
+<ol>
+  <li>Otwórz <b>Ustawienia</b> i ustaw <b>Oznaczaj wiadomości za pomocą</b> na <b>Model na tym komputerze</b>.</li>
+  <li>Wybierz model i naciśnij <b>Pobierz</b>. Możesz nacisnąć <b>Anuluj</b> i wrócić do pobierania później przyciskiem <b>Kontynuuj</b>.</li>
+  <li>Otwórz folder Odebrane. Nieprzeczytane wiadomości najpierw pokazują <b>???</b>, a potem kolejno otrzymują etykiety.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>Qwen 3.5 2B</dt><dd>Mniejszy i szybszy: 2,0 GB do pobrania, 2,3 GB wolnej pamięci, od jednej do około dziesięciu sekund na wiadomość.</dd>
+    <dt>Gemma 4 E4B</dt><dd>Częściej ma rację, ale jest wolniejszy: 5,2 GB do pobrania, 5,6 GB wolnej pamięci, od dwóch do około dwudziestu sekund na wiadomość.</dd>
+    <dt>Ministral 3 3B</dt><dd>Częściej ma rację niż Qwen, ale jest wolniejszy: 3,7 GB do pobrania, 4,3 GB wolnej pamięci, od trzech do około trzydziestu sekund na wiadomość.</dd>
+    <dt>EuroLLM 1.7B</dt><dd>Szybki, ale jego etykiety są przeważnie błędne, a teksty słabe: 1,8 GB do pobrania, 2,1 GB wolnej pamięci, od jednej do około dziesięciu sekund na wiadomość.</dd>
+    <dt>Granite 4.2 3B</dt><dd>Ma rację mniej więcej tak często jak Qwen, ale jest wolniejszy: 3,9 GB do pobrania, 4,2 GB wolnej pamięci, od trzech do około trzydziestu sekund na wiadomość.</dd>
+    <dt>Usuń</dt><dd>Usuwa wybrany model z tego komputera.</dd>
+  </dl>
+</div>
+<div class="callout note">Model pochodzi z Hugging Face, który widzi Twój adres internetowy i pobierany model, ale nic o Twoich wiadomościach. Jeśli karta graficzna (Vulkan) ma dość wolnej pamięci, model działa na niej i potrzebuje tylko ułamka tych czasów; w przeciwnym razie działa na procesorze. Procesor musi obsługiwać AVX2, jak większość procesorów od 2015 roku.</div>
+
+<h2>Etykiety od Claude lub ChatGPT</h2>
+<div class="callout note">Po włączeniu Claude lub ChatGPT nadawca, temat i do 2000 znaków nieprzeczytanych wiadomości opuszczają Twój komputer i trafiają do Anthropic lub OpenAI. Wybierz model na tym komputerze lub pozostaw etykiety wyłączone, jeśli wiadomości mają pozostać między Tobą a dostawcą.</div>
+
+<h2>Klawiatura</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+N</dt><dd>Nowa wiadomość</dd>
+    <dt>Ctrl+R, Ctrl+Shift+R</dt><dd>Odpowiedz, odpowiedz wszystkim</dd>
+    <dt>Ctrl+L, Ctrl+Shift+L</dt><dd>Prześlij dalej, prześlij oryginał</dd>
+    <dt>Ctrl+Enter</dt><dd>Wyślij</dd>
+    <dt>Ctrl+A</dt><dd>Zaznacza wszystkie wiadomości na liście. Najpierw naciśnij <b>Pokaż starsze wiadomości</b>, aby objąć także starsze. Ctrl lub Shift i kliknięcie zaznaczają niektóre z nich.</dd>
+    <dt>Delete</dt><dd>Przenosi wiadomość lub wybrane wiadomości do kosza; w koszu usuwa je trwale</dd>
+    <dt>Ctrl+Shift+G</dt><dd>Flaguje wiadomość lub wybrane wiadomości albo usuwa flagę</dd>
+    <dt>F5</dt><dd>Sprawdź nową pocztę</dd>
+    <dt>Ctrl+F</dt><dd>Szukaj</dd>
+    <dt>Ctrl+Tab, Ctrl+W</dt><dd>Następna karta, zamknij kartę</dd>
+    <dt>Ctrl++, Ctrl+-, Ctrl+0</dt><dd>Większy, mniejszy, normalny tekst (także Ctrl i kółko myszy)</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Kontakty</dd>
+    <dt>Ctrl+Shift+Delete</dt><dd>Spal wszystko</dd>
+    <dt>Ctrl+, / F1</dt><dd>Ustawienia, pomoc</dd>
+  </dl>
+</div>
+
+</body>
+</html>

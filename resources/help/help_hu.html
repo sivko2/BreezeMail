@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>BreezeMail súgó</title>
+</head>
+<body>
+
+<h2>Üdvözli a BreezeMail</h2>
+<p>A BreezeMail egy <b>privát, könnyű levelezőprogram</b>: <i style="color:{{accent}}">súlytalan mozgás, töretlen magánszféra</i>. A leveleit közvetlenül a szolgáltatójától olvassa, csak a memóriában tartja, és sosem engedi, hogy egy levél hazaüzenjen.</p>
+<div class="cards">
+  <div class="card"><h3>A levelek nem tárolódnak</h3><p>A levelek, a képek és a keresési találatok a memóriában vannak. Amikor a BreezeMail kilép, eltűnnek erről a számítógépről; a szolgáltató kiszolgálóján megmaradnak.</p></div>
+  <div class="card"><h3>Csak biztonságos kapcsolatok</h3><p>TLS 1.2 vagy újabb szükséges, és a tanúsítványok mindig ellenőrzésre kerülnek. Titkosítás nélkül nem lehet továbblépni.</p></div>
+  <div class="card"><h3>Nincsenek távoli képek</h3><p>A feladók távoli képekkel látják, mikor és hol olvas el egy levelet. A BreezeMail csak akkor tölti be őket, ha Ön akarja.</p></div>
+  <div class="card"><h3>Nyomkövetők eltávolítva</h3><p>A nyomkövető képpontok és az ismert nyomkövetők képei sosem töltődnek be, még megbízható feladóknál sem.</p></div>
+  <div class="card"><h3>Ártalmatlan levelek</h3><p>A parancsfájlok, űrlapok, keretek és rejtett részek a levél megjelenítése előtt eltávolításra kerülnek.</p></div>
+  <div class="card"><h3>Privát DNS vagy Tor</h3><p>A kiszolgálónevek HTTPS-en át működő DNS-sel oldódnak fel, vagy minden a Toron keresztül megy.</p></div>
+</div>
+
+<h2>Első lépések</h2>
+<p>Induláskor a BreezeMail két másodpercig a nyitóképét mutatja, az ikonját az <b>értesítési területre</b> teszi (az óra mellé), majd megnyitja az ablakát.</p>
+<ol>
+  <li>Nyomja meg ezt: <b>Fiók hozzáadása</b>, és válassza ki a levelezőszolgáltatóját: a Gmail, az iCloud Mail, a QQ Mail és a Yahoo Mail már be van állítva. Bármely másiknál csak írja be a címét.</li>
+  <li>Adja meg a nevét, az e-mail-címét és a jelszavát. Ha a szolgáltató alkalmazásjelszót kér, a BreezeMail elmondja, hogyan szerezheti meg, és megnyitja a megfelelő oldalt.</li>
+  <li>Más szolgáltatónál ellenőrizze a kiszolgálókat. A BreezeMail a szokásos neveket ajánlja fel anélkül, hogy bárkit megkérdezne; a helyeseket a szolgáltató súgóoldalain találja.</li>
+  <li>Nyomja meg ezt: <b>Hozzáadás</b>. Bal oldalon megjelennek a mappák, és megnyílnak a beérkezett üzenetek.</li>
+</ol>
+<div class="callout note">A Gmail, az iCloud, a Yahoo, az AOL és a Fastmail <b>alkalmazásjelszót</b>, a QQ Mail <b>engedélyezési kódot</b> kér. Hozza létre az ottani fiókja beállításaiban, és használja a szokásos jelszava helyett.</div>
+<div class="callout note">Az <b>Outlook.com és a Hotmail</b> esetén a böngészőjével jelentkezik be, és a BreezeMail sosem látja a jelszavát. Előbb kapcsolja be az IMAP-ot az Outlook.com oldalán: Beállítások &gt; Levelezés &gt; Továbbítás és IMAP. A böngésző nem használja a BreezeMail Tor- vagy proxyútvonalát.</div>
+<div class="callout tip">Az ablak bezárása nem állítja le a BreezeMailt; az értesítési területről tovább keresi az új leveleket. Az ikonon lévő szám a beérkezett olvasatlan leveleket számolja, és az új levelek ott két másodpercre megjelennek. A kilépéshez használja ezt: <b>BreezeMail &gt; Kilépés</b>.</div>
+
+<h2>Levelek olvasása</h2>
+<div class="defs">
+  <dl>
+    <dt>Levél megnyitása</dt><dd>Kattintson rá, hogy jobb oldalon elolvassa, vagy kattintson duplán, hogy saját lapon nyissa meg.</dd>
+    <dt>Feladó</dt><dd>A cím mindig látható a név mellett, mert a nevek könnyen hamisíthatók. A címek is hamisíthatók, ezért legyen óvatos a váratlan levelekkel.</dd>
+    <dt>Távoli képek</dt><dd>A <b>Betöltés egyszer</b> betölti ennek a levélnek a képeit. A <b>Megbízom a feladóban</b> felveszi a feladót a névjegyek közé, és mindig betölti a leveleinek képeit.</dd>
+    <dt>Nevek a listában</dt><dd>A lista a feladó nevét mutatja, az elküldött levelek mappájában pedig a „Címzett:” szót és a címzettet. Ha valakinek ugyanaz a neve, mint Önnek, például a másik címének, a cím is látható.</dd>
+    <dt>Hírlevelek</dt><dd>Egyszerűbbnek látszanak, mint böngészőben, mert a BreezeMail nem tartalmaz böngészőt. A nagyon hosszúak megnyitása eltarthat egy pillanatig.</dd>
+    <dt>Hivatkozások</dt><dd>Mutasson egy hivatkozásra, hogy az ablak alján lássa a címét. A kattintás először megmutatja, melyik webhelyre vezet. A http oldalakra mutató hivatkozások https-re változnak, és a nyomkövető kódok eltávolításra kerülnek.</dd>
+    <dt>Mellékletek</dt><dd>Kattintson egyre a mentéséhez. A PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI és MKV fájlokat a BreezeMail felajánlja megnyitni is azzal a programmal, amelyet a Windows használ hozzájuk. A Windows megtudja, hogy a fájl az internetről származik, ezért figyelmezteti Önt, mielőtt egy veszélyes fájl elindulna. A BreezeMail sosem nyit meg fájlt kérdés nélkül.</dd>
+    <dt>Zászló</dt><dd>A levél feletti zászló megjelöli a levelet, hogy újra megtalálja a listában. Kattintson jobb gombbal a listára egy levél vagy az összes kijelölt levél megjelöléséhez. A zászlót a szolgáltató őrzi, ezért a többi levelezőprogramja is mutatja (némelyik csillagnak hívja).</dd>
+    <dt>Címkék</dt><dd>Ha bekapcsolja őket a beállításokban, a beérkezett 50 legújabb levél közül az olvasatlanok ezeket kapják: <b>VÁLASZ</b> (sárga: választ vár), <b>OK</b> (zöld: választ nem igénylő üzenet), <b>ARCHÍV</b> (kék: rutinlevél) vagy <b>SPAM</b> (piros: lehetséges levélszemét). A <b>???</b> (fekete, sötét módban fehér) azt jelenti, hogy a levél még nincs ellenőrizve. Egy levél <b>OK</b>, hacsak a modell nem elég biztos valami másban. A címkék eltűnnek, amikor a BreezeMail kilép; más levelezőprogramok nem látják őket. A címke csak becslés, és téves is lehet. Semmi sem kerül át máshová, és semmi sem törlődik.</dd>
+    <dt>Törlés</dt><dd>A levelet a kukába helyezi. A kukában a levél egy kérdés után véglegesen törlődik.</dd>
+    <dt>Keresés</dt><dd>Írjon a felső mezőbe, és nyomja meg az Entert. A szolgáltató kiszolgálója a megjelenített mappában keres; az Escape ismét minden levelet megmutat.</dd>
+  </dl>
+</div>
+
+<h2>Levelek írása</h2>
+<p>Nyomja meg ezt: <b>Új levél</b>, vagy válaszoljon egy levélre a felette lévő nyilakkal. Minden írt levél saját lapot kap. A levelek egyszerű szövegként mennek el, amelyet minden program el tud olvasni, és amelyben semmi sem rejthető el.</p>
+<div class="defs">
+  <dl>
+    <dt>Címzettek</dt><dd>A címeket vesszővel válassza el. Írás közben a program névjegyeket ajánl fel; az Enterrel választhat egyet.</dd>
+    <dt>Eredeti továbbítása</dt><dd>A <b>Továbbítás</b> melletti gomb (boríték négyzettel) ugyanazzal a tárggyal, szöveggel és mellékletekkel kezd levelet, de „Fwd:”, valamint az eredeti feladó, dátum és címzettek nélkül, mintha Ön írna új levelet.</dd>
+    <dt>Első szöveg nyelvi modelltől</dt><dd>Ha a beállításokban (a címkéknél) be van állítva egy nyelvi modell, a BreezeMail válaszkor, mindenkinek küldött válaszkor és továbbításkor megkérdezi, hogy megírja-e az első szöveget: családnak, barátnak, kollégának, ismerősnek vagy hivatalosan. A névjegy típusa már ki van választva. Az ezen a számítógépen lévő modellel a levél itt marad; a Claude és a ChatGPT a feladó nevét, a tárgyat és legfeljebb 4000 karaktert kap meg. Ellenőrizze a szöveget, mert hibás vagy kitalált lehet; semmi nem megy el, amíg meg nem nyomja ezt: <b>Küldés</b>. A Gemma 4 E4B sokkal jobban ír, mint a Qwen 3.5 2B.</dd>
+    <dt>Titkos másolat</dt><dd>Ezek a címzettek megkapják a levelet, de senki más nem látja őket.</dd>
+    <dt>Mellékletek</dt><dd>Nyomja meg ezt: <b>Csatolás</b>, vagy húzzon fájlokat az ablakra (egyenként legfeljebb 50 MB; sok szolgáltató kevesebbet enged).</dd>
+    <dt>Beolvasás</dt><dd>Ha a számítógépnek van lapolvasója, a <b>Beolvasás</b> gomb a <b>Csatolás</b> mellett egy vagy több oldalt (A4) olvas be, és egyetlen PDF-dokumentumként csatolja. A BreezeMail csak a memóriában tartja az oldalakat; a lapolvasó szoftvere másként működhet.</dd>
+    <dt>Másolás</dt><dd>Minden elküldött levél másolata a szolgáltatónál lévő elküldött levelek mappájába kerül.</dd>
+  </dl>
+</div>
+<div class="callout note">A BreezeMail nem őriz meg piszkozatokat. Megkérdezi, mielőtt bezár egy el nem küldött levelet tartalmazó lapot.</div>
+<div class="callout ok">A levelei semmit sem árulnak el a számítógépéről: sem programnevet, sem gépnevet, sem időzónát.</div>
+
+<h2>Névjegyek és bizalom</h2>
+<p>Nyissa meg ezt: <b>Névjegyek</b>, hogy személyeket adjon hozzá, módosítson vagy távolítson el. A névjegyek az Ön Windows-fiókjához vannak titkosítva. Minden névjegyhez válasszon típust: családtag, barát, kolléga, ismerős, hivatalos személy vagy egyéb.</p>
+<div class="trust" level="high"><b>Megbízható névjegy</b>: a leveleiben lévő távoli képek kérdés nélkül betöltődnek. A nyomkövetők továbbra is le vannak tiltva.</div>
+<div class="trust" level="medium"><b>Más névjegyek</b>: a címüket írás közben felajánlja a program. A távoli képek csak kérésre töltődnek be.</div>
+<div class="trust" level="low"><b>Mindenki más</b>: a távoli képek csak kérésre töltődnek be.</div>
+
+<h2>Elégetés</h2>
+<p>A <b>BreezeMail &gt; Minden elégetése</b> minden fiókból kijelentkezik, bezár minden lapot, és törli a memóriából a leveleket, a képeket és a nem mentett jelszavakat. A kiszolgálón lévő levelek, a fiókok, a névjegyek, az API-kulcsok és a letöltött nyelvi modellek megmaradnak.</p>
+
+<h2>Mi tárolódik ezen a számítógépen</h2>
+<div class="defs">
+  <dl>
+    <dt>Beállítások</dt><dd>A beállítások ablakának értékei és a főablak mérete.</dd>
+    <dt>Fiókok</dt><dd>Nevek, címek és kiszolgálók, az Ön Windows-fiókjához titkosítva. A jelszó csak akkor mentődik, ha bejelöli ezt: <b>Jelszó mentése</b>; különben a BreezeMail minden indítás után kéri. Az Outlook.com esetén a <b>Bejelentkezve maradok</b> jelszó helyett egy Microsoft-kulcsot tárol.</dd>
+    <dt>Névjegyek</dt><dd>Nevek, címek és típusok, az Ön Windows-fiókjához titkosítva.</dd>
+    <dt>API-kulcsok</dt><dd>Kulcsok a Claude vagy a ChatGPT használatához, az Ön Windows-fiókjához titkosítva.</dd>
+    <dt>Nyelvi modellek</dt><dd>Csak ha letölt egyet, itt: %LOCALAPPDATA%\BreezeMail\models. Semmit sem tartalmaznak Önről; a beállításokban törölheti őket.</dd>
+    <dt>Az Ön által mentett mellékletek</dt><dd>Csak ott, ahová menti őket.</dd>
+    <dt>Az Ön által megnyitott mellékletek</dt><dd>Ideiglenes, csak olvasható másolat itt: %LOCALAPPDATA%\BreezeMail\opened. Törlődik, amikor a BreezeMail kilép, vagy amikor Ön mindent eléget, illetve a következő indításkor, ha egy másik program még használja. Az a program megjegyezheti a fájl nevét, vagy megtarthat egy saját másolatot.</dd>
+  </dl>
+</div>
+<p>A nyelvi modelleken és a mentett vagy megnyitott mellékleteken kívül minden a beállításjegyzékben van, itt: <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. A BreezeMail eltávolítása ezt és a nyelvi modelleket is törli; egy újabb verzió telepítése megtartja őket.</p>
+<div class="callout note">Maga a Windows is írhat memóriatartalmat a lapozófájljába vagy a hibernálási fájljába. Ezek védelméhez kapcsolja be a BitLocker titkosítást.</div>
+
+<h2>Beállítások</h2>
+<div class="defs">
+  <dl>
+    <dt>Indítás bejelentkezéskor</dt><dd>A Windows elindítja a BreezeMailt, amikor bejelentkezik. Az értesítési területen marad, és keresi az új leveleket; mentett jelszó nélkül megnyitja az ablakát, hogy bekérje.</dd>
+    <dt>Nyelv</dt><dd>A BreezeMail nyelve. Amíg nem választ, a Windows nyelve.</dd>
+    <dt>Sötét mód</dt><dd>Sötét színekre váltja a BreezeMailt.</dd>
+    <dt>Útvonal</dt><dd>A <b>Közvetlen</b> maga csatlakozik a kiszolgálókhoz. A <b>Tor Browser</b> és a <b>Tor-szolgáltatás</b> elrejti a címét a szolgáltató elől; a Tornak futnia kell. A <b>Saját SOCKS5</b> az Ön proxyját használja.</dd>
+    <dt>HTTPS-en át működő DNS-feloldó</dt><dd>A közvetlen útvonalhoz keresi ki a kiszolgálóneveket, hogy a hálózata ne lássa őket.</dd>
+    <dt>Kizárólag TLS 1.3</dt><dd>Elutasítja a csak TLS 1.2-t ismerő kiszolgálókat.</dd>
+    <dt>Minden távoli kép letiltása</dt><dd>Sosem tölt be távoli képeket, még megbízható névjegyeknél sem.</dd>
+    <dt>Új levél érkezett</dt><dd>Percek két ellenőrzés között; a 0 kikapcsolja az automatikus ellenőrzést. Az értesítések csak a fiókot nevezik meg, sosem a feladót vagy a tárgyat.</dd>
+    <dt>Levelek címkézése ezzel</dt><dd>Alapértelmezés szerint ki van kapcsolva. Az <b>Egy modell ezen a számítógépen</b> itt tartja a leveleit (lásd alább). A <b>Claude</b> és a <b>ChatGPT</b> API-kulcsot igényel, amelyet a platform.claude.com vagy a platform.openai.com oldalon hoz létre és ott fizet; ez nem azonos az alkalmazásaik előfizetésével. A kisebb modellek olcsóbbak: a választáshoz nyomja meg ezt: <b>Modellek betöltése</b>.</dd>
+  </dl>
+</div>
+<p>A fiók melletti lakat megmutatja, hogyan van titkosítva a kapcsolat, és milyen tanúsítványa van a kiszolgálónak.</p>
+
+<h2>Címkék ezen a számítógépen</h2>
+<p>Egy nyelvi modell úgy címkézheti a leveleit, hogy sehová sem küldi el őket. Egyszer le kell tölteni.</p>
+<ol>
+  <li>Nyissa meg ezt: <b>Beállítások</b>, és állítsa a <b>Levelek címkézése ezzel</b> értékét erre: <b>Egy modell ezen a számítógépen</b>.</li>
+  <li>Válasszon egy modellt, és nyomja meg ezt: <b>Letöltés</b>. Megnyomhatja ezt is: <b>Mégse</b>, és később folytathatja ezzel: <b>Tovább</b>.</li>
+  <li>Nyissa meg a beérkezett üzeneteket. Az olvasatlan levelek először ezt mutatják: <b>???</b>, majd egymás után megkapják a címkéjüket.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>Qwen 3.5 2B</dt><dd>Kisebb és gyorsabb: 2,0 GB letöltés, 2,3 GB szabad memória, levelenként egy–tíz másodperc.</dd>
+    <dt>Gemma 4 E4B</dt><dd>Gyakrabban jó, de lassabb: 5,2 GB letöltés, 5,6 GB szabad memória, levelenként két–húsz másodperc.</dd>
+    <dt>Ministral 3 3B</dt><dd>Gyakrabban jó, mint a Qwen, de lassabb: 3,7 GB letöltés, 4,3 GB szabad memória, levelenként három–harminc másodperc.</dd>
+    <dt>EuroLLM 1.7B</dt><dd>Gyors, de a címkéi többnyire hibásak, a szövegei pedig gyengék: 1,8 GB letöltés, 2,1 GB szabad memória, levelenként egy–tíz másodperc.</dd>
+    <dt>Granite 4.2 3B</dt><dd>Nagyjából olyan gyakran jó, mint a Qwen, de lassabb: 3,9 GB letöltés, 4,2 GB szabad memória, levelenként három–harminc másodperc.</dd>
+    <dt>Törlés</dt><dd>Eltávolítja a választott modellt erről a számítógépről.</dd>
+  </dl>
+</div>
+<div class="callout note">A modell a Hugging Face oldaláról származik, ahol látják az internetcímét és a letöltött modellt, de a leveleiről semmit. Ha a grafikus kártyán (Vulkan) van elég szabad memória, a modell azon fut, és ezeknek az időknek csak a töredékére van szüksége; különben a processzoron fut. A processzornak ismernie kell az AVX2-t, mint a legtöbb processzornak 2015 óta.</div>
+
+<h2>Címkék a Claude vagy a ChatGPT segítségével</h2>
+<div class="callout note">Ha a Claude vagy a ChatGPT be van kapcsolva, az olvasatlan levelek feladója, tárgya és legfeljebb 2000 karaktere elhagyja a számítógépét, és az Anthropic vagy az OpenAI céghez kerül. Válasszon egy modellt ezen a számítógépen, vagy hagyja kikapcsolva a címkéket, ha a leveleinek Ön és a szolgáltatója között kell maradniuk.</div>
+
+<h2>Billentyűzet</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+N</dt><dd>Új levél</dd>
+    <dt>Ctrl+R, Ctrl+Shift+R</dt><dd>Válasz, válasz mindenkinek</dd>
+    <dt>Ctrl+L, Ctrl+Shift+L</dt><dd>Továbbítás, eredeti továbbítása</dd>
+    <dt>Ctrl+Enter</dt><dd>Küldés</dd>
+    <dt>Ctrl+A</dt><dd>A lista összes levelének kijelölése. Előbb nyomja meg ezt: <b>Régebbi levelek megjelenítése</b>, hogy azok is bekerüljenek. A Ctrl vagy a Shift és egy kattintás néhányat jelöl ki.</dd>
+    <dt>Del</dt><dd>A levelet vagy a kijelölt leveleket a kukába helyezi; a kukában véglegesen törli őket</dd>
+    <dt>Ctrl+Shift+G</dt><dd>Zászlót tesz a levélre vagy a kijelölt levelekre, vagy eltávolítja azt</dd>
+    <dt>F5</dt><dd>Új levelek keresése</dd>
+    <dt>Ctrl+F</dt><dd>Keresés</dd>
+    <dt>Ctrl+Tab, Ctrl+W</dt><dd>Következő lap, lap bezárása</dd>
+    <dt>Ctrl++, Ctrl+-, Ctrl+0</dt><dd>Nagyobb, kisebb, normál szöveg (a Ctrl és az egérgörgő is)</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Névjegyek</dd>
+    <dt>Ctrl+Shift+Del</dt><dd>Minden elégetése</dd>
+    <dt>Ctrl+, / F1</dt><dd>Beállítások, súgó</dd>
+  </dl>
+</div>
+
+</body>
+</html>

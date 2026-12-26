@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<title>BreezeMaili abi</title>
+</head>
+<body>
+
+<h2>Tere tulemast BreezeMaili</h2>
+<p>BreezeMail on <b>privaatne ja kerge meiliprogramm</b>: <i style="color:{{accent}}">kaalutu liikumises, murdumatu privaatsuses</i>. See loeb sinu kirju otse teenusepakkuja juurest, hoiab neid ainult mälus ega lase ühelgi kirjal saatjaga ühendust võtta.</p>
+<div class="cards">
+  <div class="card"><h3>Kirju ei salvestata</h3><p>Kirjad, pildid ja otsingutulemused on mälus. Kui BreezeMail suletakse, kaovad need sellest arvutist; teenusepakkuja serverisse jäävad need alles.</p></div>
+  <div class="card"><h3>Ainult turvalised ühendused</h3><p>Nõutav on TLS 1.2 või uuem ja sertifikaate kontrollitakse alati. Ilma krüptimata ei saa jätkata.</p></div>
+  <div class="card"><h3>Väliseid pilte ei laadita</h3><p>Saatjad kasutavad väliseid pilte, et näha, millal ja kus sa kirja loed. BreezeMail laadib need ainult siis, kui sa seda soovid.</p></div>
+  <div class="card"><h3>Jälgijad eemaldatud</h3><p>Jälgimispiksleid ja tuntud jälgijate pilte ei laadita kunagi, isegi mitte usaldatud saatjate puhul.</p></div>
+  <div class="card"><h3>Ohutud kirjad</h3><p>Skriptid, vormid, raamid ja peidetud osad eemaldatakse enne kirja näitamist.</p></div>
+  <div class="card"><h3>Privaatne DNS või Tor</h3><p>Serverinimed leitakse DNS-iga üle HTTPS-i või liigub kõik läbi Tori.</p></div>
+</div>
+
+<h2>Alustamine</h2>
+<p>Käivitumisel näitab BreezeMail kaks sekundit avapilti, paneb oma ikooni <b>teavitusalale</b> (kella kõrvale) ja avab akna.</p>
+<ol>
+  <li>Vajuta <b>Lisa konto</b> ja vali oma meiliteenuse pakkuja: Gmail, iCloud Mail, QQ Mail ja Yahoo Mail on juba seadistatud. Muu puhul sisesta lihtsalt oma aadress.</li>
+  <li>Sisesta nimi, meiliaadress ja parool. Kui teenusepakkuja nõuab rakenduse parooli, selgitab BreezeMail, kuidas seda saada, ja avab õige lehe.</li>
+  <li>Muu teenusepakkuja puhul kontrolli servereid. BreezeMail pakub tavapäraseid nimesid, küsimata kelleltki; õiged leiad teenusepakkuja abilehtedelt.</li>
+  <li>Vajuta <b>Lisa</b>. Vasakule ilmuvad kaustad ja avaneb sisendkaust.</li>
+</ol>
+<div class="callout note">Gmail, iCloud, Yahoo, AOL ja Fastmail nõuavad <b>rakenduse parooli</b>, QQ Mail <b>autoriseerimiskoodi</b>. Loo see sealse konto seadetes ja kasuta seda tavalise parooli asemel.</div>
+<div class="callout note"><b>Outlook.com-i ja Hotmaili</b> logid sisse brauseriga ja BreezeMail ei näe kunagi sinu parooli. Kõigepealt lülita Outlook.com-is sisse IMAP: Sätted &gt; Meil &gt; Edastamine ja IMAP. Brauser ei kasuta BreezeMaili Tori ega puhverserveri marsruuti.</div>
+<div class="callout tip">Akna sulgemine ei peata BreezeMaili; see kontrollib teavitusalalt edasi uusi kirju. Arv ikoonil näitab lugemata kirju sisendkaustades ja uutest kirjadest teatatakse seal kahe sekundi jooksul. Väljumiseks kasuta <b>BreezeMail &gt; Välju</b>.</div>
+
+<h2>Kirjade lugemine</h2>
+<div class="defs">
+  <dl>
+    <dt>Kirja avamine</dt><dd>Klõpsa seda, et lugeda paremal, või topeltklõpsa, et avada see omaette vahekaardil.</dd>
+    <dt>Kirja saatja</dt><dd>Aadress on alati nime kõrval, sest nimesid on lihtne võltsida. Võltsida saab ka aadresse, seega ole ootamatute kirjadega ettevaatlik.</dd>
+    <dt>Välised pildid</dt><dd><b>Laadi üks kord</b> laadib selle kirja pildid. <b>Usalda saatjat</b> lisab saatja sinu kontaktidesse ja laadib tema kirjade pildid alati.</dd>
+    <dt>Nimed loendis</dt><dd>Loend näitab saatja nime ning saadetud kirjade kaustas teksti „Saaja:” ja saajat. Kui kellelgi on sinuga sama nimi, näiteks sinu teisel aadressil, näidatakse ka aadressi.</dd>
+    <dt>Uudiskirjad</dt><dd>Need näevad välja lihtsamad kui brauseris, sest BreezeMail brauserit ei sisalda. Väga pikkade avamine võib hetke võtta.</dd>
+    <dt>Lingid</dt><dd>Osuta lingile, et näha selle aadressi akna allservas. Klõps näitab kõigepealt, millisele veebisaidile see viib. Lingid http-lehtedele muudetakse https-iks ja jälgimiskoodid eemaldatakse.</dd>
+    <dt>Manused</dt><dd>Salvestamiseks klõpsa manust. Faile PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI ja MKV pakub BreezeMail ka avada programmiga, mida Windows nende jaoks kasutab. Windows saab teada, et fail pärineb internetist, ja hoiatab sind enne ohtliku faili käivitamist. BreezeMail ei ava ühtegi faili küsimata.</dd>
+    <dt>Lipp</dt><dd>Lipp kirja kohal märgib selle, et leiaksid selle loendist üles. Paremklõpsa loendit, et lisada lipp kirjale või kõigile valitud kirjadele. Lippu hoiab teenusepakkuja, nii et ka sinu teised meiliprogrammid näitavad seda (mõned nimetavad seda täheks).</dd>
+    <dt>Sildid</dt><dd>Kui lülitad need seadetes sisse, saavad sisendkausta 50 uusima seas olevad lugemata kirjad sildi <b>VASTA</b> (kollane: ootab vastust), <b>OK</b> (roheline: kiri, mis vastust ei vaja), <b>ARHIIV</b> (sinine: rutiinne post) või <b>RÄMPS</b> (punane: võimalik rämpspost). <b>???</b> (must, tumedas režiimis valge) tähendab, et kirja ei ole veel kontrollitud. Kiri on <b>OK</b>, kui mudel ei ole milleski muus piisavalt kindel. Sildid kaovad, kui BreezeMail suletakse; teised meiliprogrammid neid ei näe. Silt on oletus ja võib olla vale. Midagi ei teisaldata ega kustutata.</dd>
+    <dt>Kustuta</dt><dd>Viib kirja prügikasti. Prügikastis kustutatakse kiri pärast küsimust lõplikult.</dd>
+    <dt>Otsi</dt><dd>Kirjuta ülemisse välja ja vajuta Enter. Teenusepakkuja server otsib näidatavast kaustast; Escape näitab jälle kõiki kirju.</dd>
+  </dl>
+</div>
+
+<h2>Kirjade kirjutamine</h2>
+<p>Vajuta <b>Uus kiri</b> või vasta kirjale selle kohal olevate nooltega. Iga kiri, mida kirjutad, saab oma vahekaardi. Kirjad saadetakse lihttekstina, mida saab lugeda iga programm ja mis ei saa midagi varjata.</p>
+<div class="defs">
+  <dl>
+    <dt>Saajad</dt><dd>Eralda aadressid komadega. Kirjutamise ajal pakutakse kontakte; valimiseks vajuta Enter.</dd>
+    <dt>Edasta originaal</dt><dd>Nupp <b>Edasta</b> kõrval (ruuduga ümbrik) alustab kirja sama teema, teksti ja manustega, kuid ilma märketa „Fwd:” ning ilma algse saatja, kuupäeva ja saajateta, nagu uut kirja sinult.</dd>
+    <dt>Esimene tekst keelemudelilt</dt><dd>Kui seadetes on keelemudel seadistatud (siltide juures), küsib BreezeMail vastamisel, kõigile vastamisel ja edasisaatmisel, kas see peaks kirjutama esimese teksti: perele, sõbrale, kolleegile, tuttavale või ametliku. Kontakti tüüp on juba valitud. Selles arvutis oleva mudeliga jääb kiri siia; Claude ja ChatGPT saavad saatja nime, teema ja kuni 4000 märki. Kontrolli teksti, sest see võib olla vale või välja mõeldud; midagi ei saadeta enne, kui vajutad <b>Saada</b>. Gemma 4 E4B kirjutab palju paremini kui Qwen 3.5 2B.</dd>
+    <dt>Pimekoopia</dt><dd>Need saajad saavad kirja, kuid keegi teine neid ei näe.</dd>
+    <dt>Manused</dt><dd>Vajuta <b>Manusta</b> või lohista failid aknale (igaüks kuni 50 MB; paljud teenusepakkujad lubavad vähem).</dd>
+    <dt>Skanni</dt><dd>Kui arvutil on skanner, skannib <b>Skanni</b> nupu <b>Manusta</b> kõrval ühe või mitu lehekülge (A4) ja manustab need ühe PDF-dokumendina. BreezeMail hoiab lehekülgi ainult mälus; sinu skanneri tarkvara võib töötada teisiti.</dd>
+    <dt>Kopeeri</dt><dd>Iga saadetud kirja koopia salvestatakse teenusepakkuja saadetud kirjade kausta.</dd>
+  </dl>
+</div>
+<div class="callout note">BreezeMail ei säilita mustandeid. See küsib enne, kui saatmata kirjaga vahekaart suletakse.</div>
+<div class="callout ok">Sinu kirjad ei avalda sinu arvuti kohta midagi: ei programmi nime, arvuti nime ega ajavööndit.</div>
+
+<h2>Kontaktid ja usaldus</h2>
+<p>Ava <b>Kontaktid</b>, et inimesi lisada, muuta ja eemaldada. Kontaktid on krüptitud sinu Windowsi konto jaoks. Vali igale kontaktile tüüp: pereliige, sõber, kolleeg, tuttav, ametlik isik või muu.</p>
+<div class="trust" level="high"><b>Usaldatud kontakt</b>: tema kirjade välised pildid laaditakse küsimata. Jälgijad on ikka blokeeritud.</div>
+<div class="trust" level="medium"><b>Teised kontaktid</b>: nende aadresse pakutakse kirjutamise ajal. Välised pildid laaditakse ainult sinu soovil.</div>
+<div class="trust" level="low"><b>Kõik ülejäänud</b>: välised pildid laaditakse ainult sinu soovil.</div>
+
+<h2>Põletamine</h2>
+<p><b>BreezeMail &gt; Põleta kõik</b> logib kõigist kontodest välja, sulgeb kõik vahekaardid ning kustutab mälust kirjad, pildid ja salvestamata paroolid. Kirjad serveris, kontod, kontaktid, API-võtmed ja alla laaditud keelemudelid jäävad alles.</p>
+
+<h2>Mida sellesse arvutisse salvestatakse</h2>
+<div class="defs">
+  <dl>
+    <dt>Seaded</dt><dd>Seadete akna väärtused ja põhiakna suurus.</dd>
+    <dt>Kontod</dt><dd>Nimed, aadressid ja serverid, krüptitud sinu Windowsi konto jaoks. Parool salvestatakse ainult siis, kui märgid <b>Salvesta parool</b>; muidu küsib BreezeMail seda pärast iga käivitamist. Outlook.com-i puhul salvestab <b>Jää sisselogituks</b> parooli asemel Microsofti võtme.</dd>
+    <dt>Kontaktid</dt><dd>Nimed, aadressid ja tüübid, krüptitud sinu Windowsi konto jaoks.</dd>
+    <dt>API-võtmed</dt><dd>Claude'i või ChatGPT võtmed, krüptitud sinu Windowsi konto jaoks.</dd>
+    <dt>Keelemudelid</dt><dd>Ainult siis, kui mõne alla laadid, kaustas %LOCALAPPDATA%\BreezeMail\models. Need ei sisalda sinu kohta midagi; kustuta need seadetes.</dd>
+    <dt>Sinu salvestatud manused</dt><dd>Ainult sinna, kuhu need salvestad.</dd>
+    <dt>Sinu avatud manused</dt><dd>Ajutine kirjutuskaitstud koopia kaustas %LOCALAPPDATA%\BreezeMail\opened. See kustutatakse, kui BreezeMail suletakse või kui põletad kõik, või järgmisel käivitamisel, kui mõni teine programm seda veel kasutab. See programm võib failinime meelde jätta või hoida alles oma koopia.</dd>
+  </dl>
+</div>
+<p>Kõik peale keelemudelite ja salvestatud või avatud manuste on registris asukohas <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. BreezeMaili desinstallimine eemaldab need andmed ja keelemudelid; uuema versiooni installimine säilitab need.</p>
+<div class="callout note">Windows ise võib kirjutada mälu oma saalefaili või talveunefaili. Nende kaitsmiseks lülita sisse BitLocker.</div>
+
+<h2>Seaded</h2>
+<div class="defs">
+  <dl>
+    <dt>Käivita sisselogimisel</dt><dd>Windows käivitab BreezeMaili, kui sisse logid. See jääb teavitusalale ja kontrollib uusi kirju; salvestatud paroolita avab see akna, et parooli küsida.</dd>
+    <dt>Keel</dt><dd>BreezeMaili keel. Kuni sa ei ole keelt valinud, on see Windowsi keel.</dd>
+    <dt>Tume režiim</dt><dd>Lülitab BreezeMaili tumedatele värvidele.</dd>
+    <dt>Marsruut</dt><dd><b>Otse</b> loob ise ühenduse serveritega. <b>Tor Browser</b> ja <b>Tori teenus</b> peidavad sinu aadressi teenusepakkuja eest; Tor peab töötama. <b>Oma SOCKS5</b> kasutab sinu puhverserverit.</dd>
+    <dt>DNS üle HTTPS-i lahendaja</dt><dd>Leiab serverinimed otsese marsruudi jaoks, nii et sinu võrk neid ei näe.</dd>
+    <dt>Rangelt ainult TLS 1.3</dt><dd>Keeldub serveritest, mis oskavad ainult TLS 1.2.</dd>
+    <dt>Blokeeri kõik välised pildid</dt><dd>Ei laadi kunagi väliseid pilte, isegi mitte usaldatud kontaktide puhul.</dd>
+    <dt>Uus meil</dt><dd>Minutid kahe kontrollimise vahel; 0 lülitab automaatse kontrollimise välja. Teated nimetavad ainult kontot, mitte kunagi saatjat ega teemat.</dd>
+    <dt>Sildista kirju</dt><dd>Vaikimisi väljas. <b>Mudel selles arvutis</b> hoiab sinu kirjad siin (vaata allpool). <b>Claude</b> ja <b>ChatGPT</b> vajavad API-võtit, mille lood aadressil platform.claude.com või platform.openai.com ja mille eest seal maksad; see ei ole sama mis nende rakenduste tellimus. Väiksemad mudelid on odavamad: valimiseks vajuta <b>Laadi mudelid</b>.</dd>
+  </dl>
+</div>
+<p>Lukk konto kõrval näitab, kuidas ühendus on krüptitud ja milline sertifikaat serveril on.</p>
+
+<h2>Sildid selles arvutis</h2>
+<p>Keelemudel võib sinu kirju sildistada, saatmata neid kuhugi. See tuleb üks kord alla laadida.</p>
+<ol>
+  <li>Ava <b>Seaded</b> ja määra <b>Sildista kirju</b> väärtuseks <b>Mudel selles arvutis</b>.</li>
+  <li>Vali mudel ja vajuta <b>Laadi alla</b>. Võid vajutada <b>Loobu</b> ja jätkata hiljem nupuga <b>Jätka</b>.</li>
+  <li>Ava sisendkaust. Lugemata kirjad näitavad kõigepealt <b>???</b> ja saavad seejärel üksteise järel oma sildid.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>Qwen 3.5 2B</dt><dd>Väiksem ja kiirem: alla laadida 2,0 GB, vaba mälu 2,3 GB, üks kuni umbes kümme sekundit kirja kohta.</dd>
+    <dt>Gemma 4 E4B</dt><dd>Sagedamini õige, kuid aeglasem: alla laadida 5,2 GB, vaba mälu 5,6 GB, kaks kuni umbes kakskümmend sekundit kirja kohta.</dd>
+    <dt>Ministral 3 3B</dt><dd>Sagedamini õige kui Qwen, kuid aeglasem: alla laadida 3,7 GB, vaba mälu 4,3 GB, kolm kuni umbes kolmkümmend sekundit kirja kohta.</dd>
+    <dt>EuroLLM 1.7B</dt><dd>Kiire, kuid selle sildid on enamasti valed ja tekstid kehvad: alla laadida 1,8 GB, vaba mälu 2,1 GB, üks kuni umbes kümme sekundit kirja kohta.</dd>
+    <dt>Granite 4.2 3B</dt><dd>Umbes sama sageli õige kui Qwen, kuid aeglasem: alla laadida 3,9 GB, vaba mälu 4,2 GB, kolm kuni umbes kolmkümmend sekundit kirja kohta.</dd>
+    <dt>Kustuta</dt><dd>Eemaldab valitud mudeli sellest arvutist.</dd>
+  </dl>
+</div>
+<div class="callout note">Mudel pärineb teenusest Hugging Face, kus nähakse sinu internetiaadressi ja allalaaditavat mudelit, kuid mitte midagi sinu kirjade kohta. Kui graafikakaardil (Vulkan) on piisavalt vaba mälu, töötab mudel seal ja vajab vaid murdosa nendest aegadest; muidu töötab see protsessoril. Protsessor peab toetama AVX2, nagu enamik protsessoreid alates 2015. aastast.</div>
+
+<h2>Claude'i või ChatGPT sildid</h2>
+<div class="callout note">Kui Claude või ChatGPT on sisse lülitatud, lahkuvad lugemata kirjade saatja, teema ja kuni 2000 tähemärki sinu arvutist ning lähevad ettevõttele Anthropic või OpenAI. Vali mudel selles arvutis või jäta sildid välja, kui kirjad peavad jääma sinu ja teenusepakkuja vahele.</div>
+
+<h2>Klaviatuur</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+N</dt><dd>Uus kiri</dd>
+    <dt>Ctrl+R, Ctrl+Shift+R</dt><dd>Vasta, vasta kõigile</dd>
+    <dt>Ctrl+L, Ctrl+Shift+L</dt><dd>Edasta, edasta originaal</dd>
+    <dt>Ctrl+Enter</dt><dd>Saada</dd>
+    <dt>Ctrl+A</dt><dd>Valib kõik loendi kirjad. Nende kaasamiseks vajuta enne <b>Näita vanemaid kirju</b>. Ctrl või Shift ja klõps valivad mõned neist.</dd>
+    <dt>Del</dt><dd>Viib kirja või valitud kirjad prügikasti; prügikastis kustutab need lõplikult</dd>
+    <dt>Ctrl+Shift+G</dt><dd>Lisab kirjale või valitud kirjadele lipu või eemaldab selle</dd>
+    <dt>F5</dt><dd>Kontrolli uusi kirju</dd>
+    <dt>Ctrl+F</dt><dd>Otsi</dd>
+    <dt>Ctrl+Tab, Ctrl+W</dt><dd>Järgmine vahekaart, sulge vahekaart</dd>
+    <dt>Ctrl++, Ctrl+-, Ctrl+0</dt><dd>Suurem, väiksem, tavaline tekst (ka Ctrl ja hiireratas)</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Kontaktid</dd>
+    <dt>Ctrl+Shift+Del</dt><dd>Põleta kõik</dd>
+    <dt>Ctrl+, / F1</dt><dd>Seaded, abi</dd>
+  </dl>
+</div>
+
+</body>
+</html>
