@@ -119,6 +119,16 @@
     <dt>Supprimer</dt><dd>Supprime le modèle choisi de cet ordinateur.</dd>
   </dl>
 </div>
+<p>Ces modèles sont destinés aux ordinateurs sans carte graphique ou avec moins de 6 Go de mémoire graphique. Si votre carte graphique en a davantage, BreezeMail le détecte lui-même et propose ces versions à la place (avec la taille du téléchargement) :</p>
+<table width="100%" cellpadding="4">
+  <tr><td><b>Mémoire graphique</b></td><td><b>6&nbsp;Go</b></td><td><b>8&nbsp;Go</b></td><td><b>12&nbsp;Go</b></td><td><b>16&nbsp;Go</b></td></tr>
+  <tr><td>Qwen 3.5</td><td>4B (3,5&nbsp;Go)</td><td>9B (5,7&nbsp;Go)</td><td>9B (9,5&nbsp;Go)</td><td>9B (9,5&nbsp;Go)</td></tr>
+  <tr><td>Gemma 4</td><td>E4B (5,2&nbsp;Go)</td><td>E4B (4,2&nbsp;Go)</td><td>E4B (8,2&nbsp;Go)</td><td>E4B (8,2&nbsp;Go)</td></tr>
+  <tr><td>Ministral 3</td><td>3B (3,7&nbsp;Go)</td><td>8B (5,2&nbsp;Go)</td><td>8B (9,0&nbsp;Go)</td><td>14B (14,4&nbsp;Go)</td></tr>
+  <tr><td>EuroLLM</td><td>1.7B (1,8&nbsp;Go)</td><td>9B (5,6&nbsp;Go)</td><td>9B (9,7&nbsp;Go)</td><td>9B (9,7&nbsp;Go)</td></tr>
+  <tr><td>Granite 4.2</td><td>3B (3,9&nbsp;Go)</td><td>3B (3,9&nbsp;Go)</td><td>8B (9,3&nbsp;Go)</td><td>8B (9,3&nbsp;Go)</td></tr>
+</table>
+<p>Ces versions ont besoin d'environ 1 Go de mémoire libre de plus que la taille du téléchargement et ont généralement raison plus souvent. Si votre modèle a été téléchargé dans une autre version, par exemple avant une mise à jour de BreezeMail ou avec une autre carte graphique, appuyez de nouveau sur <b>Télécharger</b> : c'est seulement alors qu'il fonctionnera à nouveau, et l'ancien fichier sera supprimé.</p>
 <div class="callout note">Le modèle vient de Hugging Face, qui voit votre adresse internet et le modèle téléchargé, mais rien de vos messages. Avec une carte graphique (Vulkan) disposant d'assez de mémoire libre, le modèle s'y exécute et n'a besoin que d'une fraction de ces temps ; sinon, il s'exécute sur le processeur. Le processeur doit prendre en charge AVX2, comme la plupart des processeurs depuis 2015.</div>
 
 <h2>Étiquettes par Claude ou ChatGPT</h2>

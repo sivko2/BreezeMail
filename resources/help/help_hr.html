@@ -119,6 +119,16 @@
     <dt>Izbriši</dt><dd>Uklanja odabrani model s ovog računala.</dd>
   </dl>
 </div>
+<p>Ovi su modeli za računala bez grafičke kartice ili s manje od 6 GB grafičke memorije. Ako vaša grafička kartica ima više, BreezeMail to sam prepoznaje i umjesto njih nudi ove verzije (s veličinom preuzimanja):</p>
+<table width="100%" cellpadding="4">
+  <tr><td><b>Grafička memorija</b></td><td><b>6&nbsp;GB</b></td><td><b>8&nbsp;GB</b></td><td><b>12&nbsp;GB</b></td><td><b>16&nbsp;GB</b></td></tr>
+  <tr><td>Qwen 3.5</td><td>4B (3,5&nbsp;GB)</td><td>9B (5,7&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td></tr>
+  <tr><td>Gemma 4</td><td>E4B (5,2&nbsp;GB)</td><td>E4B (4,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td></tr>
+  <tr><td>Ministral 3</td><td>3B (3,7&nbsp;GB)</td><td>8B (5,2&nbsp;GB)</td><td>8B (9,0&nbsp;GB)</td><td>14B (14,4&nbsp;GB)</td></tr>
+  <tr><td>EuroLLM</td><td>1.7B (1,8&nbsp;GB)</td><td>9B (5,6&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td></tr>
+  <tr><td>Granite 4.2</td><td>3B (3,9&nbsp;GB)</td><td>3B (3,9&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td></tr>
+</table>
+<p>Ove verzije trebaju oko 1 GB više slobodne memorije od veličine preuzimanja i obično su češće u pravu. Ako je vaš model preuzet u drugoj verziji, na primjer prije ažuriranja BreezeMaila ili s drugom grafičkom karticom, ponovno pritisnite <b>Preuzmi</b>: tek tada će opet raditi, a stara će se datoteka izbrisati.</p>
 <div class="callout note">Model dolazi s Hugging Face, koji vidi vašu internetsku adresu i koji model preuzimate, ali ništa o vašim porukama. Uz grafičku karticu (Vulkan) s dovoljno slobodne memorije model radi na njoj i treba mu samo djelić tih vremena; inače radi na procesoru. Procesor mora poznavati AVX2, kao većina procesora od 2015.</div>
 
 <h2>Oznake pomoću Claudea ili ChatGPT-a</h2>

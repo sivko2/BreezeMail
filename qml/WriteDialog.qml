@@ -122,7 +122,7 @@ Dialog {
 
         Label {
             text: dialog.engine === 3
-                  ? qsTr("The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.")
+                  ? qsTr("The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.")
                   : qsTr("With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.")
                     .arg(dialog.engine === 1 ? "Anthropic" : "OpenAI")
             wrapMode: Text.WordWrap

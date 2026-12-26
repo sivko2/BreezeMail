@@ -119,6 +119,16 @@
     <dt>Kustuta</dt><dd>Eemaldab valitud mudeli sellest arvutist.</dd>
   </dl>
 </div>
+<p>Need mudelid on arvutitele, millel pole graafikakaarti või on alla 6 GB graafikamälu. Kui sinu graafikakaardil on rohkem mälu, tuvastab BreezeMail selle ise ja pakub nende asemel neid versioone (koos allalaadimise suurusega):</p>
+<table width="100%" cellpadding="4">
+  <tr><td><b>Graafikamälu</b></td><td><b>6&nbsp;GB</b></td><td><b>8&nbsp;GB</b></td><td><b>12&nbsp;GB</b></td><td><b>16&nbsp;GB</b></td></tr>
+  <tr><td>Qwen 3.5</td><td>4B (3,5&nbsp;GB)</td><td>9B (5,7&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td></tr>
+  <tr><td>Gemma 4</td><td>E4B (5,2&nbsp;GB)</td><td>E4B (4,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td></tr>
+  <tr><td>Ministral 3</td><td>3B (3,7&nbsp;GB)</td><td>8B (5,2&nbsp;GB)</td><td>8B (9,0&nbsp;GB)</td><td>14B (14,4&nbsp;GB)</td></tr>
+  <tr><td>EuroLLM</td><td>1.7B (1,8&nbsp;GB)</td><td>9B (5,6&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td></tr>
+  <tr><td>Granite 4.2</td><td>3B (3,9&nbsp;GB)</td><td>3B (3,9&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td></tr>
+</table>
+<p>Need versioonid vajavad umbes 1 GB rohkem vaba mälu, kui on allalaadimise suurus, ja neil on tavaliselt sagedamini õigus. Kui sinu mudel laaditi alla teises versioonis, näiteks enne BreezeMaili uuendamist või teise graafikakaardiga, vajuta uuesti <b>Laadi alla</b>: alles siis töötab see jälle ja vana fail kustutatakse.</p>
 <div class="callout note">Mudel pärineb teenusest Hugging Face, kus nähakse sinu internetiaadressi ja allalaaditavat mudelit, kuid mitte midagi sinu kirjade kohta. Kui graafikakaardil (Vulkan) on piisavalt vaba mälu, töötab mudel seal ja vajab vaid murdosa nendest aegadest; muidu töötab see protsessoril. Protsessor peab toetama AVX2, nagu enamik protsessoreid alates 2015. aastast.</div>
 
 <h2>Claude'i või ChatGPT sildid</h2>

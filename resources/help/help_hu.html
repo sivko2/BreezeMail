@@ -119,6 +119,16 @@
     <dt>Törlés</dt><dd>Eltávolítja a választott modellt erről a számítógépről.</dd>
   </dl>
 </div>
+<p>Ezek a modellek olyan számítógépekhez valók, amelyekben nincs grafikus kártya, vagy 6 GB-nál kevesebb a grafikus memória. Ha az Ön grafikus kártyáján több van, a BreezeMail ezt magától felismeri, és helyettük ezeket a változatokat kínálja (a letöltés méretével):</p>
+<table width="100%" cellpadding="4">
+  <tr><td><b>Grafikus memória</b></td><td><b>6&nbsp;GB</b></td><td><b>8&nbsp;GB</b></td><td><b>12&nbsp;GB</b></td><td><b>16&nbsp;GB</b></td></tr>
+  <tr><td>Qwen 3.5</td><td>4B (3,5&nbsp;GB)</td><td>9B (5,7&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td></tr>
+  <tr><td>Gemma 4</td><td>E4B (5,2&nbsp;GB)</td><td>E4B (4,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td></tr>
+  <tr><td>Ministral 3</td><td>3B (3,7&nbsp;GB)</td><td>8B (5,2&nbsp;GB)</td><td>8B (9,0&nbsp;GB)</td><td>14B (14,4&nbsp;GB)</td></tr>
+  <tr><td>EuroLLM</td><td>1.7B (1,8&nbsp;GB)</td><td>9B (5,6&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td></tr>
+  <tr><td>Granite 4.2</td><td>3B (3,9&nbsp;GB)</td><td>3B (3,9&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td></tr>
+</table>
+<p>Ezeknek a változatoknak körülbelül 1 GB-tal több szabad memóriára van szükségük, mint a letöltés mérete, és általában gyakrabban van igazuk. Ha a modellt más változatban töltötte le, például a BreezeMail frissítése előtt vagy másik grafikus kártyával, nyomja meg újra a <b>Letöltés</b> gombot: csak ezután működik újra, és a régi fájl törlődik.</p>
 <div class="callout note">A modell a Hugging Face oldaláról származik, ahol látják az internetcímét és a letöltött modellt, de a leveleiről semmit. Ha a grafikus kártyán (Vulkan) van elég szabad memória, a modell azon fut, és ezeknek az időknek csak a töredékére van szüksége; különben a processzoron fut. A processzornak ismernie kell az AVX2-t, mint a legtöbb processzornak 2015 óta.</div>
 
 <h2>Címkék a Claude vagy a ChatGPT segítségével</h2>

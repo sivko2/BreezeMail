@@ -1834,8 +1834,8 @@ Verifique se o IMAP está ativado em Outlook.com &gt; Definições &gt; Correio 
         <translation>Modelo de linguagem</translation>
     </message>
     <message>
-        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>A mensagem fica neste computador. A escrita pode demorar um minuto ou mais. O Gemma 4 E4B escreve muito melhor do que os outros modelos.</translation>
+        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
+        <translation>A mensagem fica neste computador. A escrita pode demorar um minuto ou mais. O Gemma 4 E4B escreve melhor do que a maioria dos outros modelos.</translation>
     </message>
     <message>
         <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>

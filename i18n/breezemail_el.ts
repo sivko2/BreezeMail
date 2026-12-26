@@ -1834,8 +1834,8 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>Γλωσσικό μοντέλο</translation>
     </message>
     <message>
-        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>Το μήνυμα παραμένει σε αυτόν τον υπολογιστή. Η σύνταξη μπορεί να διαρκέσει ένα λεπτό ή περισσότερο. Το Gemma 4 E4B γράφει πολύ καλύτερα από τα άλλα μοντέλα.</translation>
+        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
+        <translation>Το μήνυμα παραμένει σε αυτόν τον υπολογιστή. Η σύνταξη μπορεί να διαρκέσει ένα λεπτό ή περισσότερο. Το Gemma 4 E4B γράφει καλύτερα από τα περισσότερα άλλα μοντέλα.</translation>
     </message>
     <message>
         <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>

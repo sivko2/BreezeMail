@@ -1846,8 +1846,8 @@ Skontrolujte, či je IMAP zapnutý v Outlook.com &gt; Nastavenia &gt; Pošta &gt
         <translation>Jazykový model</translation>
     </message>
     <message>
-        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>Správa zostane v tomto počítači. Písanie môže trvať minútu alebo dlhšie. Gemma 4 E4B píše oveľa lepšie ako ostatné modely.</translation>
+        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
+        <translation>Správa zostane v tomto počítači. Písanie môže trvať minútu alebo dlhšie. Gemma 4 E4B píše lepšie ako väčšina ostatných modelov.</translation>
     </message>
     <message>
         <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
