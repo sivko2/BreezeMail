@@ -391,7 +391,7 @@ Window {
                         PushButton {
                             text: qsTr("Delete")
                             flat: true
-                            visible: !LocalModels.downloading && (LocalModels.installed || LocalModels.partial)
+                            visible: !LocalModels.downloading && LocalModels.removable
                             onClicked: LocalModels.remove()
                         }
                     }

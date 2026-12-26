@@ -1846,8 +1846,8 @@ Verificați că IMAP este activat în Outlook.com &gt; Setări &gt; E-mail &gt; 
         <translation>Model lingvistic</translation>
     </message>
     <message>
-        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>Mesajul rămâne pe acest computer. Scrierea poate dura un minut sau mai mult. Gemma 4 E4B scrie mult mai bine decât celelalte modele.</translation>
+        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
+        <translation>Mesajul rămâne pe acest computer. Scrierea poate dura un minut sau mai mult. Gemma 4 E4B scrie mai bine decât majoritatea celorlalte modele.</translation>
     </message>
     <message>
         <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>

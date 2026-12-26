@@ -125,6 +125,16 @@ Uninstalling BreezeMail removes it and the language models; installing a newer v
     <dt>Delete</dt><dd>Removes the chosen model from this computer.</dd>
   </dl>
 </div>
+<p>These models are for computers without a graphics card or with less than 6 GB of graphics memory. If your graphics card has more, BreezeMail finds out by itself and offers these versions instead (with the size of the download):</p>
+<table width="100%" cellpadding="4">
+  <tr><td><b>Graphics memory</b></td><td><b>6&nbsp;GB</b></td><td><b>8&nbsp;GB</b></td><td><b>12&nbsp;GB</b></td><td><b>16&nbsp;GB</b></td></tr>
+  <tr><td>Qwen 3.5</td><td>4B (3.5&nbsp;GB)</td><td>9B (5.7&nbsp;GB)</td><td>9B (9.5&nbsp;GB)</td><td>9B (9.5&nbsp;GB)</td></tr>
+  <tr><td>Gemma 4</td><td>E4B (5.2&nbsp;GB)</td><td>E4B (4.2&nbsp;GB)</td><td>E4B (8.2&nbsp;GB)</td><td>E4B (8.2&nbsp;GB)</td></tr>
+  <tr><td>Ministral 3</td><td>3B (3.7&nbsp;GB)</td><td>8B (5.2&nbsp;GB)</td><td>8B (9.0&nbsp;GB)</td><td>14B (14.4&nbsp;GB)</td></tr>
+  <tr><td>EuroLLM</td><td>1.7B (1.8&nbsp;GB)</td><td>9B (5.6&nbsp;GB)</td><td>9B (9.7&nbsp;GB)</td><td>9B (9.7&nbsp;GB)</td></tr>
+  <tr><td>Granite 4.2</td><td>3B (3.9&nbsp;GB)</td><td>3B (3.9&nbsp;GB)</td><td>8B (9.3&nbsp;GB)</td><td>8B (9.3&nbsp;GB)</td></tr>
+</table>
+<p>These versions need about 1 GB more free memory than the size of the download, and are usually right more often. If your model was downloaded in another version, for example before an update of BreezeMail or with another graphics card, press <b>Download</b> again: only then does it work again, and the old file is deleted.</p>
 <div class="callout note">The model comes from Hugging Face, who see your internet address and which model you download, but nothing about your mails. With a graphics card (Vulkan) that has enough free memory, the model runs there and needs only a fraction of these times; otherwise it runs on the processor. The processor must know AVX2, as most processors since 2015 do.</div>
 
 <h2>Labels by Claude or ChatGPT</h2>

@@ -1858,8 +1858,8 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
         <translation>Mudell lingwistiku</translation>
     </message>
     <message>
-        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>L-ittra tibqa' fuq dan il-kompjuter. Il-kitba tista' tieħu minuta jew aktar. Gemma 4 E4B jikteb ħafna aħjar mill-mudelli l-oħra.</translation>
+        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
+        <translation>L-ittra tibqa' fuq dan il-kompjuter. Il-kitba tista' tieħu minuta jew aktar. Gemma 4 E4B jikteb aħjar mill-biċċa l-kbira tal-mudelli l-oħra.</translation>
     </message>
     <message>
         <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>

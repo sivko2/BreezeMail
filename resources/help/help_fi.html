@@ -119,6 +119,16 @@
     <dt>Poista</dt><dd>Poistaa valitun mallin tältä tietokoneelta.</dd>
   </dl>
 </div>
+<p>Nämä mallit on tarkoitettu tietokoneille, joissa ei ole näytönohjainta tai joissa on alle 6 Gt näyttömuistia. Jos näytönohjaimessasi on enemmän muistia, BreezeMail havaitsee sen itse ja tarjoaa niiden sijaan näitä versioita (mukana latauksen koko):</p>
+<table width="100%" cellpadding="4">
+  <tr><td><b>Näyttömuisti</b></td><td><b>6&nbsp;Gt</b></td><td><b>8&nbsp;Gt</b></td><td><b>12&nbsp;Gt</b></td><td><b>16&nbsp;Gt</b></td></tr>
+  <tr><td>Qwen 3.5</td><td>4B (3,5&nbsp;Gt)</td><td>9B (5,7&nbsp;Gt)</td><td>9B (9,5&nbsp;Gt)</td><td>9B (9,5&nbsp;Gt)</td></tr>
+  <tr><td>Gemma 4</td><td>E4B (5,2&nbsp;Gt)</td><td>E4B (4,2&nbsp;Gt)</td><td>E4B (8,2&nbsp;Gt)</td><td>E4B (8,2&nbsp;Gt)</td></tr>
+  <tr><td>Ministral 3</td><td>3B (3,7&nbsp;Gt)</td><td>8B (5,2&nbsp;Gt)</td><td>8B (9,0&nbsp;Gt)</td><td>14B (14,4&nbsp;Gt)</td></tr>
+  <tr><td>EuroLLM</td><td>1.7B (1,8&nbsp;Gt)</td><td>9B (5,6&nbsp;Gt)</td><td>9B (9,7&nbsp;Gt)</td><td>9B (9,7&nbsp;Gt)</td></tr>
+  <tr><td>Granite 4.2</td><td>3B (3,9&nbsp;Gt)</td><td>3B (3,9&nbsp;Gt)</td><td>8B (9,3&nbsp;Gt)</td><td>8B (9,3&nbsp;Gt)</td></tr>
+</table>
+<p>Nämä versiot tarvitsevat noin 1 Gt enemmän vapaata muistia kuin latauksen koko ja ovat yleensä useammin oikeassa. Jos mallisi ladattiin toisena versiona, esimerkiksi ennen BreezeMailin päivitystä tai toisella näytönohjaimella, paina uudelleen <b>Lataa</b>: vasta sitten se toimii taas, ja vanha tiedosto poistetaan.</p>
 <div class="callout note">Malli tulee Hugging Face -palvelusta, joka näkee verkko-osoitteesi ja ladattavan mallin mutta ei mitään viesteistäsi. Jos näytönohjaimessa (Vulkan) on riittävästi vapaata muistia, malli toimii siinä ja tarvitsee vain murto-osan näistä ajoista; muuten se toimii suorittimella. Suorittimen on tuettava AVX2:ta, kuten useimmat suorittimet vuodesta 2015 alkaen.</div>
 
 <h2>Merkinnät Claudelta tai ChatGPT:ltä</h2>

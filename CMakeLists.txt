@@ -190,7 +190,7 @@ set_target_properties(BreezeMail PROPERTIES WIN32_EXECUTABLE TRUE)
 
 target_link_libraries(BreezeMail PRIVATE
     Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::Network Qt6::Svg
-    advapi32 crypt32 user32 shell32 shlwapi ole32 oleaut32 uuid wiaguid
+    advapi32 crypt32 user32 shell32 shlwapi ole32 oleaut32 uuid wiaguid dxgi
     llama ggml ggml-base delayimp)
 
 # The DLLs of llama.cpp are loaded when a local model is used for the first time, so BreezeMail
