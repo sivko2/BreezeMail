@@ -86,3 +86,25 @@ CMakeLists.txt.user*
 # BreezeMail
 !/resources/breezemail.rc
 /installer/*.bmp.tmp
+
+# Installers, built by the CMake target "installer"
+/installables/
+
+# Language models
+*.gguf
+*.gguf.part
+
+# Keys and certificates of the test server
+*.key
+*.pem
+*.csr
+*.srl
+
+# Python
+__pycache__/
+
+# Personal settings of tools
+/.claude/settings.local.json
+/.vs/
+/.vscode/
+CMakeUserPresets.json
