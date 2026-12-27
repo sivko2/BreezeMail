@@ -1,8 +1,9 @@
 // Compares small local language models at labelling mails, on the graphics card if one has enough memory.
-// Usage: aitest <model.gguf> <mails.json> [threads] [write] [cpu]
+// Usage: aitest <model.gguf> <mails.json> [threads] [write [instructions] [medium|large]] [cpu]
 // "cpu" uses the processor in any case.
 //
-// With "write" it does not label: it prints answers and a forwarded mail in all kinds of text, to be judged by eye.
+// With "write" it does not label: it prints answers and a forwarded mail in all kinds of text, to be judged by eye,
+// with the instructions of the user when they are given. The texts are small unless "medium" or "large" is given.
 //
 // The mails are made up. Do not change the instructions or examples of BreezeMail to suit them.
 
@@ -57,11 +58,13 @@ static LabelInput inputOf(const QJsonObject &object)
  * Parameters:
  * - model: Loaded model.
  * - mails: Mails.
+ * - wishes: Instructions of the user for the texts, can be empty.
+ * - size: Length of the texts.
  * - out: Output.
  *
  * Returns: Process exit code.
  */
-static int writeDrafts(LocalModel &model, const QJsonArray &mails, QTextStream &out)
+static int writeDrafts(LocalModel &model, const QJsonArray &mails, const QString &wishes, DraftInput::Size size, QTextStream &out)
 {
     // One mail in this many, so all languages are seen
     static const int STEP = 7;
@@ -84,6 +87,8 @@ static int writeDrafts(LocalModel &model, const QJsonArray &mails, QTextStream &
         input.fromName = mail[QStringLiteral("name")].toString();
         input.subject = mail[QStringLiteral("subject")].toString();
         input.text = mail[QStringLiteral("text")].toString();
+        input.wishes = wishes;
+        input.size = size;
         ++written;
         QElapsedTimer timer;
         timer.start();
@@ -122,7 +127,7 @@ int main(int argc, char **argv_ptr_ptr)
 
     if (arguments.size() < 3 || !file.open(QIODevice::ReadOnly))
     {
-        out << "aitest <model.gguf> <mails.json> [threads] [write] [cpu]" << Qt::endl;
+        out << "aitest <model.gguf> <mails.json> [threads] [write [instructions] [medium|large]] [cpu]" << Qt::endl;
 
         return 2;
     }
@@ -150,7 +155,12 @@ int main(int argc, char **argv_ptr_ptr)
 
     if (arguments.value(4) == QLatin1String("write"))
     {
-        return writeDrafts(model, mails, out);
+        QStringList rest = arguments.mid(5);
+        rest.removeAll(QStringLiteral("cpu"));
+        const DraftInput::Size size = rest.removeAll(QStringLiteral("large")) > 0 ? DraftInput::Large
+            : rest.removeAll(QStringLiteral("medium")) > 0 ? DraftInput::Medium : DraftInput::Small;
+
+        return writeDrafts(model, mails, rest.value(0), size, out);
     }
 
     const auto go = []()

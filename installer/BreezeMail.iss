@@ -8,7 +8,7 @@
 #endif
 
 #ifndef BreezeMailVersion
-  #define BreezeMailVersion "0.6"
+  #define BreezeMailVersion "0.7"
 #endif
 
 #ifndef BreezeMailBuild
@@ -111,8 +111,14 @@ const
   APPROVED_KEY = 'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run';
   // Space around the icon in the upper right corner, in points
   ICON_SPACING = 10;
+  // Additional space between the header of a page and the text below it, in points
+  HEADER_SPACING = 6;
   // Height of the wizard in percent of the usual height
   HEIGHT_PERCENT = 60;
+
+var
+  // The user wants the downloaded language models deleted too (uninstall only)
+  DeleteModels: Boolean;
 
 function SetWindowPos(hWnd: HWND; hWndInsertAfter: HWND; X, Y, cx, cy: Integer; uFlags: UINT): BOOL;
   external 'SetWindowPos@user32.dll stdcall';
@@ -176,6 +182,13 @@ begin
     WizardForm.MainPanel.Width - Side - ScaleX(ICON_SPACING), ScaleY(ICON_SPACING), Side, Side);
 end;
 
+// Adds a small space between the header of the pages and the text below it. The last page has its own
+// header and space (PlaceRunList).
+procedure SpaceHeader();
+begin
+  WizardForm.PageDescriptionLabel.Top := WizardForm.PageDescriptionLabel.Top + ScaleY(HEADER_SPACING);
+end;
+
 // Lowers the wizard to a part of its usual height; the pages and buttons follow through their anchors.
 procedure ReduceHeight();
 var
@@ -190,6 +203,7 @@ procedure InitializeWizard();
 begin
   ReduceHeight();
   PlaceIcon();
+  SpaceHeader();
   MakeTopmost(WizardForm.Handle);
 end;
 
@@ -216,7 +230,7 @@ begin
 end;
 
 // Before files are copied: stop BreezeMail and silently remove any installed version
-// (its settings, accounts and contacts are kept).
+// (its settings, accounts, contacts and language models are kept).
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   Uninstaller: String;
@@ -249,10 +263,24 @@ begin
   MakeTopmost(UninstallProgressForm.Handle);
 end;
 
+// Asks whether the downloaded language models are deleted too. They are huge, so they stay unless the
+// user says yes; an upgrade and a silent uninstall never delete them.
+function AskDeleteModels(): Boolean;
+begin
+  Result := False;
+  if not HasSwitch('/KEEPSETTINGS') and not UninstallSilent and DirExists(ExpandConstant('{localappdata}\BreezeMail\models')) then
+  begin
+    Result := SuppressibleMsgBox('Delete the downloaded language models too?' + #13#10#13#10
+      + 'They are several GB. Choose No if you want to install BreezeMail again: then they need not be downloaded again.',
+      mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) = IDYES;
+  end;
+end;
+
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep = usUninstall then
   begin
+    DeleteModels := AskDeleteModels();
     StopBreezeMail(ExpandConstant('{app}\{#BreezeMailExe}'));
   end;
 
@@ -262,8 +290,10 @@ begin
     RegDeleteKeyIncludingSubkeys(HKCU, SETTINGS_KEY);
     RegDeleteKeyIfEmpty(HKCU, COMPANY_KEY);
     RegDeleteValue(HKCU, RUN_KEY, '{#BreezeMailName}');
-    // Downloaded language models
-    DelTree(ExpandConstant('{localappdata}\BreezeMail\models'), True, True, True);
+    if DeleteModels then
+    begin
+      DelTree(ExpandConstant('{localappdata}\BreezeMail\models'), True, True, True);
+    end;
     // Copies of opened attachments a program still held
     DelTree(ExpandConstant('{localappdata}\BreezeMail\opened'), True, True, True);
     RemoveDir(ExpandConstant('{localappdata}\BreezeMail'));

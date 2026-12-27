@@ -1566,16 +1566,16 @@ Ellenőrizze, hogy az IMAP be van-e kapcsolva itt: Outlook.com &gt; Beállítás
         <translation>Alapértelmezés szerint ki van kapcsolva: a távoli képek a „Betöltés egyszer” megnyomásakor és a megbízható névjegyeknél töltődnek be. Kapcsolja be, hogy sose töltődjön be egy sem. A nyomkövetők mindig le vannak tiltva.</translation>
     </message>
     <message>
-        <source>New mail</source>
-        <translation>Új levél érkezett</translation>
+        <source>Sync mail</source>
+        <translation>Levelek szinkronizálása</translation>
     </message>
     <message>
         <source>Minutes between checks (0: only when I ask)</source>
         <translation>Percek az ellenőrzések között (0: csak ha kérem)</translation>
     </message>
     <message>
-        <source>Labels</source>
-        <translation>Címkék</translation>
+        <source>AI LLM (experimental)</source>
+        <translation>MI LLM (kísérleti)</translation>
     </message>
     <message>
         <source>Label mails with</source>
@@ -1802,8 +1802,8 @@ Ellenőrizze, hogy az IMAP be van-e kapcsolva itt: Outlook.com &gt; Beállítás
         <translation>Használ nyelvi modellt?</translation>
     </message>
     <message>
-        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Egy nyelvi modell elolvashatja ezt a levelet, és megírhatja Ön helyett az első szöveget. Küldés előtt ellenőrizze: hibás vagy kitalált lehet.</translation>
+        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up. It is an experimental feature.</source>
+        <translation>Egy nyelvi modell elolvashatja ezt a levelet, és megírhatja Ön helyett az első szöveget. Küldés előtt ellenőrizze: hibás vagy kitalált lehet. Ez egy kísérleti funkció.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1826,8 +1826,8 @@ Ellenőrizze, hogy az IMAP be van-e kapcsolva itt: Outlook.com &gt; Beállítás
         <translation>A levél ezen a számítógépen marad. Az írás egy percig vagy tovább is tarthat. A Gemma 4 E4B sokkal jobban ír, mint a többi modell.</translation>
     </message>
     <message>
-        <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Az „Igen” választásakor a feladó neve, a tárgy és a levél legfeljebb 4000 karaktere a következőhöz kerül: %1, aki elolvashatja és egy ideig megőrizheti ezeket. Ezért a saját ottani fiókjával fizet. A címeket és a mellékleteket nem küldi el.</translation>
+        <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
+        <translation>Az „MI használata” választásakor a feladó neve, a tárgy, a levél legfeljebb 4000 karaktere és az Ön utasításai a következőhöz kerülnek: %1, aki elolvashatja és egy ideig megőrizheti ezeket. Ezért a saját ottani fiókjával fizet. A címeket és a mellékleteket nem küldi el.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1850,12 +1850,36 @@ Ellenőrizze, hogy az IMAP be van-e kapcsolva itt: Outlook.com &gt; Beállítás
         <translation>Mégse</translation>
     </message>
     <message>
-        <source>Yes</source>
-        <translation>Igen</translation>
+        <source>Use AI</source>
+        <translation>MI használata</translation>
     </message>
     <message>
-        <source>No</source>
-        <translation>Nem</translation>
+        <source>Skip</source>
+        <translation>Kihagyás</translation>
+    </message>
+    <message>
+        <source>Short instructions, separated by commas (optional)</source>
+        <translation>Rövid utasítások, vesszővel elválasztva (nem kötelező)</translation>
+    </message>
+    <message>
+        <source>For example: accept, ask about the time</source>
+        <translation>Például: fogadd el, kérdezd meg az időpontot</translation>
+    </message>
+    <message>
+        <source>Message size</source>
+        <translation>Üzenet hossza</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Rövid</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Közepes</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Hosszú</translation>
     </message>
 </context>
 <context>

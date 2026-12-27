@@ -1588,16 +1588,16 @@ Patikrinkite, ar IMAP įjungtas: Outlook.com &gt; Parametrai &gt; Paštas &gt; P
         <translation>Pagal numatymą išjungta: nuotoliniai paveikslai įkeliami paspaudus „Įkelti vieną kartą“ ir patikimiems adresatams. Įjunkite, kad niekada nebūtų įkeliami. Sekikliai visada blokuojami.</translation>
     </message>
     <message>
-        <source>New mail</source>
-        <translation>Naujas paštas</translation>
+        <source>Sync mail</source>
+        <translation>Pašto sinchronizavimas</translation>
     </message>
     <message>
         <source>Minutes between checks (0: only when I ask)</source>
         <translation>Minutės tarp tikrinimų (0: tik man paprašius)</translation>
     </message>
     <message>
-        <source>Labels</source>
-        <translation>Žymos</translation>
+        <source>AI LLM (experimental)</source>
+        <translation>DI LLM (eksperimentinis)</translation>
     </message>
     <message>
         <source>Label mails with</source>
@@ -1826,8 +1826,8 @@ Patikrinkite, ar IMAP įjungtas: Outlook.com &gt; Parametrai &gt; Paštas &gt; P
         <translation>Naudoti kalbos modelį?</translation>
     </message>
     <message>
-        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Kalbos modelis gali perskaityti šį laišką ir parašyti už jus pirmąjį tekstą. Prieš siųsdami jį patikrinkite: jis gali būti klaidingas arba išgalvotas.</translation>
+        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up. It is an experimental feature.</source>
+        <translation>Kalbos modelis gali perskaityti šį laišką ir parašyti už jus pirmąjį tekstą. Prieš siųsdami jį patikrinkite: jis gali būti klaidingas arba išgalvotas. Tai eksperimentinė funkcija.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1850,8 +1850,8 @@ Patikrinkite, ar IMAP įjungtas: Outlook.com &gt; Parametrai &gt; Paštas &gt; P
         <translation>Laiškas lieka šiame kompiuteryje. Rašymas gali užtrukti minutę ar ilgiau. „Gemma 4 E4B“ rašo daug geriau nei kiti modeliai.</translation>
     </message>
     <message>
-        <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Pasirinkus „Taip“, siuntėjo vardas, tema ir iki 4000 šio laiško ženklų siunčiami bendrovei %1, kuri gali juos skaityti ir kurį laiką saugoti. Už tai mokate savo paskyra ten. Adresai ir priedai nesiunčiami.</translation>
+        <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
+        <translation>Pasirinkus „Naudoti DI“, siuntėjo vardas, tema, iki 4000 šio laiško ženklų ir jūsų nurodymai siunčiami bendrovei %1, kuri gali juos skaityti ir kurį laiką saugoti. Už tai mokate savo paskyra ten. Adresai ir priedai nesiunčiami.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1874,12 +1874,36 @@ Patikrinkite, ar IMAP įjungtas: Outlook.com &gt; Parametrai &gt; Paštas &gt; P
         <translation>Atšaukti</translation>
     </message>
     <message>
-        <source>Yes</source>
-        <translation>Taip</translation>
+        <source>Use AI</source>
+        <translation>Naudoti DI</translation>
     </message>
     <message>
-        <source>No</source>
-        <translation>Ne</translation>
+        <source>Skip</source>
+        <translation>Praleisti</translation>
+    </message>
+    <message>
+        <source>Short instructions, separated by commas (optional)</source>
+        <translation>Trumpi nurodymai, atskirti kableliais (nebūtina)</translation>
+    </message>
+    <message>
+        <source>For example: accept, ask about the time</source>
+        <translation>Pavyzdžiui: sutik, paklausk laiko</translation>
+    </message>
+    <message>
+        <source>Message size</source>
+        <translation>Laiško dydis</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Mažas</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Vidutinis</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Didelis</translation>
     </message>
 </context>
 <context>

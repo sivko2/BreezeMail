@@ -423,13 +423,34 @@ void TestDriver::checkWriting()
 
     m_mail_ptr->contacts()->save(QString(), QStringLiteral("Ana"), email, false, ContactStore::FriendType);
     check(answer("replyAll") && dialog_ptr->property("style").toInt() == DraftInput::Friend, QStringLiteral("the type of the contact is chosen"));
+    QQuickItem *wishes_ptr = findItem(qobject_cast<QQuickWindow *>(root_ptr)->contentItem(), "objectName", QStringLiteral("writeWishes"));
+    check(wishes_ptr != nullptr && wishes_ptr->isVisible(), QStringLiteral("the user can write instructions"));
+
+    if (wishes_ptr != nullptr)
+    {
+        wishes_ptr->setProperty("text", QString(2000, QLatin1Char('x')));
+        check(wishes_ptr->property("text").toString().size() == DraftPrompt::MAX_WISHES, QStringLiteral("instructions have a limited length"));
+        wishes_ptr->setProperty("text", QStringLiteral("say yes,\nask for the time"));
+    }
+
+    QQuickItem *size_ptr = findItem(qobject_cast<QQuickWindow *>(root_ptr)->contentItem(), "objectName", QStringLiteral("writeSize"));
+    check(size_ptr != nullptr && size_ptr->property("count").toInt() == 3 && size_ptr->property("currentIndex").toInt() == DraftInput::Medium,
+          QStringLiteral("a medium message is proposed"));
+
+    if (size_ptr != nullptr)
+    {
+        // Like a choice of the user
+        QMetaObject::invokeMethod(size_ptr, "activated", Q_ARG(int, int(DraftInput::Large)));
+        check(size_ptr->property("currentIndex").toInt() == DraftInput::Large, QStringLiteral("another size can be chosen"));
+    }
+
     shot(QStringLiteral("05-write-question"));
     finish(true);
     check(page() != nullptr && page()->property("writing").toBool() && body() == plain, QStringLiteral("the mail opens while the model writes"));
     shot(QStringLiteral("05-writing"));
     QTest::qWaitFor(written, 8000);
-    check(written() && body() == QStringLiteral("Draft: to a friend") + plain,
-          QStringLiteral("the text is above the signature and the quoted mail: ") + body().left(40).simplified());
+    check(written() && body() == QStringLiteral("Draft: to a friend (large) + say yes, ask for the time") + plain,
+          QStringLiteral("the text is above the signature and the quoted mail: ") + body().left(60).simplified());
     check(page()->property("isModified").toBool() && m_sent.isEmpty(), QStringLiteral("the text is not sent, and not lost without a question"));
     shot(QStringLiteral("05-written"));
     close();
@@ -444,10 +465,20 @@ void TestDriver::checkWriting()
     }
 
     check(dialog_ptr->property("style").toInt() == DraftInput::Friend, QStringLiteral("the type of the recipient is chosen"));
+    check(wishes_ptr != nullptr && wishes_ptr->property("text").toString().isEmpty(), QStringLiteral("old instructions are forgotten"));
+    check(dialog_ptr->property("size").toInt() == DraftInput::Medium, QStringLiteral("the size is medium again"));
     shot(QStringLiteral("05-write-forward"));
+    // The buttons must stay visible in a low window
+    const int height = root_ptr->property("height").toInt();
+    root_ptr->setProperty("height", 540);
+    QTest::qWait(400);
+    check(dialog_ptr->property("height").toInt() < root_ptr->property("height").toInt(), QStringLiteral("the question fits into a low window"));
+    shot(QStringLiteral("05-write-low"));
+    root_ptr->setProperty("height", height);
+    QTest::qWait(400);
     finish(false);
     check(written() && page()->property("values").toMap().value(QStringLiteral("to")).toString().contains(email) && !body().contains(QStringLiteral("Draft")),
-          QStringLiteral("No opens the mail to the recipient without a text"));
+          QStringLiteral("Skip opens the mail to the recipient without a text"));
     close();
 
     settings_ptr->setLabelKey(Settings::LabelClaude, QStringLiteral("wrong"));

@@ -1588,16 +1588,16 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
         <translation>As de réir réamhshocraithe: lódáiltear cianphictiúir nuair a bhrúnn tú “Lódáil uair amháin” agus do theagmhálaithe a bhfuil muinín agat astu. Cuir ar siúl é ionas nach lódáilfear ceann ar bith riamh. Cuirtear bac ar lorgairí i gcónaí.</translation>
     </message>
     <message>
-        <source>New mail</source>
-        <translation>Post nua</translation>
+        <source>Sync mail</source>
+        <translation>Sioncrónú ríomhphoist</translation>
     </message>
     <message>
         <source>Minutes between checks (0: only when I ask)</source>
         <translation>Nóiméid idir seiceálacha (0: nuair a iarraim amháin)</translation>
     </message>
     <message>
-        <source>Labels</source>
-        <translation>Lipéid</translation>
+        <source>AI LLM (experimental)</source>
+        <translation>AI LLM (turgnamhach)</translation>
     </message>
     <message>
         <source>Label mails with</source>
@@ -1826,8 +1826,8 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
         <translation>Samhail teanga a úsáid?</translation>
     </message>
     <message>
-        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Is féidir le samhail teanga an ríomhphost seo a léamh agus an chéad téacs a scríobh duit. Seiceáil é sula seolann tú é: d'fhéadfadh sé a bheith mícheart nó cumtha.</translation>
+        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up. It is an experimental feature.</source>
+        <translation>Is féidir le samhail teanga an ríomhphost seo a léamh agus an chéad téacs a scríobh duit. Seiceáil é sula seolann tú é: d&apos;fhéadfadh sé a bheith mícheart nó cumtha. Is gné thurgnamhach í.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1850,8 +1850,8 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
         <translation>Fanann an ríomhphost ar an ríomhaire seo. D'fhéadfadh an scríobh nóiméad nó níos mó a thógáil. Scríobhann Gemma 4 E4B i bhfad níos fearr ná na samhlacha eile.</translation>
     </message>
     <message>
-        <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Le “Tá”, seoltar ainm an tseoltóra, an t-ábhar agus suas le 4000 carachtar den ríomhphost seo chuig %1, ar féidir leo iad a léamh agus a choinneáil ar feadh tamaill. Íocann tú as seo le do chuntas féin ansin. Ní sheoltar seoltaí ná ceangaltáin.</translation>
+        <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
+        <translation>Le “Úsáid AI”, seoltar ainm an tseoltóra, an t-ábhar, suas le 4000 carachtar den ríomhphost seo agus do threoracha chuig %1, ar féidir leo iad a léamh agus a choinneáil ar feadh tamaill. Íocann tú as seo le do chuntas féin ansin. Ní sheoltar seoltaí ná ceangaltáin.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1874,12 +1874,36 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
         <translation>Cealaigh</translation>
     </message>
     <message>
-        <source>Yes</source>
-        <translation>Tá</translation>
+        <source>Use AI</source>
+        <translation>Úsáid AI</translation>
     </message>
     <message>
-        <source>No</source>
-        <translation>Níl</translation>
+        <source>Skip</source>
+        <translation>Ná bac leis</translation>
+    </message>
+    <message>
+        <source>Short instructions, separated by commas (optional)</source>
+        <translation>Treoracha gearra, scartha le camóga (roghnach)</translation>
+    </message>
+    <message>
+        <source>For example: accept, ask about the time</source>
+        <translation>Mar shampla: glac leis, fiafraigh faoin am</translation>
+    </message>
+    <message>
+        <source>Message size</source>
+        <translation>Méid na teachtaireachta</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Beag</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Meánach</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Mór</translation>
     </message>
 </context>
 <context>

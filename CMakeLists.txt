@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.21)
 
 # Version of BreezeMail: v[MAJOR].[MINOR]-b[BUILDRUN]
 set(BREEZE_VERSION_MAJOR 0)
-set(BREEZE_VERSION_MINOR 6)
+set(BREEZE_VERSION_MINOR 7)
 
 # "Application (client) ID" of BreezeMail at Microsoft, needed for Outlook.com accounts.
 # README.md explains how to get one. It is public, not a secret. Empty: Outlook.com is turned off
@@ -67,6 +67,7 @@ set(BREEZE_CORE_SOURCES
     src/ScanDocument.h src/ScanDocument.cpp
     src/LabelPrompt.h src/LabelPrompt.cpp
     src/DraftPrompt.h src/DraftPrompt.cpp
+    src/MailLanguage.h src/MailLanguage.cpp
 )
 
 qt_add_executable(BreezeMail
@@ -190,7 +191,7 @@ set_target_properties(BreezeMail PROPERTIES WIN32_EXECUTABLE TRUE)
 
 target_link_libraries(BreezeMail PRIVATE
     Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::Network Qt6::Svg
-    advapi32 crypt32 user32 shell32 shlwapi ole32 oleaut32 uuid wiaguid
+    advapi32 crypt32 elscore user32 shell32 shlwapi ole32 oleaut32 uuid wiaguid
     llama ggml ggml-base delayimp)
 
 # The DLLs of llama.cpp are loaded when a local model is used for the first time, so BreezeMail
@@ -218,7 +219,7 @@ if(BREEZE_TEST)
     qt_add_executable(tst_mail tests/tst_mail.cpp ${BREEZE_CORE_SOURCES})
     target_include_directories(tst_mail PRIVATE src)
     target_compile_definitions(tst_mail PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
-    target_link_libraries(tst_mail PRIVATE Qt6::Core Qt6::Gui Qt6::Test)
+    target_link_libraries(tst_mail PRIVATE Qt6::Core Qt6::Gui Qt6::Test elscore)
     add_test(NAME tst_mail COMMAND tst_mail)
 endif()
 

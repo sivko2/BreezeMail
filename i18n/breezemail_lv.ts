@@ -1588,16 +1588,16 @@ Pārbaudiet, vai IMAP ir ieslēgts: Outlook.com &gt; Iestatījumi &gt; Pasts &gt
         <translation>Pēc noklusējuma izslēgts: attālie attēli tiek ielādēti, kad nospiežat “Ielādēt vienreiz”, un uzticamām kontaktpersonām. Ieslēdziet, lai nekad neielādētu nevienu. Izsekotāji vienmēr tiek bloķēti.</translation>
     </message>
     <message>
-        <source>New mail</source>
-        <translation>Jauns pasts</translation>
+        <source>Sync mail</source>
+        <translation>Pasta sinhronizācija</translation>
     </message>
     <message>
         <source>Minutes between checks (0: only when I ask)</source>
         <translation>Minūtes starp pārbaudēm (0: tikai pēc pieprasījuma)</translation>
     </message>
     <message>
-        <source>Labels</source>
-        <translation>Marķējumi</translation>
+        <source>AI LLM (experimental)</source>
+        <translation>MI LLM (eksperimentāls)</translation>
     </message>
     <message>
         <source>Label mails with</source>
@@ -1826,8 +1826,8 @@ Pārbaudiet, vai IMAP ir ieslēgts: Outlook.com &gt; Iestatījumi &gt; Pasts &gt
         <translation>Vai izmantot valodas modeli?</translation>
     </message>
     <message>
-        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Valodas modelis var izlasīt šo vēstuli un uzrakstīt pirmo tekstu jūsu vietā. Pārbaudiet to pirms nosūtīšanas: tas var būt kļūdains vai izdomāts.</translation>
+        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up. It is an experimental feature.</source>
+        <translation>Valodas modelis var izlasīt šo vēstuli un uzrakstīt pirmo tekstu jūsu vietā. Pārbaudiet to pirms nosūtīšanas: tas var būt kļūdains vai izdomāts. Šī ir eksperimentāla funkcija.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1850,8 +1850,8 @@ Pārbaudiet, vai IMAP ir ieslēgts: Outlook.com &gt; Iestatījumi &gt; Pasts &gt
         <translation>Vēstule paliek šajā datorā. Rakstīšana var ilgt minūti vai vairāk. Gemma 4 E4B raksta daudz labāk nekā pārējie modeļi.</translation>
     </message>
     <message>
-        <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Izvēloties „Jā”, sūtītāja vārds, temats un līdz 4000 šīs vēstules rakstzīmēm tiek nosūtīti uzņēmumam %1, kas var tos lasīt un kādu laiku glabāt. Par to maksājat ar savu kontu tur. Adreses un pielikumi netiek sūtīti.</translation>
+        <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
+        <translation>Izvēloties „Izmantot MI”, sūtītāja vārds, temats, līdz 4000 šīs vēstules rakstzīmēm un jūsu norādījumi tiek nosūtīti uzņēmumam %1, kas var tos lasīt un kādu laiku glabāt. Par to maksājat ar savu kontu tur. Adreses un pielikumi netiek sūtīti.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1874,12 +1874,36 @@ Pārbaudiet, vai IMAP ir ieslēgts: Outlook.com &gt; Iestatījumi &gt; Pasts &gt
         <translation>Atcelt</translation>
     </message>
     <message>
-        <source>Yes</source>
-        <translation>Jā</translation>
+        <source>Use AI</source>
+        <translation>Izmantot MI</translation>
     </message>
     <message>
-        <source>No</source>
-        <translation>Nē</translation>
+        <source>Skip</source>
+        <translation>Izlaist</translation>
+    </message>
+    <message>
+        <source>Short instructions, separated by commas (optional)</source>
+        <translation>Īsi norādījumi, atdalīti ar komatiem (neobligāti)</translation>
+    </message>
+    <message>
+        <source>For example: accept, ask about the time</source>
+        <translation>Piemēram: piekrīti, pajautā laiku</translation>
+    </message>
+    <message>
+        <source>Message size</source>
+        <translation>Ziņojuma garums</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Īss</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Vidējs</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Garš</translation>
     </message>
 </context>
 <context>

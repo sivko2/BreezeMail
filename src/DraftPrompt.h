@@ -25,10 +25,20 @@ struct DraftInput
         Formal = 4          // To an office, a company or a stranger
     };
 
+    // Length of the text, in the order of the box in WriteDialog.qml
+    enum Size
+    {
+        Small = 0,      // A few sentences
+        Medium = 1,     // One or two paragraphs
+        Large = 2       // Several paragraphs
+    };
+
     // Kind of the new mail
     Kind kind = Reply;
     // Kind of text
     Style style = Formal;
+    // Length of the text
+    Size size = Medium;
     // The user wrote the mail that is answered
     bool own = false;
     // A signature with the name of the user follows the text
@@ -39,6 +49,8 @@ struct DraftInput
     QString subject;
     // Plain text of the mail
     QString text;
+    // What the user wants the text to say: short instructions separated by commas, can be empty
+    QString wishes;
 };
 
 // Asks language models for the text of a mail and reads their answers. The mail comes from
@@ -46,8 +58,11 @@ struct DraftInput
 // it to the user as plain text and never sends it by itself.
 namespace DraftPrompt
 {
+    // Longest instructions of the user, in characters
+    constexpr int MAX_WISHES = 500;
+
     /*
-     * Explains the task and the kind of text to the model.
+     * Explains the task, the kind of text and the instructions of the user to the model.
      *
      * Parameters:
      * - input: Mail and wishes.
@@ -60,7 +75,7 @@ namespace DraftPrompt
      * Describes the mail to the model; long texts are cut.
      *
      * Parameters:
-     * - input: Mail.
+     * - input: Mail and wishes.
      *
      * Returns: Text.
      */
