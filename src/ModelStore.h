@@ -16,7 +16,7 @@
 // Language model that can be downloaded
 struct ModelInfo
 {
-    // Short name in the settings
+    // Short name in the settings, the same for all sizes of a model
     QString id;
     // Name for the user
     QString name;
@@ -32,11 +32,14 @@ struct ModelInfo
     qint64 memory = 0;
     // Prompt format
     LocalModel::Format format = LocalModel::Qwen;
+    // Smallest graphics card it is for, in GB of its memory; 0 for all computers
+    int card = 0;
 };
 
 // Downloads language models from Hugging Face when the user asks for it, and keeps them in
 // %LOCALAPPDATA%\BreezeMail\models. Files, sizes and checksums are built in, so nobody can
-// hand BreezeMail another file. Nothing about the user or their mails is sent.
+// hand BreezeMail another file. The memory of the graphics card decides which size of a model is
+// offered. Nothing about the user or their mails is sent.
 class ModelStore : public QObject
 {
     Q_OBJECT
@@ -45,6 +48,7 @@ class ModelStore : public QObject
     Q_PROPERTY(int current READ current WRITE setCurrent NOTIFY changed)
     Q_PROPERTY(bool installed READ installed NOTIFY changed)
     Q_PROPERTY(bool partial READ partial NOTIFY changed)
+    Q_PROPERTY(bool removable READ removable NOTIFY changed)
     Q_PROPERTY(bool downloading READ downloading NOTIFY changed)
     Q_PROPERTY(bool checking READ checking NOTIFY changed)
     Q_PROPERTY(double progress READ progress NOTIFY changed)
@@ -69,7 +73,7 @@ public:
     bool supported() const;
 
     /*
-     * Returns: Names of the models with their sizes, for the user.
+     * Returns: Names of the models for this computer with their sizes, for the user.
      */
     QStringList names() const;
 
@@ -107,6 +111,11 @@ public:
     bool partial() const;
 
     /*
+     * Returns: True when there is anything of the chosen model to delete, also in the size for another graphics card.
+     */
+    bool removable() const;
+
+    /*
      * Returns: True while a model is downloaded or checked.
      */
     bool downloading() const;
@@ -142,7 +151,7 @@ public:
     Q_INVOKABLE void cancel();
 
     /*
-     * Deletes the chosen model, or the downloaded part.
+     * Deletes the chosen model, or the downloaded part, in all sizes.
      */
     Q_INVOKABLE void remove();
 

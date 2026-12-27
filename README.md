@@ -24,8 +24,8 @@ encrypted, and a mail can never load anything from the internet unless you allow
   (English when that is another one); choose a different one in Settings, and it changes at once
 - Can start when you log in to Windows (Settings, off by default)
 - Optional labels for unread mails among the newest 50 of the inbox: REPLY (yellow, expects an answer), ARCHIVE (blue, routine mail),
-  SPAM (red, possible spam), OK (green, every other message) and ??? (black, not checked yet). They come from a language model on your computer (Qwen 3.5 2B, Gemma 4 E4B, Ministral 3 3B, EuroLLM 1.7B or Granite 4.2 3B), or from Claude or ChatGPT with your own API key; off by default, and mails are only marked
-- Language models on your computer run on the graphics card when it has enough free memory (Vulkan: AMD, Intel, NVIDIA), otherwise on the processor
+  SPAM (red, possible spam), OK (green, every other message) and ??? (black, not checked yet). They come from a language model on your computer (Qwen 3.5, Gemma 4, Ministral 3, EuroLLM or Granite 4.2, in the size for your graphics card), or from Claude or ChatGPT with your own API key; off by default, and mails are only marked
+- Language models on your computer run on the graphics card when it has enough free memory (Vulkan: AMD, Intel, NVIDIA), otherwise on the processor. The memory of the graphics card decides which size of a model is offered (see *Language models on this computer*)
 - Opens PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI and MKV attachments with the program Windows uses for them, after asking; every attachment can be saved
 - Select several mails (Ctrl+A, Ctrl or Shift and click) and delete them with Del
 - Runs in the system tray with the number of unread mails on the icon, announces new mail for two seconds and shows it in the open list as soon as the server reports it, dark mode, zoom, keyboard shortcuts, `mailto:` links
@@ -47,6 +47,26 @@ encrypted, and a mail can never load anything from the internet unless you allow
 | First text of a mail | Only after you press **Use AI** for this mail. With a model on your computer, the mail does not leave it. Claude or ChatGPT get the name of the sender, the subject, up to 4000 characters of text, the type of text, the message size and your instructions, but no addresses, recipients or attachments. |
 | Servers contacted | Your mail servers, `login.microsoftonline.com` for Microsoft accounts, the DNS over HTTPS resolver, the hosts of pictures you allow, `api.anthropic.com` or `api.openai.com` if you choose them for labels or for the text of a mail, and Hugging Face (`huggingface.co`, `*.hf.co`) while you download a language model. Nothing else. Windows contacts a network scanner when you scan. |
 
+## Language models on this computer
+
+BreezeMail reads the memory of the largest graphics card at the start and offers each model in one size. In brackets: precision of the
+file, size of the download / free memory it needs.
+
+| Model | No graphics card or less than 6 GB | 6 GB | 8 GB | 12 GB | 16 GB or more |
+| --- | --- | --- | --- | --- | --- |
+| Qwen 3.5 (default) | 2B (Q8_0, 2.0 / 2.3 GB) | 4B (Q6_K, 3.5 / 4.0 GB) | 9B (Q4_K_M, 5.7 / 6.2 GB) | 9B (Q8_0, 9.5 / 10.1 GB) | as for 12 GB |
+| Gemma 4 | E4B-it-qat (Q4_0, 5.2 / 5.6 GB) | as without | E4B-it-qat (UD-Q4_K_XL, 4.2 / 4.7 GB) | E4B-it (Q8_0, 8.2 / 8.7 GB) | as for 12 GB |
+| Ministral 3 | 3B (Q8_0, 3.7 / 4.3 GB) | as without | 8B (Q4_K_M, 5.2 / 6.1 GB) | 8B (Q8_0, 9.0 / 9.9 GB) | 14B (Q8_0, 14.4 / 15.4 GB) |
+| EuroLLM | 1.7B (Q8_0, 1.8 / 2.1 GB) | as without | 9B-Instruct (Q4_K_M, 5.6 / 6.6 GB) | 9B-Instruct (Q8_0, 9.7 / 10.8 GB) | as for 12 GB |
+| Granite 4.2 | 3B (Q8_0, 3.9 / 4.2 GB) | as without | as without | 8B (Q8_0, 9.3 / 10.3 GB) | as for 12 GB |
+
+- Qwen 3.5 does not exist in 14B, so 9B is used from 12 GB on.
+- The model runs on the graphics card when this much memory, and 0.4 GB more, is free there at that moment; otherwise on the processor, which then needs as
+  much free main memory. A large model is very slow there.
+- After an upgrade or with another graphics card, a model downloaded in another size is not used any more. Download the new size in the settings,
+  which also deletes the old file, or press **Delete**. Until then there are no labels and no first texts from this computer.
+- How often the models are right is under *Test*. The files for 12 and 16 GB have not been run yet.
+
 ## Known gaps
 
 - Outlook.com and Hotmail need a Microsoft client ID in the build (see *Outlook.com* below); without it they are turned off.
@@ -60,7 +80,8 @@ encrypted, and a mail can never load anything from the internet unless you allow
 - The first text of a language model can be wrong or made up. All models but Gemma 4 E4B write poor texts, above all in smaller languages. The larger the message size, the more a model makes up to fill it, and the longer it takes; the number of words is only roughly kept. EuroLLM 1.7B often answers in English. The language of the original mail is only a guess of Windows when it is told to the model, and very short mails are not examined.
 - Labels are guesses of a language model and can be wrong. They are not kept after BreezeMail exits, so mails that are still unread are labelled again after the next start; a service then charges them again.
 - EuroLLM 1.7B is not suited for labels: it gets only about a third right (see *Test*), and is so unsure that BreezeMail marks nearly every mail OK.
-- Models on your computer need a processor with AVX2 and 2.1 GB (EuroLLM), 2.3 GB (Qwen), 4.2 GB (Granite), 4.3 GB (Ministral) or 5.6 GB (Gemma) of free memory. On the processor they take one to about thirty seconds to label a mail, and a first text can take a minute or longer; a graphics card is several times faster. The first start on a graphics card can take half a minute, because its driver prepares the programs.
+- Models on your computer need a processor with AVX2 and enough free memory (see *Language models on this computer*). On the processor the small models take one to about thirty seconds to label a mail, and a first text can take a minute or longer; a graphics card is several times faster. The first start on a graphics card can take half a minute, because its driver prepares the programs.
+- The models for graphics cards with 12 and 16 GB have not been run yet; their memory needs are calculated. Ministral 3 14B is a tight fit for 16 GB.
 - If BreezeMail ends while a model starts on the graphics card (for example because of a faulty driver), this version uses the processor from then on. To try the graphics card again, delete the value `GpuStarting` in `HKCU\Software\BreezeMail\BreezeMail`.
 - A program that shows an opened attachment may remember its name or keep a copy; BreezeMail cannot delete those. Mails the model is not sure enough about are marked OK, like ordinary messages.
 - The translations were made by a language model and have not been reviewed by native speakers.
@@ -139,30 +160,39 @@ answers of AI services.
 With `BREEZE_TEST=ON`, `BreezeMail.exe` is a **test variant that must not be shipped**. It uses its own registry key and
 drives its own user interface (`tests/TestDriver.cpp`) against the local mail server `tests/fake_server.py`:
 
-1. Create a test certificate authority and a certificate for `localhost`, e.g. with OpenSSL.
+1. Create a test certificate authority and a certificate for `localhost` and the address `127.0.0.1`, e.g. with OpenSSL.
 2. Start `python tests/fake_server.py server.pem server.key`.
 3. Set `BREEZE_TEST_CA` (the authority's .pem file) and `BREEZE_TEST_OUT` (a folder for screenshots) and start `BreezeMail.exe`.
 
 It also goes through all languages, saves a picture of every window (`lang-*.png`) and lists texts that do not fit (`clipped`).
 
 `BREEZE_TEST_MODEL=1` also downloads the real Qwen model from the test server and uses it; give `fake_server.py` the folder
-with the `.gguf` file as third argument. `BREEZE_TEST_STARTTLS=1` uses STARTTLS, and `BREEZE_TEST_ONLINE=1` also checks real certificates on the internet.
+with the `.gguf` file as third argument. `BREEZE_TEST_VRAM=8` pretends a graphics card with 8 GB, so Qwen 3.5 9B is used (default: 0, Qwen 3.5 2B).
+`BREEZE_TEST_STARTTLS=1` uses STARTTLS, and `BREEZE_TEST_ONLINE=1` also checks real certificates on the internet.
 
-`tools/aitest` compares small local language models at labelling mails (made-up mails in Slovenian, English, German and
+`tools/aitest` compares local language models at labelling mails (made-up mails in Slovenian, English, German and
 Croatian). It uses the same code as BreezeMail, but is not part of it: `aitest <model.gguf> tools/aitest/mails.json [threads]`.
 It uses the graphics card if it can; `cpu` at the end keeps it on the processor. With `write` after the threads it writes answers instead, to be judged by eye; instructions for the text can follow, for example `write "politely decline, suggest next month"`, and also `medium` or `large` for longer texts.
 
-| Model | Right of 100 | Processor (4 threads): usual / longest mail | GeForce RTX 3070 Laptop: usual mail |
-| --- | --- | --- | --- |
-| Gemma 4 E4B (Q4_0) | 98 | not measured again | 0.26 s |
-| Ministral 3 3B (Q8_0) | 92 | 2.6 s / 27 s | 0.25 s |
-| Qwen 3.5 2B (Q8_0) | 86 | 1.4 s / 12 s | 0.17 s |
-| Granite 4.2 3B (Q8_0) | 84 | 3.3 s / 33 s | 0.32 s |
-| EuroLLM 1.7B (Q8_0) | 35 | 1.2 s / 8 s | 0.16 s |
+| Model | For graphics cards with | Right of 100 | Processor (4 threads): usual / longest mail | GeForce RTX 3070 Laptop: usual mail |
+| --- | --- | --- | --- | --- |
+| Qwen 3.5 2B (Q8_0) | none, less than 6 GB | 86 | 1.4 s / 12 s | 0.17 s |
+| Qwen 3.5 4B (Q6_K) | 6 GB | 94 | not measured | 0.43 s |
+| Qwen 3.5 9B (Q4_K_M) | 8 GB | 100 | not measured | 0.30 s |
+| Gemma 4 E4B (Q4_0) | none, up to 6 GB | 98 | not measured again | 0.26 s |
+| Gemma 4 E4B (UD-Q4_K_XL) | 8 GB | 99 | not measured | 0.18 s |
+| Ministral 3 3B (Q8_0) | none, up to 6 GB | 92 | 2.6 s / 27 s | 0.25 s |
+| Ministral 3 8B (Q4_K_M) | 8 GB | 94 | not measured | 0.30 s |
+| EuroLLM 1.7B (Q8_0) | none, up to 6 GB | 35 | 1.2 s / 8 s | 0.16 s |
+| EuroLLM 9B (Q4_K_M) | 8 GB | 79 | not measured | 0.35 s |
+| Granite 4.2 3B (Q8_0) | none, up to 8 GB | 84 | 3.3 s / 33 s | 0.32 s |
 
-The number right is that of the processor (Gemma: graphics card); on the graphics card Qwen got 85 and EuroLLM 27, the others the same.
-Qwen in the smaller Q4_K_M, which older versions used, got 88 and needed 0.8 s and 7 s. The graphics of the processor (AMD Ryzen 7 5800H)
-labelled with Qwen in 0.5 s.
+The number right is that of the processor where its times are given, otherwise that of the graphics card. On the graphics card Qwen 3.5 2B got 85 and
+EuroLLM 1.7B 27, Ministral 3 3B and Granite 4.2 3B the same. The new sizes for 6 and 8 GB were measured while the graphics card was too hot and slowed itself down
+(210 MHz), so their times are too long; a first text took Qwen 3.5 9B and Ministral 3 8B 8 to 20 s.
+
+Qwen 3.5 2B in the smaller Q4_K_M, which older versions used, got 88 and needed 0.8 s and 7 s. The graphics of the processor (AMD Ryzen 7 5800H)
+labelled with Qwen 3.5 2B in 0.5 s.
 
 ## Source
 
@@ -176,7 +206,8 @@ labelled with Qwen in 0.5 s.
 | `src/MailLabeler`, `src/LabelPrompt`, `src/AiClient` | Labels: choice of mails, instructions for the models, Claude and ChatGPT |
 | `src/MailWriter`, `src/DraftPrompt`, `src/MailLanguage` | First text of a mail: instructions for the models and their answers, language of the original mail |
 | `src/AttachmentOpener` | Temporary copies of attachments for other programs |
-| `src/ModelStore`, `src/LocalModel`, `src/LocalLabeler` | Download and use of language models on this computer (llama.cpp) |
+| `src/ModelStore` | Table of the language models, choice of their size by the graphics card, download |
+| `src/LocalModel`, `src/LocalLabeler` | Use of language models on this computer (llama.cpp) |
 | `src/MicrosoftSignIn` | Browser sign-in for Microsoft accounts |
 | `src/AccountStore`, `src/ContactStore`, `src/Settings` | What is stored |
 | `src/Translator`, `i18n/` | Languages of the user interface |

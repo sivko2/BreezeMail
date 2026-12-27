@@ -127,6 +127,18 @@ The window contains the following values in that order inside scroll pane (verti
 * Block all remote pictures (default: off) - never loads remote pictures, also not for trusted contacts.
 * Under the header "Sync mail": Minutes between checks for new mail (default: 5) - 0 turns the automatic check off.
 * Under the header "AI LLM (experimental)": Label mails with (default: Off) - Off, Claude, ChatGPT or a model on this computer. For a service: the API key and its model (default: claude-opus-5-6, gpt-6.2-sol). For this computer: Qwen 3.5 2B (default), Gemma 4 E4B, Ministral 3 3B, EuroLLM 1.7B or Granite 4.2 3B, with Download, Continue, Cancel and Delete.
+* Minutes between checks for new mail (default: 5) - 0 turns the automatic check off.
+* Label mails with (default: Off) - Off, Claude, ChatGPT or a model on this computer. For a service: the API key and its model (default: claude-opus-5-6, gpt-6.2-sol). For this computer check LLM table below.
+
+To use local LLM, models can be used depending on computer you have: no video card, video card with 4 GB VRAM, video card with 6 GB VRAM, video card with 8 GB VRAM, video card with 12 GB VRAM or , video card with 16 GB VRAM or more.
+
+| BRAND     | CPU ONLY or min. 4 GB VRAM | min. 6 GB VRAM            | min. 8 GB VRAM                  | min. 12 GB VRAM            | min. 16 GB VRAM            |
+| --------- | -------------------------- | ------------------------- | ------------------------------- | -------------------------- | -------------------------- |
+| Qwen 3.5  | Qwen 3.5 2B (Q8_0)         | Qwen 3.5 4B (Q6_K)        | Qwen 3.5 9B (Q4_K_M)            | Qwen 3.5 14B (Q4_K_M)      | Qwen 3.5 14B (Q6_K)        |
+| EuroLLM   | EuroLLM-1.7B (Q8_0)        | EuroLLM-1.7B (Q8_0)       | EuroLLM-9B-Instruct (Q4_K_M)    | EuroLLM-9B-Instruct (Q8_0) | EuroLLM-9B-Instruct (Q8_0) |
+| Gemma 4   | Gemma 4 E4B-it-qat (Q4_0)  | Gemma 4 E4B-it-qat (Q4_0) | Gemma 4 E4B-it-qat (UD-Q4_K_XL) | Gemma 4 E4B-it (Q8_0)      | Gemma 4 E4B-it (Q8_0)	 |
+| Ministral | Ministral 3 3B (Q8_0)      | Ministral 3 3B (Q8_0)     | Ministral 3 8B (Q4_K_M)         | Ministral 3 8B (Q8_0)      | Ministral 3 14B (Q8_0)     |
+| Granite   | Granite 4.2 3B (Q8_0)      | Granite 4.2 3B (Q8_0)     | Granite 4.2 3B (Q8_0) a         | Granite 8B (Q8_0)          | Granite 8B (Q8_0)          |
 
 The scroll bar has its own lane on the right side of the scroll pane (ScrollView rightPadding), so it never overlays the settings.
 

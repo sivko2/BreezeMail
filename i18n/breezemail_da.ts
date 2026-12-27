@@ -1834,8 +1834,8 @@ Kontrollér, at IMAP er slået til i Outlook.com &gt; Indstillinger &gt; Mail &g
         <translation>Sprogmodel</translation>
     </message>
     <message>
-        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>Mailen bliver på denne computer. Det kan tage et minut eller længere at skrive. Gemma 4 E4B skriver meget bedre end de andre modeller.</translation>
+        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
+        <translation>Mailen bliver på denne computer. Det kan tage et minut eller længere at skrive. Gemma 4 E4B skriver bedre end de fleste andre modeller.</translation>
     </message>
     <message>
         <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>

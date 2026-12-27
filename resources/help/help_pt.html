@@ -119,6 +119,16 @@
     <dt>Eliminar</dt><dd>Remove o modelo escolhido deste computador.</dd>
   </dl>
 </div>
+<p>Estes modelos são para computadores sem placa gráfica ou com menos de 6 GB de memória gráfica. Se a sua placa gráfica tiver mais, o BreezeMail deteta-o sozinho e oferece estas versões em vez deles (com o tamanho da transferência):</p>
+<table width="100%" cellpadding="4">
+  <tr><td><b>Memória gráfica</b></td><td><b>6&nbsp;GB</b></td><td><b>8&nbsp;GB</b></td><td><b>12&nbsp;GB</b></td><td><b>16&nbsp;GB</b></td></tr>
+  <tr><td>Qwen 3.5</td><td>4B (3,5&nbsp;GB)</td><td>9B (5,7&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td></tr>
+  <tr><td>Gemma 4</td><td>E4B (5,2&nbsp;GB)</td><td>E4B (4,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td></tr>
+  <tr><td>Ministral 3</td><td>3B (3,7&nbsp;GB)</td><td>8B (5,2&nbsp;GB)</td><td>8B (9,0&nbsp;GB)</td><td>14B (14,4&nbsp;GB)</td></tr>
+  <tr><td>EuroLLM</td><td>1.7B (1,8&nbsp;GB)</td><td>9B (5,6&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td></tr>
+  <tr><td>Granite 4.2</td><td>3B (3,9&nbsp;GB)</td><td>3B (3,9&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td></tr>
+</table>
+<p>Estas versões precisam de cerca de 1 GB de memória livre a mais do que o tamanho da transferência e costumam acertar mais vezes. Se o seu modelo foi transferido noutra versão, por exemplo antes de uma atualização do BreezeMail ou com outra placa gráfica, prima novamente <b>Transferir</b>: só então voltará a funcionar, e o ficheiro antigo será eliminado.</p>
 <div class="callout note">O modelo vem da Hugging Face, que vê o seu endereço de internet e que modelo transfere, mas nada sobre as suas mensagens. Com uma placa gráfica (Vulkan) com memória livre suficiente, o modelo é executado nela e precisa apenas de uma fração destes tempos; caso contrário, é executado no processador. O processador tem de suportar AVX2, como a maioria desde 2015.</div>
 
 <h2>Etiquetas do Claude ou ChatGPT</h2>

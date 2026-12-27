@@ -119,6 +119,16 @@
     <dt>Smazat</dt><dd>Odebere zvolený model z tohoto počítače.</dd>
   </dl>
 </div>
+<p>Tyto modely jsou pro počítače bez grafické karty nebo s méně než 6 GB grafické paměti. Má-li vaše grafická karta více, BreezeMail to zjistí sám a místo nich nabídne tyto verze (s velikostí stahování):</p>
+<table width="100%" cellpadding="4">
+  <tr><td><b>Grafická paměť</b></td><td><b>6&nbsp;GB</b></td><td><b>8&nbsp;GB</b></td><td><b>12&nbsp;GB</b></td><td><b>16&nbsp;GB</b></td></tr>
+  <tr><td>Qwen 3.5</td><td>4B (3,5&nbsp;GB)</td><td>9B (5,7&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td></tr>
+  <tr><td>Gemma 4</td><td>E4B (5,2&nbsp;GB)</td><td>E4B (4,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td></tr>
+  <tr><td>Ministral 3</td><td>3B (3,7&nbsp;GB)</td><td>8B (5,2&nbsp;GB)</td><td>8B (9,0&nbsp;GB)</td><td>14B (14,4&nbsp;GB)</td></tr>
+  <tr><td>EuroLLM</td><td>1.7B (1,8&nbsp;GB)</td><td>9B (5,6&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td></tr>
+  <tr><td>Granite 4.2</td><td>3B (3,9&nbsp;GB)</td><td>3B (3,9&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td></tr>
+</table>
+<p>Tyto verze potřebují asi o 1 GB více volné paměti, než je velikost stahování, a obvykle mají pravdu častěji. Pokud byl váš model stažen v jiné verzi, například před aktualizací BreezeMailu nebo s jinou grafickou kartou, stiskněte znovu <b>Stáhnout</b>: teprve pak bude opět fungovat a starý soubor se smaže.</p>
 <div class="callout note">Model pochází z Hugging Face, který vidí vaši internetovou adresu a stahovaný model, ale nic o vašich zprávách. S grafickou kartou (Vulkan), která má dost volné paměti, běží model na ní a stačí mu zlomek těchto časů; jinak běží na procesoru. Procesor musí umět AVX2, jako většina procesorů od roku 2015.</div>
 
 <h2>Štítky od Claude nebo ChatGPT</h2>

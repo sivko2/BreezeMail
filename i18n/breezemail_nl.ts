@@ -1834,8 +1834,8 @@ Controleer of IMAP aanstaat in Outlook.com &gt; Instellingen &gt; E-mail &gt; Do
         <translation>Taalmodel</translation>
     </message>
     <message>
-        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>De mail blijft op deze computer. Het schrijven kan een minuut of langer duren. Gemma 4 E4B schrijft veel beter dan de andere modellen.</translation>
+        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
+        <translation>De mail blijft op deze computer. Het schrijven kan een minuut of langer duren. Gemma 4 E4B schrijft beter dan de meeste andere modellen.</translation>
     </message>
     <message>
         <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>

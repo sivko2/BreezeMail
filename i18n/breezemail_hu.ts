@@ -1822,8 +1822,8 @@ Ellenőrizze, hogy az IMAP be van-e kapcsolva itt: Outlook.com &gt; Beállítás
         <translation>Nyelvi modell</translation>
     </message>
     <message>
-        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>A levél ezen a számítógépen marad. Az írás egy percig vagy tovább is tarthat. A Gemma 4 E4B sokkal jobban ír, mint a többi modell.</translation>
+        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
+        <translation>A levél ezen a számítógépen marad. Az írás egy percig vagy tovább is tarthat. A Gemma 4 E4B jobban ír, mint a legtöbb más modell.</translation>
     </message>
     <message>
         <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>

@@ -526,6 +526,18 @@ void TestDriver::checkLocalModel()
     settings_ptr->setLabelEngine(Settings::LabelLocal);
     check(store_ptr->supported() && store_ptr->current() == 0 && store_ptr->info().id == QLatin1String("qwen") && !store_ptr->installed(),
           QStringLiteral("Qwen is the default and not downloaded"));
+    QTextStream(stdout) << "local models: " << store_ptr->names().join(QStringLiteral("; ")) << Qt::endl;
+    // The size for another graphics card, left over from before
+    const QString leftover = QFileInfo(part).path() + (store_ptr->info().card == 6 ? QStringLiteral("/Qwen3.5-2B-Q8_0.gguf") : QStringLiteral("/Qwen3.5-4B-Q6_K.gguf"));
+    const auto leave = [&leftover]()
+    {
+        QFile other(leftover);
+
+        return QDir().mkpath(QFileInfo(leftover).path()) && other.open(QIODevice::WriteOnly) && other.write("old") == 3;
+    };
+    check(!store_ptr->removable() && leave() && store_ptr->removable() && !store_ptr->installed(), QStringLiteral("another size can be deleted, but is not used"));
+    store_ptr->remove();
+    check(!QFile::exists(leftover) && !store_ptr->removable() && leave(), QStringLiteral("Delete removes the other size too"));
 
     // A damaged part must be found by the checksum
     QDir().mkpath(QFileInfo(part).path());
@@ -533,7 +545,7 @@ void TestDriver::checkLocalModel()
     check(file.open(QIODevice::WriteOnly) && file.resize(store_ptr->info().size - 1000), QStringLiteral("a damaged part is prepared"));
     file.close();
     store_ptr->download();
-    check(QTest::qWaitFor(ended, 60000) && store_ptr->failed() && !store_ptr->installed() && !QFile::exists(part),
+    check(QTest::qWaitFor(ended, 300000) && store_ptr->failed() && !store_ptr->installed() && !QFile::exists(part),
           QStringLiteral("a damaged model is refused: ") + store_ptr->status());
 
     store_ptr->download();
@@ -566,7 +578,8 @@ void TestDriver::checkLocalModel()
     }
 
     store_ptr->download();
-    check(QTest::qWaitFor(ended, 120000) && store_ptr->installed() && !store_ptr->failed(), QStringLiteral("the download goes on and is complete ") + store_ptr->status());
+    check(QTest::qWaitFor(ended, 300000) && store_ptr->installed() && !store_ptr->failed(), QStringLiteral("the download goes on and is complete ") + store_ptr->status());
+    check(!QFile::exists(leftover), QStringLiteral("the downloaded model takes the place of the other size"));
     // The other mails say next to nothing: they are ordinary messages
     check(QTest::qWaitFor([this]()
     {

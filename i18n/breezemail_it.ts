@@ -1834,8 +1834,8 @@ Controlla che IMAP sia attivo in Outlook.com &gt; Impostazioni &gt; Posta &gt; I
         <translation>Modello linguistico</translation>
     </message>
     <message>
-        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>Il messaggio resta su questo computer. La scrittura può richiedere un minuto o più. Gemma 4 E4B scrive molto meglio degli altri modelli.</translation>
+        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
+        <translation>Il messaggio resta su questo computer. La scrittura può richiedere un minuto o più. Gemma 4 E4B scrive meglio della maggior parte degli altri modelli.</translation>
     </message>
     <message>
         <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
