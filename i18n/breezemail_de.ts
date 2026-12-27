@@ -1577,16 +1577,16 @@ Prüfen Sie, ob IMAP unter Outlook.com &gt; Einstellungen &gt; E-Mail &gt; Weite
         <translation>Standardmäßig aus: Externe Bilder werden geladen, wenn Sie auf „Einmal laden“ drücken, und bei Kontakten, denen Sie vertrauen. Schalten Sie dies ein, um nie welche zu laden. Tracker werden immer blockiert.</translation>
     </message>
     <message>
-        <source>New mail</source>
-        <translation>Neue E-Mail</translation>
+        <source>Sync mail</source>
+        <translation>E-Mail-Synchronisierung</translation>
     </message>
     <message>
         <source>Minutes between checks (0: only when I ask)</source>
         <translation>Minuten zwischen Prüfungen (0: nur auf Wunsch)</translation>
     </message>
     <message>
-        <source>Labels</source>
-        <translation>Markierungen</translation>
+        <source>AI LLM (experimental)</source>
+        <translation>KI-LLM (experimentell)</translation>
     </message>
     <message>
         <source>Label mails with</source>
@@ -1814,8 +1814,8 @@ Prüfen Sie, ob IMAP unter Outlook.com &gt; Einstellungen &gt; E-Mail &gt; Weite
         <translation>Sprachmodell verwenden?</translation>
     </message>
     <message>
-        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Ein Sprachmodell kann diese E-Mail lesen und einen ersten Text für Sie schreiben. Prüfen Sie ihn vor dem Senden: Er kann falsch oder erfunden sein.</translation>
+        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up. It is an experimental feature.</source>
+        <translation>Ein Sprachmodell kann diese E-Mail lesen und einen ersten Text für Sie schreiben. Prüfen Sie ihn vor dem Senden: Er kann falsch oder erfunden sein. Dies ist eine experimentelle Funktion.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1838,8 +1838,8 @@ Prüfen Sie, ob IMAP unter Outlook.com &gt; Einstellungen &gt; E-Mail &gt; Weite
         <translation>Die E-Mail bleibt auf diesem Computer. Das Schreiben kann eine Minute oder länger dauern. Gemma 4 E4B schreibt besser als die meisten anderen Modelle.</translation>
     </message>
     <message>
-        <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Mit „Ja“ werden der Name des Absenders, der Betreff und bis zu 4000 Zeichen dieser E-Mail an %1 gesendet; dort können sie gelesen und eine Zeit lang aufbewahrt werden. Sie bezahlen dafür mit Ihrem eigenen Konto dort. Adressen und Anhänge werden nicht gesendet.</translation>
+        <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
+        <translation>Mit „KI verwenden“ werden der Name des Absenders, der Betreff, bis zu 4000 Zeichen dieser E-Mail und Ihre Anweisungen an %1 gesendet; dort können sie gelesen und eine Zeit lang aufbewahrt werden. Sie bezahlen dafür mit Ihrem eigenen Konto dort. Adressen und Anhänge werden nicht gesendet.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1862,12 +1862,36 @@ Prüfen Sie, ob IMAP unter Outlook.com &gt; Einstellungen &gt; E-Mail &gt; Weite
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <source>Yes</source>
-        <translation>Ja</translation>
+        <source>Use AI</source>
+        <translation>KI verwenden</translation>
     </message>
     <message>
-        <source>No</source>
-        <translation>Nein</translation>
+        <source>Skip</source>
+        <translation>Überspringen</translation>
+    </message>
+    <message>
+        <source>Short instructions, separated by commas (optional)</source>
+        <translation>Kurze Anweisungen, durch Kommas getrennt (optional)</translation>
+    </message>
+    <message>
+        <source>For example: accept, ask about the time</source>
+        <translation>Zum Beispiel: zusagen, nach der Uhrzeit fragen</translation>
+    </message>
+    <message>
+        <source>Message size</source>
+        <translation>Nachrichtenlänge</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Kurz</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Mittel</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Lang</translation>
     </message>
 </context>
 <context>

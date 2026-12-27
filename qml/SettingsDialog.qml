@@ -255,7 +255,7 @@ Window {
                 MenuSeparator { Layout.fillWidth: true }
 
                 Label {
-                    text: qsTr("New mail")
+                    text: qsTr("Sync mail")
                     font.pixelSize: 14
                     font.weight: Font.DemiBold
                     color: Material.accentColor
@@ -282,7 +282,7 @@ Window {
                 MenuSeparator { Layout.fillWidth: true }
 
                 Label {
-                    text: qsTr("Labels")
+                    text: qsTr("AI LLM (experimental)")
                     font.pixelSize: 14
                     font.weight: Font.DemiBold
                     color: Material.accentColor

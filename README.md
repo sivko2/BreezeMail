@@ -12,7 +12,7 @@ encrypted, and a mail can never load anything from the internet unless you allow
 
 - Several IMAP/SMTP accounts, folders with unread counts, search on the server, flag, archive, junk, move, delete
 - Mails open next to the list or in tabs; reply, reply to all, forward, attachments, signatures, contacts with a type (family member, friend, colleague, acquaintance, formal person, other)
-- Optional first text when you reply or forward, written by the language model on your computer, Claude or ChatGPT: for family, a friend, a colleague, an acquaintance or formal, chosen by the type of the contact. BreezeMail asks every time and never sends the text by itself. It needs a language model that is set up in Settings under Labels; the labels themselves can stay off
+- Optional first text when you reply or forward, written by the language model on your computer, Claude or ChatGPT: for family, a friend, a colleague, an acquaintance or formal, chosen by the type of the contact. You choose the message size (small, medium or large) and can add short instructions, separated by commas; the text is in the language of the original mail. BreezeMail asks every time and never sends the text by itself. This is an experimental feature. It needs a language model that is set up in Settings under *AI LLM (experimental)*; the labels themselves can stay off
 - **Forward original** (envelope with a square) sends a mail on like a new one: same subject, text and attachments, without "Fwd:" and without the original sender
 - The list shows names, and also the address when somebody has your own name (for example your other address)
 - Scans paper into a PDF attachment when the computer has a scanner (WIA)
@@ -44,7 +44,7 @@ encrypted, and a mail can never load anything from the internet unless you allow
 | Links | The real website is shown before the browser opens; http becomes https; tracking parameters are removed |
 | Attachments | Saved and opened with the "from the internet" mark, so SmartScreen and Office protect you. Only documents, pictures and videos of the types above can be opened, never programs or Office files with macros, and only after you agree. For that, a read-only copy is written to `%LOCALAPPDATA%\BreezeMail\opened`; it is deleted when BreezeMail exits, with **Burn everything**, or at the next start when a program still held it. |
 | Sent mails | No program name, computer name or time zone; random Message-ID; plain text |
-| First text of a mail | Only after you press Yes for this mail. With a model on your computer, the mail does not leave it. Claude or ChatGPT get the name of the sender, the subject, up to 4000 characters of text and the type of text, but no addresses, recipients or attachments. |
+| First text of a mail | Only after you press **Use AI** for this mail. With a model on your computer, the mail does not leave it. Claude or ChatGPT get the name of the sender, the subject, up to 4000 characters of text, the type of text, the message size and your instructions, but no addresses, recipients or attachments. |
 | Servers contacted | Your mail servers, `login.microsoftonline.com` for Microsoft accounts, the DNS over HTTPS resolver, the hosts of pictures you allow, `api.anthropic.com` or `api.openai.com` if you choose them for labels or for the text of a mail, and Hugging Face (`huggingface.co`, `*.hf.co`) while you download a language model. Nothing else. Windows contacts a network scanner when you scan. |
 
 ## Language models on this computer
@@ -77,7 +77,7 @@ file, size of the download / free memory it needs.
   Tables that only wrap other tables are shown as plain blocks, so that newsletters open quickly; some spacing gets lost.
 - Very long mails (hundreds of KB) can hold the window for up to about a second.
 - Memory is wiped where BreezeMail controls it. Copies inside Qt and in the Windows page file cannot be wiped; use BitLocker.
-- The first text of a language model can be wrong or made up. Most models write poor texts in smaller languages, also some of the larger ones: Ministral 3 8B wrote broken Slovenian. Gemma 4 E4B and Qwen 3.5 9B write best. EuroLLM often answers in English.
+- The first text of a language model can be wrong or made up. All models but Gemma 4 E4B write poor texts, above all in smaller languages. The larger the message size, the more a model makes up to fill it, and the longer it takes; the number of words is only roughly kept. EuroLLM 1.7B often answers in English. The language of the original mail is only a guess of Windows when it is told to the model, and very short mails are not examined.
 - Labels are guesses of a language model and can be wrong. They are not kept after BreezeMail exits, so mails that are still unread are labelled again after the next start; a service then charges them again.
 - EuroLLM 1.7B is not suited for labels: it gets only about a third right (see *Test*), and is so unsure that BreezeMail marks nearly every mail OK.
 - Models on your computer need a processor with AVX2 and enough free memory (see *Language models on this computer*). On the processor the small models take one to about thirty seconds to label a mail, and a first text can take a minute or longer; a graphics card is several times faster. The first start on a graphics card can take half a minute, because its driver prepares the programs.
@@ -93,7 +93,7 @@ file, size of the download / free memory it needs.
 
 Run the newest `installables/BreezeMailSetup-v*.exe`. It installs to `C:\Program Files\BreezeMail`. An installed
 version is replaced; settings, accounts, contacts and
-downloaded language models are kept. Uninstalling removes them. To open `mailto:` links with
+downloaded language models are kept. Uninstalling removes them, but asks before it deletes the language models (No is the default; a silent uninstall keeps them), so they need not be downloaded again. To open `mailto:` links with
 BreezeMail, choose it under *Windows Settings > Apps > Default apps*.
 
 ## Build
@@ -172,7 +172,7 @@ with the `.gguf` file as third argument. `BREEZE_TEST_VRAM=8` pretends a graphic
 
 `tools/aitest` compares local language models at labelling mails (made-up mails in Slovenian, English, German and
 Croatian). It uses the same code as BreezeMail, but is not part of it: `aitest <model.gguf> tools/aitest/mails.json [threads]`.
-It uses the graphics card if it can; `cpu` at the end keeps it on the processor. With `write` after the threads it writes answers instead, to be judged by eye.
+It uses the graphics card if it can; `cpu` at the end keeps it on the processor. With `write` after the threads it writes answers instead, to be judged by eye; instructions for the text can follow, for example `write "politely decline, suggest next month"`, and also `medium` or `large` for longer texts.
 
 | Model | For graphics cards with | Right of 100 | Processor (4 threads): usual / longest mail | GeForce RTX 3070 Laptop: usual mail |
 | --- | --- | --- | --- | --- |
@@ -204,7 +204,7 @@ labelled with Qwen 3.5 2B in 0.5 s.
 | `src/MessageView`, `src/ImageLoader`, `src/ImageStore` | One open mail and its pictures |
 | `src/Scanner`, `src/ScannerDevice`, `src/ScanDocument` | Scanning pages and building the PDF document |
 | `src/MailLabeler`, `src/LabelPrompt`, `src/AiClient` | Labels: choice of mails, instructions for the models, Claude and ChatGPT |
-| `src/MailWriter`, `src/DraftPrompt` | First text of a mail: instructions for the models and their answers |
+| `src/MailWriter`, `src/DraftPrompt`, `src/MailLanguage` | First text of a mail: instructions for the models and their answers, language of the original mail |
 | `src/AttachmentOpener` | Temporary copies of attachments for other programs |
 | `src/ModelStore` | Table of the language models, choice of their size by the graphics card, download |
 | `src/LocalModel`, `src/LocalLabeler` | Use of language models on this computer (llama.cpp) |

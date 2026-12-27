@@ -1588,16 +1588,16 @@ Provjerite je li IMAP uključen u Outlook.com &gt; Postavke &gt; Pošta &gt; Pro
         <translation>Zadano isključeno: udaljene slike učitavaju se kad pritisnete „Učitaj jednom” i za kontakte kojima vjerujete. Uključite da se nikad ne učita nijedna. Pratitelji su uvijek blokirani.</translation>
     </message>
     <message>
-        <source>New mail</source>
-        <translation>Nova pošta</translation>
+        <source>Sync mail</source>
+        <translation>Sinkronizacija pošte</translation>
     </message>
     <message>
         <source>Minutes between checks (0: only when I ask)</source>
         <translation>Minute između provjera (0: samo na moj zahtjev)</translation>
     </message>
     <message>
-        <source>Labels</source>
-        <translation>Oznake</translation>
+        <source>AI LLM (experimental)</source>
+        <translation>AI LLM (eksperimentalno)</translation>
     </message>
     <message>
         <source>Label mails with</source>
@@ -1826,8 +1826,8 @@ Provjerite je li IMAP uključen u Outlook.com &gt; Postavke &gt; Pošta &gt; Pro
         <translation>Koristiti jezični model?</translation>
     </message>
     <message>
-        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Jezični model može pročitati ovu poruku i napisati prvi tekst umjesto vas. Provjerite ga prije slanja: može biti pogrešan ili izmišljen.</translation>
+        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up. It is an experimental feature.</source>
+        <translation>Jezični model može pročitati ovu poruku i napisati prvi tekst umjesto vas. Provjerite ga prije slanja: može biti pogrešan ili izmišljen. To je eksperimentalna značajka.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1850,8 +1850,8 @@ Provjerite je li IMAP uključen u Outlook.com &gt; Postavke &gt; Pošta &gt; Pro
         <translation>Poruka ostaje na ovom računalu. Pisanje može trajati minutu ili dulje. Gemma 4 E4B piše bolje od većine ostalih modela.</translation>
     </message>
     <message>
-        <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Odabirom „Da” ime pošiljatelja, predmet i do 4000 znakova ove poruke šalju se tvrtki %1, koja ih može čitati i neko vrijeme čuvati. To plaćate vlastitim računom kod njih. Adrese i privici se ne šalju.</translation>
+        <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
+        <translation>Odabirom „Koristi AI” ime pošiljatelja, predmet, do 4000 znakova ove poruke i vaše upute šalju se tvrtki %1, koja ih može čitati i neko vrijeme čuvati. To plaćate vlastitim računom kod njih. Adrese i privici se ne šalju.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1874,12 +1874,36 @@ Provjerite je li IMAP uključen u Outlook.com &gt; Postavke &gt; Pošta &gt; Pro
         <translation>Odustani</translation>
     </message>
     <message>
-        <source>Yes</source>
-        <translation>Da</translation>
+        <source>Use AI</source>
+        <translation>Koristi AI</translation>
     </message>
     <message>
-        <source>No</source>
-        <translation>Ne</translation>
+        <source>Skip</source>
+        <translation>Preskoči</translation>
+    </message>
+    <message>
+        <source>Short instructions, separated by commas (optional)</source>
+        <translation>Kratke upute, odvojene zarezima (neobavezno)</translation>
+    </message>
+    <message>
+        <source>For example: accept, ask about the time</source>
+        <translation>Na primjer: prihvati, pitaj za vrijeme</translation>
+    </message>
+    <message>
+        <source>Message size</source>
+        <translation>Veličina poruke</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Mala</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Srednja</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Velika</translation>
     </message>
 </context>
 <context>

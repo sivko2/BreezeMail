@@ -52,7 +52,7 @@
   <dl>
     <dt>Destinatários</dt><dd>Separe os endereços com vírgulas. São propostos contactos enquanto escreve; prima Enter para escolher um.</dd>
     <dt>Reencaminhar original</dt><dd>O botão junto a <b>Reencaminhar</b> (envelope com um quadrado) inicia uma mensagem com o mesmo assunto, texto e anexos, mas sem "Fwd:" e sem o remetente, a data e os destinatários originais, como uma nova mensagem sua.</dd>
-    <dt>Primeiro texto de um modelo de linguagem</dt><dd>Quando há um modelo de linguagem configurado nas definições (nas etiquetas), o BreezeMail pergunta, ao responder, responder a todos e reencaminhar, se deve escrever um primeiro texto: para família, um amigo, um colega, um conhecido ou formal. O tipo do contacto já está escolhido. Com um modelo neste computador, a mensagem fica aqui; o Claude e o ChatGPT recebem o nome do remetente, o assunto e até 4000 caracteres. Verifique o texto, porque pode estar errado ou ser inventado; nada é enviado antes de premir <b>Enviar</b>. O Gemma 4 E4B escreve muito melhor do que o Qwen 3.5 2B.</dd>
+    <dt>Primeiro texto de um modelo de linguagem</dt><dd>Quando há um modelo de linguagem configurado nas definições (IA LLM), o BreezeMail pergunta, ao responder, responder a todos e reencaminhar, se deve escrever um primeiro texto: para família, um amigo, um colega, um conhecido ou formal. O tipo do contacto já está escolhido. Pode adicionar instruções curtas, separadas por vírgulas; o Claude e o ChatGPT também as recebem. O tamanho da mensagem pode ser pequeno, médio ou grande; o texto é no idioma da mensagem original. É uma funcionalidade experimental. Com um modelo neste computador, a mensagem fica aqui; o Claude e o ChatGPT recebem o nome do remetente, o assunto e até 4000 caracteres. Verifique o texto, porque pode estar errado ou ser inventado; nada é enviado antes de premir <b>Enviar</b>. O Gemma 4 E4B escreve muito melhor do que o Qwen 3.5 2B.</dd>
     <dt>Bcc</dt><dd>Estes destinatários recebem a mensagem, mas mais ninguém os vê.</dd>
     <dt>Anexos</dt><dd>Prima <b>Anexar</b> ou largue ficheiros na janela (até 50 MB cada; muitos fornecedores permitem menos).</dd>
     <dt>Digitalizar</dt><dd>Se o computador tiver um digitalizador, <b>Digitalizar</b> junto a <b>Anexar</b> digitaliza uma ou mais páginas (A4) e anexa-as como um único documento PDF. O BreezeMail mantém as páginas apenas na memória; o software do seu digitalizador pode funcionar de outra forma.</dd>
@@ -83,7 +83,7 @@
     <dt>Anexos que abre</dt><dd>Uma cópia temporária só de leitura em %LOCALAPPDATA%\BreezeMail\opened. É eliminada quando o BreezeMail é fechado ou quando queima tudo, ou no próximo arranque se outro programa ainda a estiver a usar. Esse programa pode memorizar o nome do ficheiro ou guardar uma cópia própria.</dd>
   </dl>
 </div>
-<p>Tudo, exceto os modelos de linguagem e os anexos guardados ou abertos, está no registo em <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. Desinstalar o BreezeMail remove esses dados e os modelos de linguagem; instalar uma versão mais recente mantém-nos.</p>
+<p>Tudo, exceto os modelos de linguagem e os anexos guardados ou abertos, está no registo em <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. Desinstalar o BreezeMail remove esses dados e pergunta se também devem ser eliminados os modelos de linguagem; instalar uma versão mais recente mantém tudo.</p>
 <div class="callout note">O próprio Windows pode escrever a memória no ficheiro de paginação ou de hibernação. Ative o BitLocker para os proteger.</div>
 
 <h2>Definições</h2>
@@ -96,7 +96,7 @@
     <dt>Servidor de DNS sobre HTTPS</dt><dd>Procura os nomes dos servidores para a rota direta, para que a sua rede não os veja.</dd>
     <dt>Apenas TLS 1.3</dt><dd>Recusa servidores que só suportam TLS 1.2.</dd>
     <dt>Bloquear todas as imagens remotas</dt><dd>Nunca carrega imagens remotas, nem mesmo para contactos de confiança.</dd>
-    <dt>Novo correio</dt><dd>Minutos entre duas verificações; 0 desliga a verificação automática. As notificações indicam apenas a conta, nunca o remetente nem o assunto.</dd>
+    <dt>Sincronização do correio</dt><dd>Minutos entre duas verificações; 0 desliga a verificação automática. As notificações indicam apenas a conta, nunca o remetente nem o assunto.</dd>
     <dt>Etiquetar mensagens com</dt><dd>Desligado por predefinição. <b>Um modelo neste computador</b> mantém as suas mensagens aqui (ver abaixo). <b>Claude</b> e <b>ChatGPT</b> exigem uma chave de API, que cria em platform.claude.com ou platform.openai.com e paga aí; não é o mesmo que uma subscrição das suas aplicações. Os modelos mais pequenos custam menos: prima <b>Carregar modelos</b> para escolher um.</dd>
   </dl>
 </div>

@@ -1577,16 +1577,16 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>Изключено по подразбиране: външните изображения се зареждат, когато натиснете „Еднократно зареждане“, и за контакти, на които имате доверие. Включете, за да не се зарежда нито едно. Проследяващите елементи винаги се блокират.</translation>
     </message>
     <message>
-        <source>New mail</source>
-        <translation>Нова поща</translation>
+        <source>Sync mail</source>
+        <translation>Синхронизиране на пощата</translation>
     </message>
     <message>
         <source>Minutes between checks (0: only when I ask)</source>
         <translation>Минути между проверките (0: само когато поискам)</translation>
     </message>
     <message>
-        <source>Labels</source>
-        <translation>Етикети</translation>
+        <source>AI LLM (experimental)</source>
+        <translation>AI LLM (експериментално)</translation>
     </message>
     <message>
         <source>Label mails with</source>
@@ -1814,8 +1814,8 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>Да се използва ли езиков модел?</translation>
     </message>
     <message>
-        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Езиков модел може да прочете това писмо и да напише първоначален текст вместо Вас. Проверете го, преди да го изпратите: може да е грешен или измислен.</translation>
+        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up. It is an experimental feature.</source>
+        <translation>Езиков модел може да прочете това писмо и да напише първоначален текст вместо Вас. Проверете го, преди да го изпратите: може да е грешен или измислен. Това е експериментална функция.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1838,8 +1838,8 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>Писмото остава на този компютър. Писането може да отнеме минута или повече. Gemma 4 E4B пише по-добре от повечето други модели.</translation>
     </message>
     <message>
-        <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>С „Да“ името на подателя, темата и до 4000 знака от това писмо се изпращат до %1, които могат да ги прочетат и да ги пазят известно време. Плащате за това със собствения си акаунт там. Адреси и прикачени файлове не се изпращат.</translation>
+        <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
+        <translation>С „Използване на AI“ името на подателя, темата, до 4000 знака от това писмо и Вашите указания се изпращат до %1, които могат да ги прочетат и да ги пазят известно време. Плащате за това със собствения си акаунт там. Адреси и прикачени файлове не се изпращат.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1862,12 +1862,36 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>Отказ</translation>
     </message>
     <message>
-        <source>Yes</source>
-        <translation>Да</translation>
+        <source>Use AI</source>
+        <translation>Използване на AI</translation>
     </message>
     <message>
-        <source>No</source>
-        <translation>Не</translation>
+        <source>Skip</source>
+        <translation>Пропускане</translation>
+    </message>
+    <message>
+        <source>Short instructions, separated by commas (optional)</source>
+        <translation>Кратки указания, разделени със запетаи (по избор)</translation>
+    </message>
+    <message>
+        <source>For example: accept, ask about the time</source>
+        <translation>Например: приеми, попитай за часа</translation>
+    </message>
+    <message>
+        <source>Message size</source>
+        <translation>Размер на съобщението</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Малък</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Среден</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Голям</translation>
     </message>
 </context>
 <context>

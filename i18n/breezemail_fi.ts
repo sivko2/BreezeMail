@@ -1577,16 +1577,16 @@ Tarkista, että IMAP on käytössä kohdassa Outlook.com &gt; Asetukset &gt; Sä
         <translation>Oletuksena pois: ulkoiset kuvat ladataan, kun valitset ”Lataa kerran”, sekä yhteystiedoille, joihin luotat. Ota käyttöön, jos et halua ladata mitään. Seuraimet estetään aina.</translation>
     </message>
     <message>
-        <source>New mail</source>
-        <translation>Uutta postia</translation>
+        <source>Sync mail</source>
+        <translation>Postin synkronointi</translation>
     </message>
     <message>
         <source>Minutes between checks (0: only when I ask)</source>
         <translation>Minuutteja tarkistusten välillä (0: vain pyydettäessä)</translation>
     </message>
     <message>
-        <source>Labels</source>
-        <translation>Merkinnät</translation>
+        <source>AI LLM (experimental)</source>
+        <translation>Tekoäly, LLM (kokeellinen)</translation>
     </message>
     <message>
         <source>Label mails with</source>
@@ -1814,8 +1814,8 @@ Tarkista, että IMAP on käytössä kohdassa Outlook.com &gt; Asetukset &gt; Sä
         <translation>Käytetäänkö kielimallia?</translation>
     </message>
     <message>
-        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Kielimalli voi lukea tämän viestin ja kirjoittaa ensimmäisen tekstin puolestasi. Tarkista se ennen lähettämistä: se voi olla väärä tai keksitty.</translation>
+        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up. It is an experimental feature.</source>
+        <translation>Kielimalli voi lukea tämän viestin ja kirjoittaa ensimmäisen tekstin puolestasi. Tarkista se ennen lähettämistä: se voi olla väärä tai keksitty. Tämä on kokeellinen ominaisuus.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1838,8 +1838,8 @@ Tarkista, että IMAP on käytössä kohdassa Outlook.com &gt; Asetukset &gt; Sä
         <translation>Viesti pysyy tällä tietokoneella. Kirjoittaminen voi kestää minuutin tai kauemmin. Gemma 4 E4B kirjoittaa paremmin kuin useimmat muut mallit.</translation>
     </message>
     <message>
-        <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Jos valitset ”Kyllä”, lähettäjän nimi, aihe ja enintään 4000 merkkiä tästä viestistä lähetetään yritykselle %1, joka voi lukea ne ja saattaa säilyttää niitä jonkin aikaa. Maksat tästä omalla tililläsi siellä. Osoitteita ja liitteitä ei lähetetä.</translation>
+        <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
+        <translation>Jos valitset ”Käytä tekoälyä”, lähettäjän nimi, aihe, enintään 4000 merkkiä tästä viestistä ja ohjeesi lähetetään yritykselle %1, joka voi lukea ne ja saattaa säilyttää niitä jonkin aikaa. Maksat tästä omalla tililläsi siellä. Osoitteita ja liitteitä ei lähetetä.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1862,12 +1862,36 @@ Tarkista, että IMAP on käytössä kohdassa Outlook.com &gt; Asetukset &gt; Sä
         <translation>Peruuta</translation>
     </message>
     <message>
-        <source>Yes</source>
-        <translation>Kyllä</translation>
+        <source>Use AI</source>
+        <translation>Käytä tekoälyä</translation>
     </message>
     <message>
-        <source>No</source>
-        <translation>Ei</translation>
+        <source>Skip</source>
+        <translation>Ohita</translation>
+    </message>
+    <message>
+        <source>Short instructions, separated by commas (optional)</source>
+        <translation>Lyhyet ohjeet pilkuilla erotettuina (valinnainen)</translation>
+    </message>
+    <message>
+        <source>For example: accept, ask about the time</source>
+        <translation>Esimerkiksi: hyväksy, kysy kellonaikaa</translation>
+    </message>
+    <message>
+        <source>Message size</source>
+        <translation>Viestin pituus</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Lyhyt</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Keskipitkä</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Pitkä</translation>
     </message>
 </context>
 <context>

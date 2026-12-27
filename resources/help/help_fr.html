@@ -52,7 +52,7 @@
   <dl>
     <dt>Destinataires</dt><dd>Séparez les adresses par des virgules. Des contacts sont proposés pendant la saisie ; appuyez sur Entrée pour en choisir un.</dd>
     <dt>Transférer l'original</dt><dd>Le bouton à côté de <b>Transférer</b> (enveloppe avec un carré) commence un message avec le même objet, le même texte et les mêmes pièces jointes, mais sans « Fwd: » et sans l'expéditeur, la date et les destinataires d'origine, comme un nouveau message de votre part.</dd>
-    <dt>Premier texte par un modèle de langage</dt><dd>Quand un modèle de langage est configuré dans les paramètres (avec les étiquettes), BreezeMail demande, pour répondre, répondre à tous et transférer, s'il doit écrire un premier texte : pour la famille, un ami, un collègue, une connaissance ou formel. Le type du contact est déjà choisi. Avec un modèle sur cet ordinateur, le message reste ici ; Claude et ChatGPT reçoivent le nom de l'expéditeur, l'objet et jusqu'à 4000 caractères. Vérifiez le texte, car il peut être faux ou inventé ; rien n'est envoyé avant que vous appuyiez sur <b>Envoyer</b>. Gemma 4 E4B écrit bien mieux que Qwen 3.5 2B.</dd>
+    <dt>Premier texte par un modèle de langage</dt><dd>Quand un modèle de langage est configuré dans les paramètres (IA LLM), BreezeMail demande, pour répondre, répondre à tous et transférer, s'il doit écrire un premier texte : pour la famille, un ami, un collègue, une connaissance ou formel. Le type du contact est déjà choisi. Vous pouvez ajouter des instructions courtes, séparées par des virgules ; Claude et ChatGPT les reçoivent aussi. La taille du message peut être petite, moyenne ou grande ; le texte est dans la langue du message d'origine. Il s'agit d'une fonction expérimentale. Avec un modèle sur cet ordinateur, le message reste ici ; Claude et ChatGPT reçoivent le nom de l'expéditeur, l'objet et jusqu'à 4000 caractères. Vérifiez le texte, car il peut être faux ou inventé ; rien n'est envoyé avant que vous appuyiez sur <b>Envoyer</b>. Gemma 4 E4B écrit bien mieux que Qwen 3.5 2B.</dd>
     <dt>Cci</dt><dd>Ces destinataires reçoivent le message, mais personne d'autre ne les voit.</dd>
     <dt>Pièces jointes</dt><dd>Appuyez sur <b>Joindre</b> ou déposez des fichiers sur la fenêtre (jusqu'à 50 Mo chacun ; de nombreux fournisseurs autorisent moins).</dd>
     <dt>Numériser</dt><dd>Si votre ordinateur a un scanner, <b>Numériser</b> à côté de <b>Joindre</b> numérise une ou plusieurs pages (A4) et les joint en un seul document PDF. BreezeMail ne garde les pages qu'en mémoire ; le logiciel de votre scanner peut fonctionner autrement.</dd>
@@ -83,7 +83,7 @@
     <dt>Pièces jointes que vous ouvrez</dt><dd>Une copie temporaire en lecture seule dans %LOCALAPPDATA%\BreezeMail\opened. Elle est supprimée quand BreezeMail se ferme ou quand vous brûlez tout, ou au prochain démarrage si un autre programme l'utilise encore. Ce programme peut retenir le nom du fichier ou garder sa propre copie.</dd>
   </dl>
 </div>
-<p>Tout, sauf les modèles de langage et les pièces jointes enregistrées ou ouvertes, se trouve dans le registre sous <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. La désinstallation de BreezeMail supprime ces données et les modèles de langage ; l'installation d'une version plus récente les conserve.</p>
+<p>Tout, sauf les modèles de langage et les pièces jointes enregistrées ou ouvertes, se trouve dans le registre sous <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. La désinstallation de BreezeMail supprime ces données et demande s'il faut aussi supprimer les modèles de langage ; l'installation d'une version plus récente conserve tout.</p>
 <div class="callout note">Windows lui-même peut écrire la mémoire dans son fichier d'échange ou de mise en veille prolongée. Activez BitLocker pour les protéger.</div>
 
 <h2>Paramètres</h2>
@@ -96,7 +96,7 @@
     <dt>Résolveur DNS sur HTTPS</dt><dd>Résout les noms de serveur pour la route directe, afin que votre réseau ne les voie pas.</dd>
     <dt>TLS 1.3 uniquement</dt><dd>Refuse les serveurs limités à TLS 1.2.</dd>
     <dt>Bloquer toutes les images distantes</dt><dd>Ne charge jamais d'images distantes, même pour les contacts de confiance.</dd>
-    <dt>Nouveau message reçu</dt><dd>Minutes entre deux vérifications ; 0 désactive la vérification automatique. Les notifications ne nomment que le compte, jamais l'expéditeur ni l'objet.</dd>
+    <dt>Synchronisation du courrier</dt><dd>Minutes entre deux vérifications ; 0 désactive la vérification automatique. Les notifications ne nomment que le compte, jamais l'expéditeur ni l'objet.</dd>
     <dt>Étiqueter les messages avec</dt><dd>Désactivé par défaut. <b>Un modèle sur cet ordinateur</b> garde vos messages ici (voir ci-dessous). <b>Claude</b> et <b>ChatGPT</b> exigent une clé API, que vous créez sur platform.claude.com ou platform.openai.com et payez là-bas ; ce n'est pas la même chose qu'un abonnement à leurs applications. Les petits modèles coûtent moins cher : appuyez sur <b>Charger les modèles</b> pour en choisir un.</dd>
   </dl>
 </div>

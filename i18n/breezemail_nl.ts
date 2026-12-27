@@ -1577,16 +1577,16 @@ Controleer of IMAP aanstaat in Outlook.com &gt; Instellingen &gt; E-mail &gt; Do
         <translation>Standaard uit: externe afbeeldingen worden geladen als je op &quot;Eén keer laden&quot; drukt, en bij contacten die je vertrouwt. Zet aan om ze nooit te laden. Trackers worden altijd geblokkeerd.</translation>
     </message>
     <message>
-        <source>New mail</source>
-        <translation>Nieuwe e-mail</translation>
+        <source>Sync mail</source>
+        <translation>E-mail synchroniseren</translation>
     </message>
     <message>
         <source>Minutes between checks (0: only when I ask)</source>
         <translation>Minuten tussen controles (0: alleen als ik het vraag)</translation>
     </message>
     <message>
-        <source>Labels</source>
-        <translation>Labels</translation>
+        <source>AI LLM (experimental)</source>
+        <translation>AI LLM (experimenteel)</translation>
     </message>
     <message>
         <source>Label mails with</source>
@@ -1814,8 +1814,8 @@ Controleer of IMAP aanstaat in Outlook.com &gt; Instellingen &gt; E-mail &gt; Do
         <translation>Een taalmodel gebruiken?</translation>
     </message>
     <message>
-        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Een taalmodel kan deze mail lezen en een eerste tekst voor je schrijven. Controleer die voordat je hem verstuurt: hij kan fout of verzonnen zijn.</translation>
+        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up. It is an experimental feature.</source>
+        <translation>Een taalmodel kan deze mail lezen en een eerste tekst voor je schrijven. Controleer die voordat je hem verstuurt: hij kan fout of verzonnen zijn. Dit is een experimentele functie.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1838,8 +1838,8 @@ Controleer of IMAP aanstaat in Outlook.com &gt; Instellingen &gt; E-mail &gt; Do
         <translation>De mail blijft op deze computer. Het schrijven kan een minuut of langer duren. Gemma 4 E4B schrijft beter dan de meeste andere modellen.</translation>
     </message>
     <message>
-        <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Met ‘Ja’ worden de naam van de afzender, het onderwerp en maximaal 4000 tekens van deze mail naar %1 gestuurd, dat ze kan lezen en een tijd kan bewaren. Je betaalt hiervoor met je eigen account daar. Adressen en bijlagen worden niet verstuurd.</translation>
+        <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
+        <translation>Met ‘AI gebruiken’ worden de naam van de afzender, het onderwerp, maximaal 4000 tekens van deze mail en je instructies naar %1 gestuurd, dat ze kan lezen en een tijd kan bewaren. Je betaalt hiervoor met je eigen account daar. Adressen en bijlagen worden niet verstuurd.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1862,12 +1862,36 @@ Controleer of IMAP aanstaat in Outlook.com &gt; Instellingen &gt; E-mail &gt; Do
         <translation>Annuleren</translation>
     </message>
     <message>
-        <source>Yes</source>
-        <translation>Ja</translation>
+        <source>Use AI</source>
+        <translation>AI gebruiken</translation>
     </message>
     <message>
-        <source>No</source>
-        <translation>Nee</translation>
+        <source>Skip</source>
+        <translation>Overslaan</translation>
+    </message>
+    <message>
+        <source>Short instructions, separated by commas (optional)</source>
+        <translation>Korte instructies, gescheiden door komma&apos;s (optioneel)</translation>
+    </message>
+    <message>
+        <source>For example: accept, ask about the time</source>
+        <translation>Bijvoorbeeld: accepteer, vraag naar de tijd</translation>
+    </message>
+    <message>
+        <source>Message size</source>
+        <translation>Berichtgrootte</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Klein</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Middel</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Groot</translation>
     </message>
 </context>
 <context>

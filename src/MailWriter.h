@@ -20,6 +20,8 @@ class ModelStore;
 class MailWriter : public QObject
 {
     Q_OBJECT
+    // Longest instructions of the user for a text, in characters
+    Q_PROPERTY(int maxWishes READ maxWishes CONSTANT)
 
 public:
     /*
@@ -41,11 +43,16 @@ public:
     Q_INVOKABLE QList<int> engines() const;
 
     /*
+     * Returns: Longest instructions of the user for a text, in characters.
+     */
+    int maxWishes() const;
+
+    /*
      * Asks for a text; "finished" brings it.
      *
      * Parameters:
      * - token: Name of the new mail.
-     * - values: "engine", "style" (DraftInput::Style), "kind" (DraftInput::Kind), "own", "signed", "name", "subject", "text".
+     * - values: "engine", "style" (DraftInput::Style), "size" (DraftInput::Size), "kind" (DraftInput::Kind), "own", "signed", "name", "subject", "text", "wishes" (instructions of the user).
      */
     Q_INVOKABLE void write(const QString &token, const QVariantMap &values);
 

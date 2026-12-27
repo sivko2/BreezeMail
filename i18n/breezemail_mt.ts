@@ -1599,16 +1599,16 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
         <translation>Mitfi awtomatikament: l-istampi remoti jitgħabbew meta tagħfas “Tella&apos; darba” u għal kuntatti li tafda. Ixgħelu biex qatt ma titgħabba l-ebda waħda. It-traċċaturi dejjem jiġu mblukkati.</translation>
     </message>
     <message>
-        <source>New mail</source>
-        <translation>Email ġdida</translation>
+        <source>Sync mail</source>
+        <translation>Sinkronizzazzjoni tal-posta</translation>
     </message>
     <message>
         <source>Minutes between checks (0: only when I ask)</source>
         <translation>Minuti bejn il-kontrolli (0: biss meta nitlob jien)</translation>
     </message>
     <message>
-        <source>Labels</source>
-        <translation>Tikketti</translation>
+        <source>AI LLM (experimental)</source>
+        <translation>AI LLM (sperimentali)</translation>
     </message>
     <message>
         <source>Label mails with</source>
@@ -1838,8 +1838,8 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
         <translation>Tuża mudell lingwistiku?</translation>
     </message>
     <message>
-        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Mudell lingwistiku jista' jaqra din l-ittra u jikteb l-ewwel test għalik. Iċċekkjah qabel tibagħtu: jista' jkun żbaljat jew ivvintat.</translation>
+        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up. It is an experimental feature.</source>
+        <translation>Mudell lingwistiku jista&apos; jaqra din l-ittra u jikteb l-ewwel test għalik. Iċċekkjah qabel tibagħtu: jista&apos; jkun żbaljat jew ivvintat. Din hija funzjoni sperimentali.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1862,8 +1862,8 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
         <translation>L-ittra tibqa' fuq dan il-kompjuter. Il-kitba tista' tieħu minuta jew aktar. Gemma 4 E4B jikteb aħjar mill-biċċa l-kbira tal-mudelli l-oħra.</translation>
     </message>
     <message>
-        <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>B'“Iva”, isem il-mittent, is-suġġett u sa 4000 karattru ta' din l-ittra jintbagħtu lil %1, li jistgħu jaqrawhom u jżommuhom għal xi żmien. Tħallas għal dan bil-kont tiegħek hemmhekk. L-indirizzi u l-fajls mehmuża ma jintbagħtux.</translation>
+        <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
+        <translation>B&apos;“Uża l-AI”, isem il-mittent, is-suġġett, sa 4000 karattru ta&apos; din l-ittra u l-istruzzjonijiet tiegħek jintbagħtu lil %1, li jistgħu jaqrawhom u jżommuhom għal xi żmien. Tħallas għal dan bil-kont tiegħek hemmhekk. L-indirizzi u l-fajls mehmuża ma jintbagħtux.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1886,12 +1886,36 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
         <translation>Ikkanċella</translation>
     </message>
     <message>
-        <source>Yes</source>
-        <translation>Iva</translation>
+        <source>Use AI</source>
+        <translation>Uża l-AI</translation>
     </message>
     <message>
-        <source>No</source>
-        <translation>Le</translation>
+        <source>Skip</source>
+        <translation>Aqbeż</translation>
+    </message>
+    <message>
+        <source>Short instructions, separated by commas (optional)</source>
+        <translation>Struzzjonijiet qosra, separati b&apos;virgoli (mhux obbligatorju)</translation>
+    </message>
+    <message>
+        <source>For example: accept, ask about the time</source>
+        <translation>Pereżempju: aċċetta, staqsi dwar il-ħin</translation>
+    </message>
+    <message>
+        <source>Message size</source>
+        <translation>Daqs tal-messaġġ</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Żgħir</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Medju</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Kbir</translation>
     </message>
 </context>
 <context>

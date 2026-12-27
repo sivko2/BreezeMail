@@ -56,7 +56,7 @@ sent as plain text, which every program can read and which cannot hide anything.
   <dl>
     <dt>Recipients</dt><dd>Separate addresses with commas. Contacts are proposed while you type; press Enter to take one.</dd>
     <dt>Forward original</dt><dd>The button next to <b>Forward</b> (envelope with a square) starts a mail with the same subject, text and attachments, but without &quot;Fwd:&quot; and without the original sender, date and recipients, like a new mail from you.</dd>
-    <dt>First text by a language model</dt><dd>When a language model is set up in the settings (under labels), BreezeMail asks when you reply, reply to all or forward whether it shall write a first text: for family, a friend, a colleague, an acquaintance or formal. The type of the contact is already chosen. With a model on this computer the mail stays here; Claude and ChatGPT get the name of the sender, the subject and up to 4000 characters. Check the text, because it can be wrong or made up; nothing is sent before you press <b>Send</b>. Gemma 4 E4B writes much better than Qwen 3.5 2B.</dd>
+    <dt>First text by a language model</dt><dd>When a language model is set up in the settings (AI LLM), BreezeMail asks when you reply, reply to all or forward whether it shall write a first text: for family, a friend, a colleague, an acquaintance or formal. The type of the contact is already chosen. You can add short instructions, separated by commas; Claude and ChatGPT get them too. The message size can be small, medium or large; the text is in the language of the original mail. It is an experimental feature. With a model on this computer the mail stays here; Claude and ChatGPT get the name of the sender, the subject and up to 4000 characters. Check the text, because it can be wrong or made up; nothing is sent before you press <b>Send</b>. Gemma 4 E4B writes much better than Qwen 3.5 2B.</dd>
     <dt>Bcc</dt><dd>These recipients get the mail, but nobody else sees them.</dd>
     <dt>Attachments</dt><dd>Press <b>Attach</b> or drop files on the window (up to 50 MB each; many providers allow less).</dd>
     <dt>Scan</dt><dd>When your computer has a scanner, <b>Scan</b> next to <b>Attach</b> scans one or more pages (A4) and attaches them as one PDF document. BreezeMail keeps the pages in memory only; the software of your scanner may work differently.</dd>
@@ -89,7 +89,7 @@ passwords that are not saved from memory. Your mails on the server, your account
   </dl>
 </div>
 <p>Everything except language models and saved or opened attachments is in the registry below <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>.
-Uninstalling BreezeMail removes it and the language models; installing a newer version keeps them.</p>
+Uninstalling BreezeMail removes it and asks whether to delete the language models too; installing a newer version keeps everything.</p>
 <div class="callout note">Windows itself may write memory to its page file or hibernation file. Turn on BitLocker to protect those.</div>
 
 <h2>Settings</h2>
@@ -102,7 +102,7 @@ Uninstalling BreezeMail removes it and the language models; installing a newer v
     <dt>DNS over HTTPS resolver</dt><dd>Looks up server names for the direct route, so your network does not see them.</dd>
     <dt>Strict TLS 1.3 only</dt><dd>Refuses servers that only speak TLS 1.2.</dd>
     <dt>Block all remote pictures</dt><dd>Never loads remote pictures, not even for trusted contacts.</dd>
-    <dt>New mail</dt><dd>Minutes between two checks; 0 turns the automatic check off. Notifications name the account only, never the sender or subject.</dd>
+    <dt>Sync mail</dt><dd>Minutes between two checks; 0 turns the automatic check off. Notifications name the account only, never the sender or subject.</dd>
     <dt>Label mails with</dt><dd>Off by default. <b>A model on this computer</b> keeps your mails here (see below). <b>Claude</b> and <b>ChatGPT</b> need an API key, which you create at platform.claude.com or platform.openai.com and pay for there; it is not the same as a subscription to their apps. Smaller models cost less: press <b>Load models</b> to choose one.</dd>
   </dl>
 </div>
