@@ -155,14 +155,56 @@ Dialog {
                 Layout.fillWidth: true
             }
 
-        Label {
-            text: dialog.engine === 3
-                  ? qsTr("The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.")
-                  : qsTr("With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.")
-                    .arg(dialog.engine === 1 ? "Anthropic" : "OpenAI")
-            wrapMode: Text.WordWrap
-            font.pixelSize: 12
-            Layout.fillWidth: true
+            ScrollView {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 76
+
+                TextArea {
+                    id: wishes
+                    objectName: "writeWishes"
+                    textFormat: TextEdit.PlainText
+                    // No room for a floating placeholder
+                    topInset: 0
+                    topPadding: 12
+                    bottomPadding: 12
+                    // Hidden while there is a text: it would float above the area
+                    placeholderText: activeFocus || length > 0 ? "" : qsTr("For example: accept, ask about the time")
+                    wrapMode: TextEdit.Wrap
+                    selectByMouse: true
+                    Accessible.name: qsTr("Short instructions, separated by commas (optional)")
+                    onTextChanged: {
+                        if (length > Writer.maxWishes)
+                            remove(Writer.maxWishes, length)
+                    }
+                    // Tab goes on to the next field, as everywhere in the dialog
+                    Keys.onTabPressed: nextItemInFocusChain().forceActiveFocus(Qt.TabFocusReason)
+                    Keys.onBacktabPressed: nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
+                }
+            }
+
+            Label {
+                visible: engineBox.visible
+                text: qsTr("Language model")
+            }
+
+            ComboBox {
+                id: engineBox
+                objectName: "writeEngine"
+                visible: dialog.engines.length > 1
+                model: dialog.engines.map(function(entry) { return Settings.labelEngineNames[entry] })
+                Accessible.name: qsTr("Language model")
+                Layout.fillWidth: true
+            }
+
+            Label {
+                text: dialog.engine === 3
+                      ? qsTr("The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.")
+                      : qsTr("With \"Use AI\", the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.")
+                        .arg(dialog.engine === 1 ? "Anthropic" : "OpenAI")
+                wrapMode: Text.WordWrap
+                font.pixelSize: 12
+                Layout.fillWidth: true
+            }
         }
     }
 
