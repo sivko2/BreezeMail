@@ -649,6 +649,18 @@ void TestDriver::checkLocalModel()
     check(!store_ptr->installed() && !store_ptr->failed(), QStringLiteral("a model in use is deleted, ms: %1").arg(timer.elapsed()));
     settings_ptr->setLabelEngine(Settings::LabelOff);
     check(count() == 0, QStringLiteral("local labels disappear"));
+
+    // Older versions deleted the file of the smaller model at the start
+    store_ptr->setCurrent(1);
+    store_ptr->remove();
+    check(store_ptr->info().id == QLatin1String("qwen-q4") && !store_ptr->installed(), QStringLiteral("the smaller Qwen can be chosen"));
+    store_ptr->download();
+    check(QTest::qWaitFor(ended, 300000) && store_ptr->installed() && !store_ptr->failed(),
+          QStringLiteral("the smaller Qwen is downloaded ") + store_ptr->status());
+    const ModelStore restarted(settings_ptr, m_mail_ptr->resolver());
+    check(restarted.current() == 1 && restarted.installed(), QStringLiteral("the smaller Qwen is kept at the next start"));
+    store_ptr->remove();
+    store_ptr->setCurrent(0);
 }
 
 void TestDriver::checkArrivals()
