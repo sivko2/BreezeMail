@@ -954,6 +954,27 @@ Prüfen Sie, ob IMAP unter Outlook.com &gt; Einstellungen &gt; E-Mail &gt; Weite
         <translation>Als gelesen markieren</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>%n E-Mail in einem Tab öffnen</numerusform>
+            <numerusform>%n E-Mails in Tabs öffnen</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>%n E-Mail als ungelesen markieren</numerusform>
+            <numerusform>%n E-Mails als ungelesen markieren</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>%n E-Mail als gelesen markieren</numerusform>
+            <numerusform>%n E-Mails als gelesen markieren</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>%n E-Mail kennzeichnen</numerusform>

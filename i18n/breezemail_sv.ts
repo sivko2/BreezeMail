@@ -954,6 +954,27 @@ Kontrollera att IMAP är aktiverat i Outlook.com &gt; Inställningar &gt; E-post
         <translation>Markera som läst</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Öppna %n mejl i en flik</numerusform>
+            <numerusform>Öppna %n mejl i flikar</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Markera %n mejl som oläst</numerusform>
+            <numerusform>Markera %n mejl som olästa</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Markera %n mejl som läst</numerusform>
+            <numerusform>Markera %n mejl som lästa</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Flagga %n mejl</numerusform>

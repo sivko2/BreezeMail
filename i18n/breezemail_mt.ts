@@ -962,6 +962,33 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
         <translation>Immarka bħala moqri</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Iftaħ %n messaġġ f&apos;tab</numerusform>
+            <numerusform>Iftaħ %n messaġġi f&apos;tabs</numerusform>
+            <numerusform>Iftaħ %n-il messaġġ f&apos;tabs</numerusform>
+            <numerusform>Iftaħ %n messaġġ f&apos;tabs</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Immarka %n messaġġ bħala mhux moqri</numerusform>
+            <numerusform>Immarka %n messaġġi bħala mhux moqrija</numerusform>
+            <numerusform>Immarka %n-il messaġġ bħala mhux moqrija</numerusform>
+            <numerusform>Immarka %n messaġġ bħala mhux moqrija</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Immarka %n messaġġ bħala moqri</numerusform>
+            <numerusform>Immarka %n messaġġi bħala moqrija</numerusform>
+            <numerusform>Immarka %n-il messaġġ bħala moqrija</numerusform>
+            <numerusform>Immarka %n messaġġ bħala moqrija</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Poġġi bandiera fuq %n messaġġ</numerusform>

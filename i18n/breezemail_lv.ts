@@ -958,6 +958,30 @@ Pārbaudiet, vai IMAP ir ieslēgts: Outlook.com &gt; Iestatījumi &gt; Pasts &gt
         <translation>Atzīmēt kā lasītu</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Atvērt %n vēstuli cilnēs</numerusform>
+            <numerusform>Atvērt %n vēstules cilnēs</numerusform>
+            <numerusform>Atvērt %n vēstules cilnēs</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Atzīmēt %n vēstuli kā nelasītu</numerusform>
+            <numerusform>Atzīmēt %n vēstules kā nelasītas</numerusform>
+            <numerusform>Atzīmēt %n vēstules kā nelasītas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Atzīmēt %n vēstuli kā lasītu</numerusform>
+            <numerusform>Atzīmēt %n vēstules kā lasītas</numerusform>
+            <numerusform>Atzīmēt %n vēstules kā lasītas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Pielikt karodziņu %n vēstulei</numerusform>

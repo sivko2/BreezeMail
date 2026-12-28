@@ -958,6 +958,30 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
         <translation>Marcáil mar léite</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Oscail %n teachtaireacht i gcluaisín</numerusform>
+            <numerusform>Oscail %n theachtaireacht i gcluaisíní</numerusform>
+            <numerusform>Oscail %n teachtaireacht i gcluaisíní</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Marcáil %n teachtaireacht mar neamhléite</numerusform>
+            <numerusform>Marcáil %n theachtaireacht mar neamhléite</numerusform>
+            <numerusform>Marcáil %n teachtaireacht mar neamhléite</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Marcáil %n teachtaireacht mar léite</numerusform>
+            <numerusform>Marcáil %n theachtaireacht mar léite</numerusform>
+            <numerusform>Marcáil %n teachtaireacht mar léite</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Cuir bratach ar %n teachtaireacht</numerusform>

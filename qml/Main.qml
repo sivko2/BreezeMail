@@ -139,6 +139,13 @@ ApplicationWindow {
         addTab("message", subject, { account: account, folder: folder, uid: uid })
     }
 
+    // Shows several mails of the list, each in its own tab, and the first one of them
+    function openMessageTabs(account, folder, mails) {
+        mails.forEach(function(mail) { openMessageTab(account, folder, mail.uid, mail.subject) })
+        if (mails.length > 0)
+            openMessageTab(account, folder, mails[0].uid, mails[0].subject)
+    }
+
     // Position of a tab in the list of tabs, -1 when it is gone
     function tabIndex(number) {
         for (var i = 0; i < tabs.count; ++i) {

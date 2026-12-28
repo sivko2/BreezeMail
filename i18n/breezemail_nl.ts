@@ -954,6 +954,27 @@ Controleer of IMAP aanstaat in Outlook.com &gt; Instellingen &gt; E-mail &gt; Do
         <translation>Markeren als gelezen</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>%n e-mail openen in een tabblad</numerusform>
+            <numerusform>%n e-mails openen in tabbladen</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>%n e-mail markeren als ongelezen</numerusform>
+            <numerusform>%n e-mails markeren als ongelezen</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>%n e-mail markeren als gelezen</numerusform>
+            <numerusform>%n e-mails markeren als gelezen</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>%n e-mail een vlag geven</numerusform>

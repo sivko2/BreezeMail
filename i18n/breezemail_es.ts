@@ -954,6 +954,27 @@ Comprueba que IMAP esté activado en Outlook.com &gt; Configuración &gt; Correo
         <translation>Marcar como leído</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Abrir %n correo en una pestaña</numerusform>
+            <numerusform>Abrir %n correos en pestañas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Marcar %n correo como no leído</numerusform>
+            <numerusform>Marcar %n correos como no leídos</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Marcar %n correo como leído</numerusform>
+            <numerusform>Marcar %n correos como leídos</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Marcar %n correo con bandera</numerusform>

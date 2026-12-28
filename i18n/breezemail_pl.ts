@@ -958,6 +958,30 @@ Sprawdź, czy IMAP jest włączony w Outlook.com &gt; Ustawienia &gt; Poczta &gt
         <translation>Oznacz jako przeczytaną</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Otwórz %n wiadomość na karcie</numerusform>
+            <numerusform>Otwórz %n wiadomości na kartach</numerusform>
+            <numerusform>Otwórz %n wiadomości na kartach</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Oznacz %n wiadomość jako nieprzeczytaną</numerusform>
+            <numerusform>Oznacz %n wiadomości jako nieprzeczytane</numerusform>
+            <numerusform>Oznacz %n wiadomości jako nieprzeczytane</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Oznacz %n wiadomość jako przeczytaną</numerusform>
+            <numerusform>Oznacz %n wiadomości jako przeczytane</numerusform>
+            <numerusform>Oznacz %n wiadomości jako przeczytane</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Oflaguj %n wiadomość</numerusform>
