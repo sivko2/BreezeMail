@@ -24,7 +24,7 @@ encrypted, and a mail can never load anything from the internet unless you allow
   (English when that is another one); choose a different one in Settings, and it changes at once
 - Can start when you log in to Windows (Settings, off by default)
 - Optional labels for unread mails among the newest 50 of the inbox: REPLY (yellow, expects an answer), ARCHIVE (blue, routine mail),
-  SPAM (red, possible spam), OK (green, every other message) and ??? (black, not checked yet). They come from a language model on your computer (Qwen 3.5, Gemma 4, Ministral 3, EuroLLM or Granite 4.2, in the size for your graphics card), or from Claude or ChatGPT with your own API key; off by default, and mails are only marked
+  SPAM (red, possible spam), OK (green, every other message) and ??? (black, not checked yet). They come from a language model on your computer (Qwen 3.5, also in a smaller version, Gemma 4, Ministral 3, EuroLLM or Granite 4.2, in the size for your graphics card), or from Claude or ChatGPT with your own API key; off by default, and mails are only marked
 - Language models on your computer run on the graphics card when it has enough free memory (Vulkan: AMD, Intel, NVIDIA), otherwise on the processor. The memory of the graphics card decides which size of a model is offered (see *Language models on this computer*)
 - Opens PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI and MKV attachments with the program Windows uses for them, after asking; every attachment can be saved
 - Select several mails (Ctrl+A, Ctrl or Shift and click) and delete them with Del
@@ -49,12 +49,14 @@ encrypted, and a mail can never load anything from the internet unless you allow
 
 ## Language models on this computer
 
-BreezeMail reads the memory of the largest graphics card at the start and offers each model in one size. In brackets: precision of the
+BreezeMail reads the memory of the largest graphics card at the start and offers each model in one size. Qwen 3.5 2B Q4, the smallest,
+is offered on every computer. In brackets: precision of the
 file, size of the download / free memory it needs.
 
 | Model | No graphics card or less than 6 GB | 6 GB | 8 GB | 12 GB | 16 GB or more |
 | --- | --- | --- | --- | --- | --- |
 | Qwen 3.5 (default) | 2B (Q8_0, 2.0 / 2.3 GB) | 4B (Q6_K, 3.5 / 4.0 GB) | 9B (Q4_K_M, 5.7 / 6.2 GB) | 9B (Q8_0, 9.5 / 10.1 GB) | as for 12 GB |
+| Qwen 3.5 2B Q4 | 2B (Q4_K_M, 1.3 / 2.0 GB) | as without | as without | as without | as without |
 | Gemma 4 | E4B-it-qat (Q4_0, 5.2 / 5.6 GB) | as without | E4B-it-qat (UD-Q4_K_XL, 4.2 / 4.7 GB) | E4B-it (Q8_0, 8.2 / 8.7 GB) | as for 12 GB |
 | Ministral 3 | 3B (Q8_0, 3.7 / 4.3 GB) | as without | 8B (Q4_K_M, 5.2 / 6.1 GB) | 8B (Q8_0, 9.0 / 9.9 GB) | 14B (Q8_0, 14.4 / 15.4 GB) |
 | EuroLLM | 1.7B (Q8_0, 1.8 / 2.1 GB) | as without | 9B-Instruct (Q4_K_M, 5.6 / 6.6 GB) | 9B-Instruct (Q8_0, 9.7 / 10.8 GB) | as for 12 GB |
@@ -166,8 +168,8 @@ drives its own user interface (`tests/TestDriver.cpp`) against the local mail se
 
 It also goes through all languages, saves a picture of every window (`lang-*.png`) and lists texts that do not fit (`clipped`).
 
-`BREEZE_TEST_MODEL=1` also downloads the real Qwen model from the test server and uses it; give `fake_server.py` the folder
-with the `.gguf` file as third argument. `BREEZE_TEST_VRAM=8` pretends a graphics card with 8 GB, so Qwen 3.5 9B is used (default: 0, Qwen 3.5 2B).
+`BREEZE_TEST_MODEL=1` also downloads the real Qwen models from the test server and uses the default one; give `fake_server.py` the folder
+with both `.gguf` files as third argument. `BREEZE_TEST_VRAM=8` pretends a graphics card with 8 GB, so Qwen 3.5 9B is used (default: 0, Qwen 3.5 2B).
 `BREEZE_TEST_STARTTLS=1` uses STARTTLS, and `BREEZE_TEST_ONLINE=1` also checks real certificates on the internet.
 
 `tools/aitest` compares local language models at labelling mails (made-up mails in Slovenian, English, German and
@@ -177,6 +179,7 @@ It uses the graphics card if it can; `cpu` at the end keeps it on the processor.
 | Model | For graphics cards with | Right of 100 | Processor (4 threads): usual / longest mail | GeForce RTX 3070 Laptop: usual mail |
 | --- | --- | --- | --- | --- |
 | Qwen 3.5 2B (Q8_0) | none, less than 6 GB | 86 | 1.4 s / 12 s | 0.17 s |
+| Qwen 3.5 2B Q4 (Q4_K_M) | all | 88 | 0.8 s / 7 s | 0.10 s |
 | Qwen 3.5 4B (Q6_K) | 6 GB | 94 | not measured | 0.43 s |
 | Qwen 3.5 9B (Q4_K_M) | 8 GB | 100 | not measured | 0.30 s |
 | Gemma 4 E4B (Q4_0) | none, up to 6 GB | 98 | not measured again | 0.26 s |
@@ -187,11 +190,11 @@ It uses the graphics card if it can; `cpu` at the end keeps it on the processor.
 | EuroLLM 9B (Q4_K_M) | 8 GB | 79 | not measured | 0.35 s |
 | Granite 4.2 3B (Q8_0) | none, up to 8 GB | 84 | 3.3 s / 33 s | 0.32 s |
 
-The number right is that of the processor where its times are given, otherwise that of the graphics card. On the graphics card Qwen 3.5 2B got 85 and
+The number right is that of the processor where its times are given, otherwise that of the graphics card. On the graphics card Qwen 3.5 2B got 85, its Q4 90 and
 EuroLLM 1.7B 27, Ministral 3 3B and Granite 4.2 3B the same. The new sizes for 6 and 8 GB were measured while the graphics card was too hot and slowed itself down
 (210 MHz), so their times are too long; a first text took Qwen 3.5 9B and Ministral 3 8B 8 to 20 s.
 
-Qwen 3.5 2B in the smaller Q4_K_M, which older versions used, got 88 and needed 0.8 s and 7 s. The graphics of the processor (AMD Ryzen 7 5800H)
+Smaller ones were tried and left out: Qwen 3.5 0.8B got 38 (it takes nearly every mail for one to answer), Qwen3 1.7B 72 and Qwen 3.5 2B in Q3_K_M 78. The graphics of the processor (AMD Ryzen 7 5800H)
 labelled with Qwen 3.5 2B in 0.5 s.
 
 ## Source

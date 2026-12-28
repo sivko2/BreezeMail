@@ -22,8 +22,6 @@ static const char *const SERVER = "https://huggingface.co/";
 static const char *const FOLDER = "/BreezeMail/models";
 #endif
 
-// Model file of older versions, which BreezeMail does not use any more
-static const char *const OLD_FILE = "Qwen3.5-2B-Q4_K_M.gguf";
 // Ending of a file that is not complete
 static const char *const PART = ".part";
 // Longest silence of the server, in milliseconds
@@ -62,6 +60,11 @@ static const QList<ModelInfo> &catalog()
           QStringLiteral("unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/"),
           QStringLiteral("Qwen3.5-9B-Q8_0.gguf"), 9527502048,
           "809626574d0cb43d4becfa56169980da2bb448f2299270f7be443cb89d0a6ae4", 10100000000, LocalModel::Qwen, 12 },
+        // The 2B model compressed more, for all computers
+        { QStringLiteral("qwen-q4"), QStringLiteral("Qwen 3.5 2B Q4"),
+          QStringLiteral("unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/"),
+          QStringLiteral("Qwen3.5-2B-Q4_K_M.gguf"), 1280835840,
+          "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223", 2000000000, LocalModel::Qwen, 0 },
         { QStringLiteral("gemma"), QStringLiteral("Gemma 4 E4B"),
           QStringLiteral("google/gemma-4-E4B-it-qat-q4_0-gguf/resolve/4b4a2c1d584be7264f87aac328a1bc739ce81b6c/"),
           QStringLiteral("gemma-4-E4B_q4_0-it.gguf"), 5154941280,
@@ -260,10 +263,6 @@ ModelStore::ModelStore(Settings *settings_ptr, DohResolver *resolver_ptr, QObjec
     , m_announced(-1)
     , m_failed(false)
 {
-    // Nobody could delete it in the settings
-    const QString old = QFileInfo(path()).path() + QLatin1Char('/') + QLatin1String(OLD_FILE);
-    QFile::remove(old);
-    QFile::remove(old + QLatin1String(PART));
     // The download goes on over the new route
     connect(settings_ptr, &Settings::routeChanged, this, [this]()
     {
