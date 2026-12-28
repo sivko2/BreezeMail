@@ -958,6 +958,30 @@ Zkontrolujte, že je IMAP zapnutý v Outlook.com &gt; Nastavení &gt; Pošta &gt
         <translation>Označit jako přečtené</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Otevřít %n zprávu na kartě</numerusform>
+            <numerusform>Otevřít %n zprávy na kartách</numerusform>
+            <numerusform>Otevřít %n zpráv na kartách</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Označit %n zprávu jako nepřečtenou</numerusform>
+            <numerusform>Označit %n zprávy jako nepřečtené</numerusform>
+            <numerusform>Označit %n zpráv jako nepřečtené</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Označit %n zprávu jako přečtenou</numerusform>
+            <numerusform>Označit %n zprávy jako přečtené</numerusform>
+            <numerusform>Označit %n zpráv jako přečtené</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Označit %n zprávu příznakem</numerusform>

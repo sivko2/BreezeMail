@@ -958,6 +958,30 @@ Patikrinkite, ar IMAP įjungtas: Outlook.com &gt; Parametrai &gt; Paštas &gt; P
         <translation>Žymėti kaip skaitytą</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Atverti %n laišką kortelėse</numerusform>
+            <numerusform>Atverti %n laiškus kortelėse</numerusform>
+            <numerusform>Atverti %n laiškų kortelėse</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Žymėti %n laišką kaip neskaitytą</numerusform>
+            <numerusform>Žymėti %n laiškus kaip neskaitytus</numerusform>
+            <numerusform>Žymėti %n laiškų kaip neskaitytus</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Žymėti %n laišką kaip skaitytą</numerusform>
+            <numerusform>Žymėti %n laiškus kaip skaitytus</numerusform>
+            <numerusform>Žymėti %n laiškų kaip skaitytus</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Pažymėti vėliavėle %n laišką</numerusform>

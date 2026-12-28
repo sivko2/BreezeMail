@@ -950,6 +950,24 @@ Ellenőrizze, hogy az IMAP be van-e kapcsolva itt: Outlook.com &gt; Beállítás
         <translation>Megjelölés olvasottként</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>%n levél megnyitása lapokon</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>%n levél megjelölése olvasatlanként</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>%n levél megjelölése olvasottként</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>%n levél megjelölése zászlóval</numerusform>

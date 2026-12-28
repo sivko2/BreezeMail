@@ -954,6 +954,27 @@ Kontrolli, et IMAP on sisse lülitatud: Outlook.com &gt; Sätted &gt; Meil &gt; 
         <translation>Märgi loetuks</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Ava %n kiri vahekaardil</numerusform>
+            <numerusform>Ava %n kirja vahekaartidel</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Märgi %n kiri lugemata kirjaks</numerusform>
+            <numerusform>Märgi %n kirja lugemata kirjadeks</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Märgi %n kiri loetuks</numerusform>
+            <numerusform>Märgi %n kirja loetuks</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Lisa %n kirjale lipp</numerusform>

@@ -954,6 +954,27 @@ Verifique se o IMAP está ativado em Outlook.com &gt; Definições &gt; Correio 
         <translation>Marcar como lida</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Abrir %n mensagem num separador</numerusform>
+            <numerusform>Abrir %n mensagens em separadores</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Marcar %n mensagem como não lida</numerusform>
+            <numerusform>Marcar %n mensagens como não lidas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Marcar %n mensagem como lida</numerusform>
+            <numerusform>Marcar %n mensagens como lidas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Sinalizar %n mensagem</numerusform>

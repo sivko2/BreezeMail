@@ -1306,6 +1306,97 @@ void TestDriver::next()
         shot(QStringLiteral("17-selected"));
         QTest::keyClick(window_ptr, Qt::Key_G, Qt::ControlModifier | Qt::ShiftModifier);
         check(flagged(0) && !flagged(3) && !flagged(7), QStringLiteral("and their flags are removed"));
+
+        const auto unread = [messages_ptr]()
+        {
+            int result = 0;
+
+            for (int line = 3; line <= 7; ++line)
+            {
+                result += !messages_ptr->get(line).value(QStringLiteral("seen")).toBool();
+            }
+
+            return result;
+        };
+        const int before = unread();
+        const int all = m_mail_ptr->unread();
+        const bool next = messages_ptr->get(8).value(QStringLiteral("seen")).toBool();
+        // Entries of the open menu that belong to several mails
+        const auto entries = [window_ptr, item_ptr]()
+        {
+            QTest::mouseClick(window_ptr, Qt::RightButton, Qt::NoModifier, item_ptr->mapToScene(QPointF(150, 5 * 64 + 30)).toPoint());
+            QTest::qWait(400);
+            QList<QQuickItem *> result;
+
+            for (const QString &text : { QStringLiteral("Open 5 mails in tabs"), QStringLiteral("Mark 5 mails as unread"), QStringLiteral("Mark 5 mails as read") })
+            {
+                QQuickItem *entry_ptr = findItem(qobject_cast<QQuickWindow *>(window_ptr)->contentItem(), "text", text);
+                result.append(entry_ptr != nullptr && entry_ptr->isVisible() && entry_ptr->isEnabled() ? entry_ptr : nullptr);
+            }
+
+            return result;
+        };
+        const auto press = [window_ptr](QQuickItem *entry_ptr)
+        {
+            if (entry_ptr != nullptr)
+            {
+                QTest::mouseClick(window_ptr, Qt::LeftButton, Qt::NoModifier, entry_ptr->mapToScene(QPointF(20, entry_ptr->height() / 2)).toPoint());
+                QTest::qWait(400);
+            }
+        };
+        QMetaObject::invokeMethod(list_ptr, "markSelected", Q_ARG(QVariant, true));
+        check(unread() == 0 && m_mail_ptr->unread() == all - before, QStringLiteral("the selected mails are read, unread before: %1").arg(before));
+        QList<QQuickItem *> menu = entries();
+        check(menu.at(0) != nullptr && menu.at(1) != nullptr && menu.at(2) == nullptr && selected() == 5, QStringLiteral("the menu can open them or mark them as unread"));
+        press(menu.at(1));
+        check(unread() == 5 && m_mail_ptr->unread() == all - before + 5 && selected() == 5, QStringLiteral("five mails are marked as unread"));
+        check(messages_ptr->get(8).value(QStringLiteral("seen")).toBool() == next, QStringLiteral("the next mail is not"));
+        m_mail_ptr->setSeen(account, QStringLiteral("INBOX"), messages_ptr->get(4).value(QStringLiteral("uid")).toUInt(), true);
+        menu = entries();
+        check(menu.at(1) != nullptr && menu.at(2) != nullptr, QStringLiteral("read and unread mails can be marked both ways"));
+        shot(QStringLiteral("17-menu"));
+        Settings *settings_ptr = m_mail_ptr->settings();
+        QStringList narrow;
+
+        for (const QString &code : settings_ptr->languageCodes())
+        {
+            settings_ptr->setLanguage(code);
+            QTest::qWait(50);
+
+            for (const QQuickItem *entry_ptr : std::as_const(menu))
+            {
+                if (entry_ptr != nullptr && entry_ptr->width() < entry_ptr->implicitWidth())
+                {
+                    narrow.append(code + QLatin1Char(' ') + entry_ptr->property("text").toString());
+                }
+            }
+
+            if (code == QLatin1String("bg"))
+            {
+                shot(QStringLiteral("17-menu-bg"));
+            }
+        }
+
+        settings_ptr->setLanguage(QStringLiteral("en"));
+        QTest::qWait(50);
+        check(narrow.isEmpty(), QStringLiteral("the menu is wide enough in all languages: ") + narrow.join(QStringLiteral(" | ")));
+        press(menu.at(0));
+        QTest::qWaitFor([&unread]() { return unread() == 0; }, 5000);
+        QObject *page_ptr = qvariant_cast<QObject *>(root_ptr->property("currentPage"));
+        check(page_ptr != nullptr && page_ptr->property("uid").toUInt() == messages_ptr->get(3).value(QStringLiteral("uid")).toUInt(),
+              QStringLiteral("the first of the opened mails is shown"));
+        check(unread() == 0 && m_mail_ptr->unread() == all - before, QStringLiteral("all five are open and read"));
+        shot(QStringLiteral("17-tabs"));
+        const int firstTab = root_ptr->property("nextTab").toInt() - 5;
+
+        for (int number = firstTab; number < firstTab + 5; ++number)
+        {
+            QMetaObject::invokeMethod(root_ptr, "removeTab", Q_ARG(QVariant, number));
+        }
+
+        QTest::qWait(200);
+        check(root_ptr->property("activePane").value<QObject *>() == pane_ptr && selected() == 5, QStringLiteral("five tabs were opened, the mails are still selected"));
+        item_ptr->forceActiveFocus();
         m_count = m_mail_ptr->total();
         QTest::keyClick(window_ptr, Qt::Key_Delete);
         check(m_mail_ptr->total() == m_count - 5 && selected() == 0, QStringLiteral("Delete removes the selected mails"));

@@ -958,6 +958,30 @@ Provjerite je li IMAP uključen u Outlook.com &gt; Postavke &gt; Pošta &gt; Pro
         <translation>Označi kao pročitano</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Otvori %n poruku u kartici</numerusform>
+            <numerusform>Otvori %n poruke u karticama</numerusform>
+            <numerusform>Otvori %n poruka u karticama</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Označi %n poruku kao nepročitanu</numerusform>
+            <numerusform>Označi %n poruke kao nepročitane</numerusform>
+            <numerusform>Označi %n poruka kao nepročitane</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Označi %n poruku kao pročitanu</numerusform>
+            <numerusform>Označi %n poruke kao pročitane</numerusform>
+            <numerusform>Označi %n poruka kao pročitane</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Označi %n poruku zastavicom</numerusform>

@@ -954,6 +954,27 @@ Vérifiez qu&apos;IMAP est activé dans Outlook.com &gt; Paramètres &gt; Courri
         <translation>Marquer comme lu</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Ouvrir %n message dans un onglet</numerusform>
+            <numerusform>Ouvrir %n messages dans des onglets</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Marquer %n message comme non lu</numerusform>
+            <numerusform>Marquer %n messages comme non lus</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Marquer %n message comme lu</numerusform>
+            <numerusform>Marquer %n messages comme lus</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Marquer %n message d&apos;un drapeau</numerusform>

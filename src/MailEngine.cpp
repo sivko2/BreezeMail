@@ -631,6 +631,11 @@ void MailEngine::search(const QString &text)
 
 void MailEngine::setSeen(const QString &account, const QString &folder, quint32 uid, bool on)
 {
+    setManySeen(account, folder, { uid }, on);
+}
+
+void MailEngine::setManySeen(const QString &account, const QString &folder, const QList<quint32> &uids, bool on)
+{
     ImapClient *client_ptr = client(account);
 
     if (client_ptr == nullptr)
@@ -639,24 +644,41 @@ void MailEngine::setSeen(const QString &account, const QString &folder, quint32 
     }
 
     ++m_changes;
-    bool was = !on;
+    const bool listed = account == m_account && folder.toUtf8() == m_folder;
+    QList<quint32> changed;
 
-    if (account == m_account && folder.toUtf8() == m_folder)
+    for (quint32 uid : uids)
     {
-        m_messages.update(uid, [on, &was](MailHeader &header)
+        bool was = !on;
+
+        if (listed)
         {
-            was = header.seen;
-            header.seen = on;
-        });
+            m_messages.update(uid, [on, &was](MailHeader &header)
+            {
+                was = header.seen;
+                header.seen = on;
+            });
+        }
+
+        if (was != on)
+        {
+            changed.append(uid);
+        }
     }
 
-    if (was == on)
+    if (changed.isEmpty())
     {
         return;
     }
 
-    client_ptr->adjustUnseen(folder.toUtf8(), on ? -1 : 1);
-    client_ptr->setFlag(folder.toUtf8(), { uid }, "\\Seen", on, reportFailure());
+    const int count = static_cast<int>(changed.size());
+    client_ptr->adjustUnseen(folder.toUtf8(), on ? -count : count);
+
+    // Servers limit the length of a command
+    for (qsizetype first = 0; first < changed.size(); first += MAX_UIDS)
+    {
+        client_ptr->setFlag(folder.toUtf8(), changed.mid(first, MAX_UIDS), "\\Seen", on, reportFailure());
+    }
 }
 
 void MailEngine::setFlagged(const QString &account, const QString &folder, quint32 uid, bool on)

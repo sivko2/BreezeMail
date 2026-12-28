@@ -954,6 +954,27 @@ Controlla che IMAP sia attivo in Outlook.com &gt; Impostazioni &gt; Posta &gt; I
         <translation>Segna come letto</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Apri %n messaggio in una scheda</numerusform>
+            <numerusform>Apri %n messaggi in schede</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Segna %n messaggio come da leggere</numerusform>
+            <numerusform>Segna %n messaggi come da leggere</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Segna %n messaggio come letto</numerusform>
+            <numerusform>Segna %n messaggi come letti</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Contrassegna %n messaggio</numerusform>

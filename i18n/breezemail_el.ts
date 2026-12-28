@@ -954,6 +954,27 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>Σήμανση ως αναγνωσμένο</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Άνοιγμα %n μηνύματος σε καρτέλα</numerusform>
+            <numerusform>Άνοιγμα %n μηνυμάτων σε καρτέλες</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Σήμανση %n μηνύματος ως μη αναγνωσμένου</numerusform>
+            <numerusform>Σήμανση %n μηνυμάτων ως μη αναγνωσμένων</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Σήμανση %n μηνύματος ως αναγνωσμένου</numerusform>
+            <numerusform>Σήμανση %n μηνυμάτων ως αναγνωσμένων</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Σημαία σε %n μήνυμα</numerusform>

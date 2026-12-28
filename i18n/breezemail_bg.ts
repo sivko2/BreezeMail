@@ -954,6 +954,27 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>Отбелязване като прочетено</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Отваряне на %n писмо в раздел</numerusform>
+            <numerusform>Отваряне на %n писма в раздели</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Отбелязване на %n писмо като непрочетено</numerusform>
+            <numerusform>Отбелязване на %n писма като непрочетени</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Отбелязване на %n писмо като прочетено</numerusform>
+            <numerusform>Отбелязване на %n писма като прочетени</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Флагче на %n писмо</numerusform>

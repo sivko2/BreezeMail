@@ -958,6 +958,30 @@ Verificați că IMAP este activat în Outlook.com &gt; Setări &gt; E-mail &gt; 
         <translation>Marchează ca citit</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Deschide %n mesaj într-o filă</numerusform>
+            <numerusform>Deschide %n mesaje în file</numerusform>
+            <numerusform>Deschide %n de mesaje în file</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Marchează %n mesaj ca necitit</numerusform>
+            <numerusform>Marchează %n mesaje ca necitite</numerusform>
+            <numerusform>Marchează %n de mesaje ca necitite</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Marchează %n mesaj ca citit</numerusform>
+            <numerusform>Marchează %n mesaje ca citite</numerusform>
+            <numerusform>Marchează %n de mesaje ca citite</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Pune steguleț la %n mesaj</numerusform>

@@ -218,6 +218,17 @@ public:
     Q_INVOKABLE void setSeen(const QString &account, const QString &folder, quint32 uid, bool on);
 
     /*
+     * Marks several mails like setSeen().
+     *
+     * Parameters:
+     * - account: Account identifier.
+     * - folder: Folder.
+     * - uids: Mails.
+     * - on: True for read.
+     */
+    Q_INVOKABLE void setManySeen(const QString &account, const QString &folder, const QList<quint32> &uids, bool on);
+
+    /*
      * Flags a mail for follow-up, or removes the flag.
      *
      * Parameters:

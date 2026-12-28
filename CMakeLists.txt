@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.21)
 
 # Version of BreezeMail: v[MAJOR].[MINOR]-b[BUILDRUN]
 set(BREEZE_VERSION_MAJOR 0)
-set(BREEZE_VERSION_MINOR 7)
+set(BREEZE_VERSION_MINOR 8)
 
 # "Application (client) ID" of BreezeMail at Microsoft, needed for Outlook.com accounts.
 # README.md explains how to get one. It is public, not a secret. Empty: Outlook.com is turned off

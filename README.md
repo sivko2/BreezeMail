@@ -27,7 +27,7 @@ encrypted, and a mail can never load anything from the internet unless you allow
   SPAM (red, possible spam), OK (green, every other message) and ??? (black, not checked yet). They come from a language model on your computer (Qwen 3.5, also in a smaller version, Gemma 4, Ministral 3, EuroLLM or Granite 4.2, in the size for your graphics card), or from Claude or ChatGPT with your own API key; off by default, and mails are only marked
 - Language models on your computer run on the graphics card when it has enough free memory (Vulkan: AMD, Intel, NVIDIA), otherwise on the processor. The memory of the graphics card decides which size of a model is offered (see *Language models on this computer*)
 - Opens PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI and MKV attachments with the program Windows uses for them, after asking; every attachment can be saved
-- Select several mails (Ctrl+A, Ctrl or Shift and click) and delete them with Del
+- Select several mails (Ctrl+A, Ctrl or Shift and click) and delete them with Del, or right-click them to open them in tabs (up to 20), mark them as read or unread, flag or delete them
 - Runs in the system tray with the number of unread mails on the icon, announces new mail for two seconds and shows it in the open list as soon as the server reports it, dark mode, zoom, keyboard shortcuts, `mailto:` links
 - **Burn everything**: signs out and wipes mails, pictures and unsaved passwords from memory
 

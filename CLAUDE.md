@@ -91,7 +91,7 @@ It also shows copyright to: Pronic Apps, Roman Verhovšek s.p.
 
 It also includes BreezeMail icon, the Pronic Apps logo icon (small) and mentions Qt and llama.cpp (with its copyright and license).
 
-MAJOR and MINOR are defined in makefile (CMakeLists.txt: BREEZE_VERSION_MAJOR, BREEZE_VERSION_MINOR). MAJOR is 0. MINOR is 7. BUILDRUN starts from 1 and each time build is done it increases by 1 (stored in buildrun.txt, increased by cmake/BumpBuildRun.cmake). BUILDRUN never resets, also not when MAJOR or MINOR change.
+MAJOR and MINOR are defined in makefile (CMakeLists.txt: BREEZE_VERSION_MAJOR, BREEZE_VERSION_MINOR). MAJOR is 0. MINOR is 8. BUILDRUN starts from 1 and each time build is done it increases by 1 (stored in buildrun.txt, increased by cmake/BumpBuildRun.cmake). BUILDRUN never resets, also not when MAJOR or MINOR change.
 
 ---
 
@@ -177,6 +177,7 @@ A click on a button must be visible: use qml/PushButton.qml instead of Button an
 * Deleting moves a mail to the trash; in the trash it is deleted for good after a question.
 * New mail: when the server reports more mails in the open folder with any answer (ImapClient::folderGrew), the list is read again at once, so it never lags behind the unread count.
 * The list shows names only, but adds the address when the name is the user's own (another address of the user), and "To:" in the sent folder.
+* Several selected mails (Ctrl+A, Ctrl or Shift and click): the right-click menu of the list opens them in tabs (up to 20, MessageList.maxTabs; the first one is shown), marks them as read or unread (both entries when the selection has read and unread mails), flags and deletes them.
 * Flagging a mail (button above the mail, Ctrl+Shift+G, right-click menu of the list, also for several mails) sets the IMAP flag \Flagged, so other mail programs show it too. If the server refuses it, the old state comes back.
 * Forward original (button next to Forward, envelope with a square, Ctrl+Shift+L): same subject, text and attachments, but no "Fwd:" and no original sender, date or recipients.
 * Mails are written as plain text.

@@ -962,6 +962,33 @@ Preverite, da je IMAP vklopljen v Outlook.com &gt; Nastavitve &gt; Pošta &gt; P
         <translation>Označi kot prebrano</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Odpri %n sporočilo v zavihku</numerusform>
+            <numerusform>Odpri %n sporočili v zavihkih</numerusform>
+            <numerusform>Odpri %n sporočila v zavihkih</numerusform>
+            <numerusform>Odpri %n sporočil v zavihkih</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Označi %n sporočilo kot neprebrano</numerusform>
+            <numerusform>Označi %n sporočili kot neprebrani</numerusform>
+            <numerusform>Označi %n sporočila kot neprebrana</numerusform>
+            <numerusform>Označi %n sporočil kot neprebrana</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Označi %n sporočilo kot prebrano</numerusform>
+            <numerusform>Označi %n sporočili kot prebrani</numerusform>
+            <numerusform>Označi %n sporočila kot prebrana</numerusform>
+            <numerusform>Označi %n sporočil kot prebrana</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Označi %n sporočilo z zastavico</numerusform>

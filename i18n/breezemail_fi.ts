@@ -954,6 +954,27 @@ Tarkista, että IMAP on käytössä kohdassa Outlook.com &gt; Asetukset &gt; Sä
         <translation>Merkitse luetuksi</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Avaa %n viesti välilehdessä</numerusform>
+            <numerusform>Avaa %n viestiä välilehdissä</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Merkitse %n viesti lukemattomaksi</numerusform>
+            <numerusform>Merkitse %n viestiä lukemattomiksi</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Merkitse %n viesti luetuksi</numerusform>
+            <numerusform>Merkitse %n viestiä luetuiksi</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Merkitse %n viesti lipulla</numerusform>
