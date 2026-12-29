@@ -52,7 +52,7 @@
   <dl>
     <dt>Modtagere</dt><dd>Adskil adresser med komma. Kontakter foreslås, mens du skriver; tryk på Enter for at vælge en.</dd>
     <dt>Videresend original</dt><dd>Knappen ved siden af <b>Videresend</b> (konvolut med en firkant) starter en mail med samme emne, tekst og vedhæftede filer, men uden »Fwd:« og uden den oprindelige afsender, dato og modtagere, som en ny mail fra dig.</dd>
-    <dt>Første tekst fra en sprogmodel</dt><dd>Når en sprogmodel er sat op i indstillingerne (under etiketter), spørger BreezeMail ved svar, svar til alle og videresendelse, om den skal skrive en første tekst: til familie, en ven, en kollega, en bekendt eller formel. Kontaktens type er valgt på forhånd. Med en model på denne computer bliver mailen her; Claude og ChatGPT får afsenderens navn, emnet og op til 4000 tegn. Kontrollér teksten, for den kan være forkert eller opdigtet; intet sendes, før du trykker på <b>Send</b>. Gemma 4 E4B skriver meget bedre end Qwen 3.5 2B.</dd>
+    <dt>Første tekst fra en sprogmodel</dt><dd>Når en sprogmodel er sat op i indstillingerne (AI LLM), spørger BreezeMail ved svar, svar til alle og videresendelse, om den skal skrive en første tekst: til familie, en ven, en kollega, en bekendt eller formel. Kontaktens type er valgt på forhånd. Du kan tilføje korte instruktioner, adskilt af kommaer; Claude og ChatGPT får dem også. Meddelelsen kan være lille, mellem eller stor; teksten er på den oprindelige mails sprog. Det er en eksperimentel funktion. Med en model på denne computer bliver mailen her; Claude og ChatGPT får afsenderens navn, emnet og op til 4000 tegn. Kontrollér teksten, for den kan være forkert eller opdigtet; intet sendes, før du trykker på <b>Send</b>. Gemma 4 E4B skriver meget bedre end Qwen 3.5 2B.</dd>
     <dt>Bcc</dt><dd>Disse modtagere får mailen, men ingen andre ser dem.</dd>
     <dt>Vedhæftede filer</dt><dd>Tryk på <b>Vedhæft</b>, eller slip filer på vinduet (op til 50 MB hver; mange udbydere tillader mindre).</dd>
     <dt>Scan</dt><dd>Når din computer har en scanner, scanner <b>Scan</b> ved siden af <b>Vedhæft</b> en eller flere sider (A4) og vedhæfter dem som ét PDF-dokument. BreezeMail har kun siderne i hukommelsen; din scanners software kan fungere anderledes.</dd>
@@ -83,7 +83,7 @@
     <dt>Vedhæftede filer, du åbner</dt><dd>En midlertidig, skrivebeskyttet kopi i %LOCALAPPDATA%\BreezeMail\opened. Den slettes, når BreezeMail afsluttes, eller når du brænder alt, eller ved næste start, hvis et andet program stadig bruger den. Det program kan huske filnavnet eller beholde sin egen kopi.</dd>
   </dl>
 </div>
-<p>Alt undtagen sprogmodeller og gemte eller åbnede vedhæftede filer ligger i registreringsdatabasen under <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. Når BreezeMail afinstalleres, fjernes det og sprogmodellerne; når en nyere version installeres, beholdes de.</p>
+<p>Alt undtagen sprogmodeller og gemte eller åbnede vedhæftede filer ligger i registreringsdatabasen under <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. Når BreezeMail afinstalleres, fjernes det, og du bliver spurgt, om sprogmodellerne også skal slettes; når en nyere version installeres, beholdes alt.</p>
 <div class="callout note">Windows kan selv skrive hukommelse til sin sidefil eller dvalefil. Slå BitLocker til for at beskytte dem.</div>
 
 <h2>Indstillinger</h2>
@@ -96,7 +96,7 @@
     <dt>Opslagstjeneste til DNS over HTTPS</dt><dd>Slår servernavne op for den direkte rute, så dit netværk ikke ser dem.</dd>
     <dt>Udelukkende TLS 1.3</dt><dd>Afviser servere, der kun kan TLS 1.2.</dd>
     <dt>Bloker alle eksterne billeder</dt><dd>Henter aldrig eksterne billeder, heller ikke for betroede kontakter.</dd>
-    <dt>Ny mail</dt><dd>Minutter mellem to kontroller; 0 slår den automatiske kontrol fra. Meddelelser nævner kun kontoen, aldrig afsenderen eller emnet.</dd>
+    <dt>Synkronisering af mail</dt><dd>Minutter mellem to kontroller; 0 slår den automatiske kontrol fra. Meddelelser nævner kun kontoen, aldrig afsenderen eller emnet.</dd>
     <dt>Mærk mails med</dt><dd>Fra som standard. <b>En model på denne computer</b> beholder dine mails her (se nedenfor). <b>Claude</b> og <b>ChatGPT</b> kræver en API-nøgle, som du opretter på platform.claude.com eller platform.openai.com og betaler for der; det er ikke det samme som et abonnement på deres apps. Mindre modeller koster mindre: tryk på <b>Hent modelliste</b> for at vælge en. <b>Indbygget lille model</b> kræver hverken download eller nøgle: dine mails bliver her, og en mærkat kommer på et øjeblik. Peg på en mærkat for at se, hvor sikker modellen er. Den kan ikke skrive tekster.</dd>
   </dl>
 </div>
@@ -112,6 +112,7 @@
 <div class="defs">
   <dl>
     <dt>Qwen 3.5 2B</dt><dd>Mindre og hurtigere: 2,0 GB at hente, 2,3 GB ledig hukommelse, et til cirka ti sekunder pr. mail.</dd>
+    <dt>Qwen 3.5 2B Q4</dt><dd>Qwen 3.5 2B, men komprimeret mere. Mindst og hurtigst, og har ret omtrent lige så ofte: 1,3 GB at hente, 2,0 GB ledig hukommelse, et til cirka ti sekunder pr. mail.</dd>
     <dt>Gemma 4 E4B</dt><dd>Oftere rigtig, men langsommere: 5,2 GB at hente, 5,6 GB ledig hukommelse, to til cirka tyve sekunder pr. mail.</dd>
     <dt>Ministral 3 3B</dt><dd>Oftere rigtig end Qwen, men langsommere: 3,7 GB at hente, 4,3 GB ledig hukommelse, tre til cirka tredive sekunder pr. mail.</dd>
     <dt>EuroLLM 1.7B</dt><dd>Hurtig, men dens etiketter er for det meste forkerte og dens tekster dårlige: 1,8 GB at hente, 2,1 GB ledig hukommelse, et til cirka ti sekunder pr. mail.</dd>
@@ -119,6 +120,17 @@
     <dt>Slet</dt><dd>Fjerner den valgte model fra denne computer.</dd>
   </dl>
 </div>
+<p>Disse modeller er til computere uden grafikkort eller med mindre end 6 GB grafikhukommelse. Har dit grafikkort mere, finder BreezeMail selv ud af det og tilbyder disse versioner i stedet (med størrelsen, der skal hentes):</p>
+<table width="100%" cellpadding="4">
+  <tr><td><b>Grafikhukommelse</b></td><td><b>6&nbsp;GB</b></td><td><b>8&nbsp;GB</b></td><td><b>12&nbsp;GB</b></td><td><b>16&nbsp;GB</b></td></tr>
+  <tr><td>Qwen 3.5</td><td>4B (3,5&nbsp;GB)</td><td>9B (5,7&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td></tr>
+  <tr><td>Qwen 3.5 2B Q4</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td></tr>
+  <tr><td>Gemma 4</td><td>E4B (5,2&nbsp;GB)</td><td>E4B (4,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td></tr>
+  <tr><td>Ministral 3</td><td>3B (3,7&nbsp;GB)</td><td>8B (5,2&nbsp;GB)</td><td>8B (9,0&nbsp;GB)</td><td>14B (14,4&nbsp;GB)</td></tr>
+  <tr><td>EuroLLM</td><td>1.7B (1,8&nbsp;GB)</td><td>9B (5,6&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td></tr>
+  <tr><td>Granite 4.2</td><td>3B (3,9&nbsp;GB)</td><td>3B (3,9&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td></tr>
+</table>
+<p>Disse versioner kræver cirka 1 GB mere ledig hukommelse end størrelsen, der skal hentes, og har som regel ret oftere. Hvis din model blev hentet i en anden version, for eksempel før en opdatering af BreezeMail eller med et andet grafikkort, så tryk på <b>Hent</b> igen: først da virker den igen, og den gamle fil slettes.</p>
 <div class="callout note">Modellen kommer fra Hugging Face, som ser din internetadresse, og hvilken model du henter, men intet om dine mails. Med et grafikkort (Vulkan), der har nok ledig hukommelse, kører modellen dér og bruger kun en brøkdel af disse tider; ellers kører den på processoren. Processoren skal kende AVX2, som de fleste processorer siden 2015 gør.</div>
 
 <h2>Mærkater fra Claude eller ChatGPT</h2>
@@ -131,7 +143,7 @@
     <dt>Ctrl+R, Ctrl+Skift+R</dt><dd>Svar, svar alle</dd>
     <dt>Ctrl+L, Ctrl+Skift+L</dt><dd>Videresend, videresend original</dd>
     <dt>Ctrl+Enter</dt><dd>Send</dd>
-    <dt>Ctrl+A</dt><dd>Vælg alle mails på listen. Tryk først på <b>Vis ældre mails</b> for at få dem med. Ctrl eller Skift og et klik vælger nogle af dem.</dd>
+    <dt>Ctrl+A</dt><dd>Vælg alle mails på listen. Tryk først på <b>Vis ældre mails</b> for at få dem med. Ctrl eller Skift og et klik vælger nogle af dem. Højreklik på dem for at åbne dem i faner (op til 20), markere dem som læste eller ulæste, sætte flag på dem eller slette dem.</dd>
     <dt>Delete</dt><dd>Flyt mailen eller de valgte mails til papirkurven; i papirkurven slettes de permanent</dd>
     <dt>Ctrl+Skift+G</dt><dd>Sæt flag på mailen eller de valgte mails, eller fjern flaget</dd>
     <dt>F5</dt><dd>Se efter ny mail</dd>

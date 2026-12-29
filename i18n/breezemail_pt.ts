@@ -977,6 +977,27 @@ Verifique se o IMAP está ativado em Outlook.com &gt; Definições &gt; Correio 
         <translation>Marcar como lida</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Abrir %n mensagem num separador</numerusform>
+            <numerusform>Abrir %n mensagens em separadores</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Marcar %n mensagem como não lida</numerusform>
+            <numerusform>Marcar %n mensagens como não lidas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Marcar %n mensagem como lida</numerusform>
+            <numerusform>Marcar %n mensagens como lidas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Sinalizar %n mensagem</numerusform>
@@ -1608,16 +1629,16 @@ Verifique se o IMAP está ativado em Outlook.com &gt; Definições &gt; Correio 
         <translation>Desligado por predefinição: as imagens remotas são carregadas quando prime &quot;Carregar uma vez&quot; e para contactos de confiança. Ligue para nunca carregar nenhuma. Os rastreadores são sempre bloqueados.</translation>
     </message>
     <message>
-        <source>New mail</source>
-        <translation>Novo correio</translation>
+        <source>Sync mail</source>
+        <translation>Sincronização do correio</translation>
     </message>
     <message>
         <source>Minutes between checks (0: only when I ask)</source>
         <translation>Minutos entre verificações (0: só quando eu pedir)</translation>
     </message>
     <message>
-        <source>Labels</source>
-        <translation>Etiquetas</translation>
+        <source>AI LLM (experimental)</source>
+        <translation>IA LLM (experimental)</translation>
     </message>
     <message>
         <source>Label mails with</source>
@@ -1849,8 +1870,8 @@ Verifique se o IMAP está ativado em Outlook.com &gt; Definições &gt; Correio 
         <translation>Usar um modelo de linguagem?</translation>
     </message>
     <message>
-        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Um modelo de linguagem pode ler esta mensagem e escrever um primeiro texto por si. Verifique-o antes de enviar: pode estar errado ou ser inventado.</translation>
+        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up. It is an experimental feature.</source>
+        <translation>Um modelo de linguagem pode ler esta mensagem e escrever um primeiro texto por si. Verifique-o antes de enviar: pode estar errado ou ser inventado. É uma funcionalidade experimental.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1869,12 +1890,12 @@ Verifique se o IMAP está ativado em Outlook.com &gt; Definições &gt; Correio 
         <translation>Modelo de linguagem</translation>
     </message>
     <message>
-        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>A mensagem fica neste computador. A escrita pode demorar um minuto ou mais. O Gemma 4 E4B escreve muito melhor do que os outros modelos.</translation>
+        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
+        <translation>A mensagem fica neste computador. A escrita pode demorar um minuto ou mais. O Gemma 4 E4B escreve melhor do que a maioria dos outros modelos.</translation>
     </message>
     <message>
-        <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Com «Sim», o nome do remetente, o assunto e até 4000 caracteres desta mensagem são enviados para %1, que os pode ler e guardar durante algum tempo. Paga por isto com a sua própria conta lá. Os endereços e os anexos não são enviados.</translation>
+        <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
+        <translation>Com «Usar IA», o nome do remetente, o assunto, até 4000 caracteres desta mensagem e as suas instruções são enviados para %1, que os pode ler e guardar durante algum tempo. Paga por isto com a sua própria conta lá. Os endereços e os anexos não são enviados.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1897,12 +1918,36 @@ Verifique se o IMAP está ativado em Outlook.com &gt; Definições &gt; Correio 
         <translation>Cancelar</translation>
     </message>
     <message>
-        <source>Yes</source>
-        <translation>Sim</translation>
+        <source>Use AI</source>
+        <translation>Usar IA</translation>
     </message>
     <message>
-        <source>No</source>
-        <translation>Não</translation>
+        <source>Skip</source>
+        <translation>Ignorar</translation>
+    </message>
+    <message>
+        <source>Short instructions, separated by commas (optional)</source>
+        <translation>Instruções curtas, separadas por vírgulas (opcional)</translation>
+    </message>
+    <message>
+        <source>For example: accept, ask about the time</source>
+        <translation>Por exemplo: aceitar, perguntar a hora</translation>
+    </message>
+    <message>
+        <source>Message size</source>
+        <translation>Tamanho da mensagem</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Pequeno</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Médio</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Grande</translation>
     </message>
 </context>
 </TS>

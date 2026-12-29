@@ -17,6 +17,8 @@ Rectangle {
     property var uids: []
     readonly property int selectedCount: uids.length
     readonly property bool many: uids.length > 1
+    // Largest number of mails opened in tabs at once
+    readonly property int maxTabs: 20
     // Line where a selection with Shift starts
     property int anchorRow: -1
 
@@ -105,6 +107,25 @@ Rectangle {
     // Flags the selected mails, or removes the flags when all have one
     function toggleFlags() {
         Mail.setManyFlagged(Mail.currentAccount, Mail.currentFolder, selection(), flagMissing())
+    }
+
+    // True when at least one selected mail is read, or unread
+    function hasSeen(seen) {
+        return selection().some(function(uid) { return Mail.messages.get(Mail.messages.indexOf(uid)).seen === seen })
+    }
+
+    // Marks the selected mails as read or unread
+    function markSelected(seen) {
+        Mail.setManySeen(Mail.currentAccount, Mail.currentFolder, selection(), seen)
+    }
+
+    // Opens the selected mails in tabs, in the order of the list
+    function openSelected() {
+        if (selectedCount > maxTabs)
+            return
+        var rows = selection().map(function(uid) { return Mail.messages.indexOf(uid) })
+        rows.sort(function(a, b) { return a - b })
+        host.openMessageTabs(Mail.currentAccount, Mail.currentFolder, rows.map(function(row) { return Mail.messages.get(row) }))
     }
 
     // Ends the selection of several mails
@@ -204,6 +225,8 @@ Rectangle {
                     if (messageList.uids.indexOf(row.uid) < 0)
                         messageList.selectRow(row.index)
                     menu.flagMissing = messageList.many ? messageList.flagMissing() : !row.flagged
+                    menu.hasRead = messageList.many ? messageList.hasSeen(true) : row.seen
+                    menu.hasUnread = messageList.many ? messageList.hasSeen(false) : !row.seen
                     menu.popup()
                 }
             }
@@ -224,17 +247,38 @@ Rectangle {
 
                 // The entry sets the flag; otherwise it removes it
                 property bool flagMissing: true
+                // There are read or unread mails to mark; several mails can have both
+                property bool hasRead: false
+                property bool hasUnread: false
 
-                MenuItem {
-                    text: qsTr("Open in a tab")
-                    enabled: !messageList.many
-                    onTriggered: messageList.opened(row.uid, row.subject)
+                // As wide as the longest text; the languages differ
+                width: {
+                    var result = 200
+                    for (var i = 0; i < count; ++i)
+                        result = Math.max(result, itemAt(i).implicitWidth)
+                    return result
                 }
 
                 MenuItem {
-                    text: row.seen ? qsTr("Mark as unread") : qsTr("Mark as read")
-                    enabled: !messageList.many
-                    onTriggered: Mail.setSeen(Mail.currentAccount, Mail.currentFolder, row.uid, !row.seen)
+                    text: messageList.many ? qsTr("Open %n mail(s) in tabs", "", messageList.selectedCount) : qsTr("Open in a tab")
+                    enabled: messageList.selectedCount <= messageList.maxTabs
+                    onTriggered: messageList.many ? messageList.openSelected() : messageList.opened(row.uid, row.subject)
+                }
+
+                MenuItem {
+                    text: messageList.many ? qsTr("Mark %n mail(s) as unread", "", messageList.selectedCount) : qsTr("Mark as unread")
+                    visible: menu.hasRead
+                    height: visible ? implicitHeight : 0
+                    onTriggered: messageList.many ? messageList.markSelected(false)
+                                                  : Mail.setSeen(Mail.currentAccount, Mail.currentFolder, row.uid, false)
+                }
+
+                MenuItem {
+                    text: messageList.many ? qsTr("Mark %n mail(s) as read", "", messageList.selectedCount) : qsTr("Mark as read")
+                    visible: menu.hasUnread
+                    height: visible ? implicitHeight : 0
+                    onTriggered: messageList.many ? messageList.markSelected(true)
+                                                  : Mail.setSeen(Mail.currentAccount, Mail.currentFolder, row.uid, true)
                 }
 
                 MenuItem {

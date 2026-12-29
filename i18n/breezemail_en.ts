@@ -35,6 +35,27 @@
 <context>
     <name>MessageList</name>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Open %n mail in a tab</numerusform>
+            <numerusform>Open %n mails in tabs</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Mark %n mail as unread</numerusform>
+            <numerusform>Mark %n mails as unread</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Mark %n mail as read</numerusform>
+            <numerusform>Mark %n mails as read</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Flag %n mail</numerusform>

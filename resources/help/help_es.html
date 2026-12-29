@@ -52,7 +52,7 @@
   <dl>
     <dt>Destinatarios</dt><dd>Separa las direcciones con comas. Se proponen contactos mientras escribes; pulsa Intro para elegir uno.</dd>
     <dt>Reenviar original</dt><dd>El botón junto a <b>Reenviar</b> (sobre con un cuadrado) empieza un correo con el mismo asunto, texto y archivos adjuntos, pero sin «Fwd:» y sin el remitente, la fecha y los destinatarios originales, como un correo nuevo tuyo.</dd>
-    <dt>Primer texto de un modelo de lenguaje</dt><dd>Cuando hay un modelo de lenguaje configurado en los ajustes (en las etiquetas), BreezeMail pregunta al responder, responder a todos y reenviar si debe escribir un primer texto: para familia, un amigo, un colega, un conocido o formal. El tipo del contacto ya está elegido. Con un modelo en este ordenador, el correo se queda aquí; Claude y ChatGPT reciben el nombre del remitente, el asunto y hasta 4000 caracteres. Revisa el texto, porque puede ser incorrecto o inventado; no se envía nada hasta que pulses <b>Enviar</b>. Gemma 4 E4B escribe mucho mejor que Qwen 3.5 2B.</dd>
+    <dt>Primer texto de un modelo de lenguaje</dt><dd>Cuando hay un modelo de lenguaje configurado en los ajustes (IA LLM), BreezeMail pregunta al responder, responder a todos y reenviar si debe escribir un primer texto: para familia, un amigo, un colega, un conocido o formal. El tipo del contacto ya está elegido. Puedes añadir instrucciones breves, separadas por comas; Claude y ChatGPT también las reciben. El tamaño del mensaje puede ser pequeño, mediano o grande; el texto está en el idioma del correo original. Es una función experimental. Con un modelo en este ordenador, el correo se queda aquí; Claude y ChatGPT reciben el nombre del remitente, el asunto y hasta 4000 caracteres. Revisa el texto, porque puede ser incorrecto o inventado; no se envía nada hasta que pulses <b>Enviar</b>. Gemma 4 E4B escribe mucho mejor que Qwen 3.5 2B.</dd>
     <dt>Cco</dt><dd>Estos destinatarios reciben el correo, pero nadie más los ve.</dd>
     <dt>Archivos adjuntos</dt><dd>Pulsa <b>Adjuntar</b> o suelta archivos en la ventana (hasta 50 MB cada uno; muchos proveedores permiten menos).</dd>
     <dt>Escanear</dt><dd>Si tu equipo tiene un escáner, <b>Escanear</b>, junto a <b>Adjuntar</b>, escanea una o varias páginas (A4) y las adjunta como un único documento PDF. BreezeMail guarda las páginas solo en la memoria; el software de tu escáner puede funcionar de otro modo.</dd>
@@ -83,7 +83,7 @@
     <dt>Archivos adjuntos que abres</dt><dd>Una copia temporal de solo lectura en %LOCALAPPDATA%\BreezeMail\opened. Se elimina al salir de BreezeMail o al quemarlo todo, o en el siguiente inicio si otro programa aún la usa. Ese programa puede recordar el nombre del archivo o guardar su propia copia.</dd>
   </dl>
 </div>
-<p>Todo, excepto los modelos de lenguaje y los archivos adjuntos guardados o abiertos, está en el registro, en <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. Al desinstalar BreezeMail se eliminan estos datos y los modelos de lenguaje; al instalar una versión más reciente se conservan.</p>
+<p>Todo, excepto los modelos de lenguaje y los archivos adjuntos guardados o abiertos, está en el registro, en <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. Al desinstalar BreezeMail se eliminan estos datos y se pregunta si también se deben eliminar los modelos de lenguaje; al instalar una versión más reciente se conserva todo.</p>
 <div class="callout note">El propio Windows puede escribir la memoria en su archivo de paginación o de hibernación. Activa BitLocker para protegerlos.</div>
 
 <h2>Ajustes</h2>
@@ -96,7 +96,7 @@
     <dt>Servidor de DNS sobre HTTPS</dt><dd>Busca los nombres de los servidores para la ruta directa, de modo que tu red no los vea.</dd>
     <dt>Solo TLS 1.3 estricto</dt><dd>Rechaza los servidores que solo admiten TLS 1.2.</dd>
     <dt>Bloquear todas las imágenes remotas</dt><dd>Nunca carga imágenes remotas, ni siquiera para contactos de confianza.</dd>
-    <dt>Correo nuevo</dt><dd>Minutos entre dos comprobaciones; 0 desactiva la comprobación automática. Los avisos nombran solo la cuenta, nunca el remitente ni el asunto.</dd>
+    <dt>Sincronización del correo</dt><dd>Minutos entre dos comprobaciones; 0 desactiva la comprobación automática. Los avisos nombran solo la cuenta, nunca el remitente ni el asunto.</dd>
     <dt>Etiquetar correos con</dt><dd>Desactivado de forma predeterminada. <b>Un modelo en este equipo</b> mantiene tus correos aquí (ver más abajo). <b>Claude</b> y <b>ChatGPT</b> requieren una clave API, que creas en platform.claude.com o platform.openai.com y pagas allí; no es lo mismo que una suscripción a sus aplicaciones. Los modelos más pequeños cuestan menos: pulsa <b>Cargar modelos</b> para elegir uno. <b>Modelo pequeño integrado</b> no necesita descarga ni clave: tus correos se quedan aquí y la etiqueta aparece en un momento. Señala una etiqueta para ver lo seguro que está el modelo. No puede escribir textos.</dd>
   </dl>
 </div>
@@ -112,6 +112,7 @@
 <div class="defs">
   <dl>
     <dt>Qwen 3.5 2B</dt><dd>Más pequeño y rápido: 2,0 GB de descarga, 2,3 GB de memoria libre, de uno a unos diez segundos por correo.</dd>
+    <dt>Qwen 3.5 2B Q4</dt><dd>Qwen 3.5 2B, más comprimido. El más pequeño y rápido, y acierta casi con la misma frecuencia: 1,3 GB de descarga, 2,0 GB de memoria libre, de uno a unos diez segundos por correo.</dd>
     <dt>Gemma 4 E4B</dt><dd>Acierta más, pero es más lento: 5,2 GB de descarga, 5,6 GB de memoria libre, de dos a unos veinte segundos por correo.</dd>
     <dt>Ministral 3 3B</dt><dd>Acierta más que Qwen, pero es más lento: 3,7 GB de descarga, 4,3 GB de memoria libre, de tres a unos treinta segundos por correo.</dd>
     <dt>EuroLLM 1.7B</dt><dd>Rápido, pero sus etiquetas suelen ser erróneas y sus textos, flojos: 1,8 GB de descarga, 2,1 GB de memoria libre, de uno a unos diez segundos por correo.</dd>
@@ -119,6 +120,17 @@
     <dt>Eliminar</dt><dd>Elimina el modelo elegido de este equipo.</dd>
   </dl>
 </div>
+<p>Estos modelos son para ordenadores sin tarjeta gráfica o con menos de 6 GB de memoria gráfica. Si tu tarjeta gráfica tiene más, BreezeMail lo detecta por sí mismo y ofrece en su lugar estas versiones (con el tamaño de la descarga):</p>
+<table width="100%" cellpadding="4">
+  <tr><td><b>Memoria gráfica</b></td><td><b>6&nbsp;GB</b></td><td><b>8&nbsp;GB</b></td><td><b>12&nbsp;GB</b></td><td><b>16&nbsp;GB</b></td></tr>
+  <tr><td>Qwen 3.5</td><td>4B (3,5&nbsp;GB)</td><td>9B (5,7&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td></tr>
+  <tr><td>Qwen 3.5 2B Q4</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td></tr>
+  <tr><td>Gemma 4</td><td>E4B (5,2&nbsp;GB)</td><td>E4B (4,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td></tr>
+  <tr><td>Ministral 3</td><td>3B (3,7&nbsp;GB)</td><td>8B (5,2&nbsp;GB)</td><td>8B (9,0&nbsp;GB)</td><td>14B (14,4&nbsp;GB)</td></tr>
+  <tr><td>EuroLLM</td><td>1.7B (1,8&nbsp;GB)</td><td>9B (5,6&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td></tr>
+  <tr><td>Granite 4.2</td><td>3B (3,9&nbsp;GB)</td><td>3B (3,9&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td></tr>
+</table>
+<p>Estas versiones necesitan alrededor de 1 GB más de memoria libre que el tamaño de la descarga y suelen acertar más a menudo. Si tu modelo se descargó en otra versión, por ejemplo antes de una actualización de BreezeMail o con otra tarjeta gráfica, pulsa de nuevo <b>Descargar</b>: solo entonces volverá a funcionar, y el archivo antiguo se eliminará.</p>
 <div class="callout note">El modelo procede de Hugging Face, que ve tu dirección de internet y qué modelo descargas, pero nada de tus correos. Con una tarjeta gráfica (Vulkan) con suficiente memoria libre, el modelo funciona en ella y necesita solo una fracción de estos tiempos; si no, funciona en el procesador. El procesador debe admitir AVX2, como la mayoría desde 2015.</div>
 
 <h2>Etiquetas de Claude o ChatGPT</h2>
@@ -131,7 +143,7 @@
     <dt>Ctrl+R, Ctrl+Mayús+R</dt><dd>Responder, responder a todos</dd>
     <dt>Ctrl+L, Ctrl+Mayús+L</dt><dd>Reenviar, reenviar original</dd>
     <dt>Ctrl+Enter</dt><dd>Enviar</dd>
-    <dt>Ctrl+A</dt><dd>Selecciona todos los correos de la lista. Pulsa antes <b>Mostrar correos anteriores</b> para incluirlos también. Ctrl o Mayús y un clic seleccionan algunos.</dd>
+    <dt>Ctrl+A</dt><dd>Selecciona todos los correos de la lista. Pulsa antes <b>Mostrar correos anteriores</b> para incluirlos también. Ctrl o Mayús y un clic seleccionan algunos. Haz clic derecho en ellos para abrirlos en pestañas (hasta 20), marcarlos como leídos o no leídos, ponerles una bandera o eliminarlos.</dd>
     <dt>Supr</dt><dd>Mueve el correo o los correos seleccionados a la papelera; en la papelera, los elimina definitivamente</dd>
     <dt>Ctrl+Mayús+G</dt><dd>Pone la bandera al correo o a los correos seleccionados, o la quita</dd>
     <dt>F5</dt><dd>Buscar correo nuevo</dd>

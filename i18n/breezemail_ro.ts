@@ -981,6 +981,30 @@ Verificați că IMAP este activat în Outlook.com &gt; Setări &gt; E-mail &gt; 
         <translation>Marchează ca citit</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Deschide %n mesaj într-o filă</numerusform>
+            <numerusform>Deschide %n mesaje în file</numerusform>
+            <numerusform>Deschide %n de mesaje în file</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Marchează %n mesaj ca necitit</numerusform>
+            <numerusform>Marchează %n mesaje ca necitite</numerusform>
+            <numerusform>Marchează %n de mesaje ca necitite</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Marchează %n mesaj ca citit</numerusform>
+            <numerusform>Marchează %n mesaje ca citite</numerusform>
+            <numerusform>Marchează %n de mesaje ca citite</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Pune steguleț la %n mesaj</numerusform>
@@ -1619,16 +1643,16 @@ Verificați că IMAP este activat în Outlook.com &gt; Setări &gt; E-mail &gt; 
         <translation>Dezactivat implicit: imaginile externe se încarcă atunci când apăsați „Încarcă o dată” și pentru contactele de încredere. Activați pentru a nu încărca niciodată vreuna. Elementele de urmărire sunt întotdeauna blocate.</translation>
     </message>
     <message>
-        <source>New mail</source>
-        <translation>E-mail nou</translation>
+        <source>Sync mail</source>
+        <translation>Sincronizarea e-mailului</translation>
     </message>
     <message>
         <source>Minutes between checks (0: only when I ask)</source>
         <translation>Minute între verificări (0: numai la cererea mea)</translation>
     </message>
     <message>
-        <source>Labels</source>
-        <translation>Etichete</translation>
+        <source>AI LLM (experimental)</source>
+        <translation>IA LLM (experimental)</translation>
     </message>
     <message>
         <source>Label mails with</source>
@@ -1861,8 +1885,8 @@ Verificați că IMAP este activat în Outlook.com &gt; Setări &gt; E-mail &gt; 
         <translation>Folosiți un model lingvistic?</translation>
     </message>
     <message>
-        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Un model lingvistic poate citi acest mesaj și poate scrie un prim text pentru dvs. Verificați-l înainte de trimitere: poate fi greșit sau inventat.</translation>
+        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up. It is an experimental feature.</source>
+        <translation>Un model lingvistic poate citi acest mesaj și poate scrie un prim text pentru dvs. Verificați-l înainte de trimitere: poate fi greșit sau inventat. Este o funcție experimentală.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1881,12 +1905,12 @@ Verificați că IMAP este activat în Outlook.com &gt; Setări &gt; E-mail &gt; 
         <translation>Model lingvistic</translation>
     </message>
     <message>
-        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>Mesajul rămâne pe acest computer. Scrierea poate dura un minut sau mai mult. Gemma 4 E4B scrie mult mai bine decât celelalte modele.</translation>
+        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
+        <translation>Mesajul rămâne pe acest computer. Scrierea poate dura un minut sau mai mult. Gemma 4 E4B scrie mai bine decât majoritatea celorlalte modele.</translation>
     </message>
     <message>
-        <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Cu „Da”, numele expeditorului, subiectul și până la 4000 de caractere din acest mesaj sunt trimise către %1, care le poate citi și le poate păstra un timp. Plătiți pentru aceasta cu propriul cont de acolo. Adresele și atașamentele nu sunt trimise.</translation>
+        <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
+        <translation>Cu „Folosește IA”, numele expeditorului, subiectul, până la 4000 de caractere din acest mesaj și instrucțiunile dvs. sunt trimise către %1, care le poate citi și le poate păstra un timp. Plătiți pentru aceasta cu propriul cont de acolo. Adresele și atașamentele nu sunt trimise.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1909,12 +1933,36 @@ Verificați că IMAP este activat în Outlook.com &gt; Setări &gt; E-mail &gt; 
         <translation>Anulează</translation>
     </message>
     <message>
-        <source>Yes</source>
-        <translation>Da</translation>
+        <source>Use AI</source>
+        <translation>Folosește IA</translation>
     </message>
     <message>
-        <source>No</source>
-        <translation>Nu</translation>
+        <source>Skip</source>
+        <translation>Omite</translation>
+    </message>
+    <message>
+        <source>Short instructions, separated by commas (optional)</source>
+        <translation>Instrucțiuni scurte, separate prin virgule (opțional)</translation>
+    </message>
+    <message>
+        <source>For example: accept, ask about the time</source>
+        <translation>De exemplu: acceptă, întreabă la ce oră</translation>
+    </message>
+    <message>
+        <source>Message size</source>
+        <translation>Dimensiunea mesajului</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Mică</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Medie</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Mare</translation>
     </message>
 </context>
 </TS>

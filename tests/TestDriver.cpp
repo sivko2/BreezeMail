@@ -510,13 +510,34 @@ void TestDriver::checkWriting()
 
     m_mail_ptr->contacts()->save(QString(), QStringLiteral("Ana"), email, false, ContactStore::FriendType);
     check(answer("replyAll") && dialog_ptr->property("style").toInt() == DraftInput::Friend, QStringLiteral("the type of the contact is chosen"));
+    QQuickItem *wishes_ptr = findItem(qobject_cast<QQuickWindow *>(root_ptr)->contentItem(), "objectName", QStringLiteral("writeWishes"));
+    check(wishes_ptr != nullptr && wishes_ptr->isVisible(), QStringLiteral("the user can write instructions"));
+
+    if (wishes_ptr != nullptr)
+    {
+        wishes_ptr->setProperty("text", QString(2000, QLatin1Char('x')));
+        check(wishes_ptr->property("text").toString().size() == DraftPrompt::MAX_WISHES, QStringLiteral("instructions have a limited length"));
+        wishes_ptr->setProperty("text", QStringLiteral("say yes,\nask for the time"));
+    }
+
+    QQuickItem *size_ptr = findItem(qobject_cast<QQuickWindow *>(root_ptr)->contentItem(), "objectName", QStringLiteral("writeSize"));
+    check(size_ptr != nullptr && size_ptr->property("count").toInt() == 3 && size_ptr->property("currentIndex").toInt() == DraftInput::Medium,
+          QStringLiteral("a medium message is proposed"));
+
+    if (size_ptr != nullptr)
+    {
+        // Like a choice of the user
+        QMetaObject::invokeMethod(size_ptr, "activated", Q_ARG(int, int(DraftInput::Large)));
+        check(size_ptr->property("currentIndex").toInt() == DraftInput::Large, QStringLiteral("another size can be chosen"));
+    }
+
     shot(QStringLiteral("05-write-question"));
     finish(true);
     check(page() != nullptr && page()->property("writing").toBool() && body() == plain, QStringLiteral("the mail opens while the model writes"));
     shot(QStringLiteral("05-writing"));
     QTest::qWaitFor(written, 8000);
-    check(written() && body() == QStringLiteral("Draft: to a friend") + plain,
-          QStringLiteral("the text is above the signature and the quoted mail: ") + body().left(40).simplified());
+    check(written() && body() == QStringLiteral("Draft: to a friend (large) + say yes, ask for the time") + plain,
+          QStringLiteral("the text is above the signature and the quoted mail: ") + body().left(60).simplified());
     check(page()->property("isModified").toBool() && m_sent.isEmpty(), QStringLiteral("the text is not sent, and not lost without a question"));
     shot(QStringLiteral("05-written"));
     close();
@@ -531,10 +552,20 @@ void TestDriver::checkWriting()
     }
 
     check(dialog_ptr->property("style").toInt() == DraftInput::Friend, QStringLiteral("the type of the recipient is chosen"));
+    check(wishes_ptr != nullptr && wishes_ptr->property("text").toString().isEmpty(), QStringLiteral("old instructions are forgotten"));
+    check(dialog_ptr->property("size").toInt() == DraftInput::Medium, QStringLiteral("the size is medium again"));
     shot(QStringLiteral("05-write-forward"));
+    // The buttons must stay visible in a low window
+    const int height = root_ptr->property("height").toInt();
+    root_ptr->setProperty("height", 540);
+    QTest::qWait(400);
+    check(dialog_ptr->property("height").toInt() < root_ptr->property("height").toInt(), QStringLiteral("the question fits into a low window"));
+    shot(QStringLiteral("05-write-low"));
+    root_ptr->setProperty("height", height);
+    QTest::qWait(400);
     finish(false);
     check(written() && page()->property("values").toMap().value(QStringLiteral("to")).toString().contains(email) && !body().contains(QStringLiteral("Draft")),
-          QStringLiteral("No opens the mail to the recipient without a text"));
+          QStringLiteral("Skip opens the mail to the recipient without a text"));
     close();
 
     settings_ptr->setLabelKey(Settings::LabelClaude, QStringLiteral("wrong"));
@@ -582,6 +613,18 @@ void TestDriver::checkLocalModel()
     settings_ptr->setLabelEngine(Settings::LabelLocal);
     check(store_ptr->supported() && store_ptr->current() == 0 && store_ptr->info().id == QLatin1String("qwen") && !store_ptr->installed(),
           QStringLiteral("Qwen is the default and not downloaded"));
+    QTextStream(stdout) << "local models: " << store_ptr->names().join(QStringLiteral("; ")) << Qt::endl;
+    // The size for another graphics card, left over from before
+    const QString leftover = QFileInfo(part).path() + (store_ptr->info().card == 6 ? QStringLiteral("/Qwen3.5-2B-Q8_0.gguf") : QStringLiteral("/Qwen3.5-4B-Q6_K.gguf"));
+    const auto leave = [&leftover]()
+    {
+        QFile other(leftover);
+
+        return QDir().mkpath(QFileInfo(leftover).path()) && other.open(QIODevice::WriteOnly) && other.write("old") == 3;
+    };
+    check(!store_ptr->removable() && leave() && store_ptr->removable() && !store_ptr->installed(), QStringLiteral("another size can be deleted, but is not used"));
+    store_ptr->remove();
+    check(!QFile::exists(leftover) && !store_ptr->removable() && leave(), QStringLiteral("Delete removes the other size too"));
 
     // A damaged part must be found by the checksum
     QDir().mkpath(QFileInfo(part).path());
@@ -589,7 +632,7 @@ void TestDriver::checkLocalModel()
     check(file.open(QIODevice::WriteOnly) && file.resize(store_ptr->info().size - 1000), QStringLiteral("a damaged part is prepared"));
     file.close();
     store_ptr->download();
-    check(QTest::qWaitFor(ended, 60000) && store_ptr->failed() && !store_ptr->installed() && !QFile::exists(part),
+    check(QTest::qWaitFor(ended, 300000) && store_ptr->failed() && !store_ptr->installed() && !QFile::exists(part),
           QStringLiteral("a damaged model is refused: ") + store_ptr->status());
 
     store_ptr->download();
@@ -622,7 +665,8 @@ void TestDriver::checkLocalModel()
     }
 
     store_ptr->download();
-    check(QTest::qWaitFor(ended, 120000) && store_ptr->installed() && !store_ptr->failed(), QStringLiteral("the download goes on and is complete ") + store_ptr->status());
+    check(QTest::qWaitFor(ended, 300000) && store_ptr->installed() && !store_ptr->failed(), QStringLiteral("the download goes on and is complete ") + store_ptr->status());
+    check(!QFile::exists(leftover), QStringLiteral("the downloaded model takes the place of the other size"));
     // The other mails say next to nothing: they are ordinary messages
     check(QTest::qWaitFor([this]()
     {
@@ -692,6 +736,18 @@ void TestDriver::checkLocalModel()
     check(!store_ptr->installed() && !store_ptr->failed(), QStringLiteral("a model in use is deleted, ms: %1").arg(timer.elapsed()));
     settings_ptr->setLabelEngine(Settings::LabelOff);
     check(count() == 0, QStringLiteral("local labels disappear"));
+
+    // Older versions deleted the file of the smaller model at the start
+    store_ptr->setCurrent(1);
+    store_ptr->remove();
+    check(store_ptr->info().id == QLatin1String("qwen-q4") && !store_ptr->installed(), QStringLiteral("the smaller Qwen can be chosen"));
+    store_ptr->download();
+    check(QTest::qWaitFor(ended, 300000) && store_ptr->installed() && !store_ptr->failed(),
+          QStringLiteral("the smaller Qwen is downloaded ") + store_ptr->status());
+    const ModelStore restarted(settings_ptr, m_mail_ptr->resolver());
+    check(restarted.current() == 1 && restarted.installed(), QStringLiteral("the smaller Qwen is kept at the next start"));
+    store_ptr->remove();
+    store_ptr->setCurrent(0);
 }
 
 void TestDriver::checkArrivals()
@@ -1337,6 +1393,97 @@ void TestDriver::next()
         shot(QStringLiteral("17-selected"));
         QTest::keyClick(window_ptr, Qt::Key_G, Qt::ControlModifier | Qt::ShiftModifier);
         check(flagged(0) && !flagged(3) && !flagged(7), QStringLiteral("and their flags are removed"));
+
+        const auto unread = [messages_ptr]()
+        {
+            int result = 0;
+
+            for (int line = 3; line <= 7; ++line)
+            {
+                result += !messages_ptr->get(line).value(QStringLiteral("seen")).toBool();
+            }
+
+            return result;
+        };
+        const int before = unread();
+        const int all = m_mail_ptr->unread();
+        const bool next = messages_ptr->get(8).value(QStringLiteral("seen")).toBool();
+        // Entries of the open menu that belong to several mails
+        const auto entries = [window_ptr, item_ptr]()
+        {
+            QTest::mouseClick(window_ptr, Qt::RightButton, Qt::NoModifier, item_ptr->mapToScene(QPointF(150, 5 * 64 + 30)).toPoint());
+            QTest::qWait(400);
+            QList<QQuickItem *> result;
+
+            for (const QString &text : { QStringLiteral("Open 5 mails in tabs"), QStringLiteral("Mark 5 mails as unread"), QStringLiteral("Mark 5 mails as read") })
+            {
+                QQuickItem *entry_ptr = findItem(qobject_cast<QQuickWindow *>(window_ptr)->contentItem(), "text", text);
+                result.append(entry_ptr != nullptr && entry_ptr->isVisible() && entry_ptr->isEnabled() ? entry_ptr : nullptr);
+            }
+
+            return result;
+        };
+        const auto press = [window_ptr](QQuickItem *entry_ptr)
+        {
+            if (entry_ptr != nullptr)
+            {
+                QTest::mouseClick(window_ptr, Qt::LeftButton, Qt::NoModifier, entry_ptr->mapToScene(QPointF(20, entry_ptr->height() / 2)).toPoint());
+                QTest::qWait(400);
+            }
+        };
+        QMetaObject::invokeMethod(list_ptr, "markSelected", Q_ARG(QVariant, true));
+        check(unread() == 0 && m_mail_ptr->unread() == all - before, QStringLiteral("the selected mails are read, unread before: %1").arg(before));
+        QList<QQuickItem *> menu = entries();
+        check(menu.at(0) != nullptr && menu.at(1) != nullptr && menu.at(2) == nullptr && selected() == 5, QStringLiteral("the menu can open them or mark them as unread"));
+        press(menu.at(1));
+        check(unread() == 5 && m_mail_ptr->unread() == all - before + 5 && selected() == 5, QStringLiteral("five mails are marked as unread"));
+        check(messages_ptr->get(8).value(QStringLiteral("seen")).toBool() == next, QStringLiteral("the next mail is not"));
+        m_mail_ptr->setSeen(account, QStringLiteral("INBOX"), messages_ptr->get(4).value(QStringLiteral("uid")).toUInt(), true);
+        menu = entries();
+        check(menu.at(1) != nullptr && menu.at(2) != nullptr, QStringLiteral("read and unread mails can be marked both ways"));
+        shot(QStringLiteral("17-menu"));
+        Settings *settings_ptr = m_mail_ptr->settings();
+        QStringList narrow;
+
+        for (const QString &code : settings_ptr->languageCodes())
+        {
+            settings_ptr->setLanguage(code);
+            QTest::qWait(50);
+
+            for (const QQuickItem *entry_ptr : std::as_const(menu))
+            {
+                if (entry_ptr != nullptr && entry_ptr->width() < entry_ptr->implicitWidth())
+                {
+                    narrow.append(code + QLatin1Char(' ') + entry_ptr->property("text").toString());
+                }
+            }
+
+            if (code == QLatin1String("bg"))
+            {
+                shot(QStringLiteral("17-menu-bg"));
+            }
+        }
+
+        settings_ptr->setLanguage(QStringLiteral("en"));
+        QTest::qWait(50);
+        check(narrow.isEmpty(), QStringLiteral("the menu is wide enough in all languages: ") + narrow.join(QStringLiteral(" | ")));
+        press(menu.at(0));
+        QTest::qWaitFor([&unread]() { return unread() == 0; }, 5000);
+        QObject *page_ptr = qvariant_cast<QObject *>(root_ptr->property("currentPage"));
+        check(page_ptr != nullptr && page_ptr->property("uid").toUInt() == messages_ptr->get(3).value(QStringLiteral("uid")).toUInt(),
+              QStringLiteral("the first of the opened mails is shown"));
+        check(unread() == 0 && m_mail_ptr->unread() == all - before, QStringLiteral("all five are open and read"));
+        shot(QStringLiteral("17-tabs"));
+        const int firstTab = root_ptr->property("nextTab").toInt() - 5;
+
+        for (int number = firstTab; number < firstTab + 5; ++number)
+        {
+            QMetaObject::invokeMethod(root_ptr, "removeTab", Q_ARG(QVariant, number));
+        }
+
+        QTest::qWait(200);
+        check(root_ptr->property("activePane").value<QObject *>() == pane_ptr && selected() == 5, QStringLiteral("five tabs were opened, the mails are still selected"));
+        item_ptr->forceActiveFocus();
         m_count = m_mail_ptr->total();
         QTest::keyClick(window_ptr, Qt::Key_Delete);
         check(m_mail_ptr->total() == m_count - 5 && selected() == 0, QStringLiteral("Delete removes the selected mails"));

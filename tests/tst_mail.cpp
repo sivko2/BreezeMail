@@ -421,6 +421,38 @@ private slots:
         }
 
         QCOMPARE(all.removeDuplicates(), 0);
+        // Every size has its own instructions, in both places
+        QStringList sizes;
+
+        for (int size = DraftInput::Small; size <= DraftInput::Large; ++size)
+        {
+            input.size = static_cast<DraftInput::Size>(size);
+            sizes.append(DraftPrompt::instructions(input));
+            sizes.append(DraftPrompt::describe(input));
+        }
+
+        QCOMPARE(sizes.removeDuplicates(), 0);
+        QVERIFY(sizes.at(2).contains(QStringLiteral("Message size: medium")) && sizes.at(4).contains(QStringLiteral("Message size: large")));
+        input.size = DraftInput::Small;
+
+        // Instructions of the user: in one line, of limited length, and none when there are none
+        QVERIFY(!DraftPrompt::describe(input).contains(QStringLiteral("Notes of the user")));
+        input.wishes = QStringLiteral(" say %1 yes,\n\nask\tfor the time \n");
+        QVERIFY(DraftPrompt::describe(input).contains(QStringLiteral("\nNotes of the user for the new text: say %1 yes, ask for the time\n")));
+        QVERIFY(DraftPrompt::instructions(input).contains(QStringLiteral(": say %1 yes, ask for the time\n")));
+        input.wishes = QString(9000, QLatin1Char('y'));
+        QCOMPARE(DraftPrompt::describe(input).count(QString(DraftPrompt::MAX_WISHES, QLatin1Char('y'))), 1);
+        QVERIFY(!DraftPrompt::describe(input).contains(QString(DraftPrompt::MAX_WISHES + 1, QLatin1Char('y'))));
+
+        // The language is the one of the mail, not of the instructions or of the quoted mails
+        input.text = QStringLiteral("> Hallo Ana, hast du am Donnerstag Zeit für ein gemeinsames Mittagessen in der Stadt?\n"
+                                    "Živjo, seveda imam čas za kosilo. Dobiva se ob pol enih v mestu, mizo bom rezervirala jaz.");
+        input.wishes = QStringLiteral("politely decline, suggest next month instead of this week");
+        QVERIFY(DraftPrompt::describe(input).endsWith(QStringLiteral("Write in the language of the mail, which seems to be Slovenian.")));
+        QVERIFY(DraftPrompt::instructions(input).contains(QStringLiteral("seems to be Slovenian")));
+        // Too short to be sure
+        input.text = QStringLiteral("Ok, hvala!");
+        QVERIFY(DraftPrompt::describe(input).endsWith(QStringLiteral("Write in the language of the mail.")));
         // The own name is not given away
         input.own = true;
         QVERIFY(!DraftPrompt::describe(input).contains(QStringLiteral("Ana")));
@@ -433,6 +465,8 @@ private slots:
         QVERIFY(!openAi.contains(QStringLiteral("text")));
 
         QCOMPARE(DraftPrompt::clean(QStringLiteral("\n Hi\u202E \U0001F600\r\n\n[day] ok\nBye\n [Your name]\n")), QStringLiteral("Hi \U0001F600\n\n[day] ok\nBye"));
+        QCOMPARE(DraftPrompt::clean(QStringLiteral("Thanks! Best, [User Name]")), QStringLiteral("Thanks! Best,"));
+        QCOMPARE(DraftPrompt::clean(QStringLiteral("See you on [day]")), QStringLiteral("See you on [day]"));
         QCOMPARE(DraftPrompt::clean(QStringLiteral("\u200B \n")), QString());
         QCOMPARE(DraftPrompt::clean(QString(20000, QLatin1Char('x'))).size(), 8000);
     }

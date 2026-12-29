@@ -977,6 +977,27 @@ Kontrolli, et IMAP on sisse lülitatud: Outlook.com &gt; Sätted &gt; Meil &gt; 
         <translation>Märgi loetuks</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Ava %n kiri vahekaardil</numerusform>
+            <numerusform>Ava %n kirja vahekaartidel</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Märgi %n kiri lugemata kirjaks</numerusform>
+            <numerusform>Märgi %n kirja lugemata kirjadeks</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Märgi %n kiri loetuks</numerusform>
+            <numerusform>Märgi %n kirja loetuks</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Lisa %n kirjale lipp</numerusform>
@@ -1608,16 +1629,16 @@ Kontrolli, et IMAP on sisse lülitatud: Outlook.com &gt; Sätted &gt; Meil &gt; 
         <translation>Vaikimisi väljas: välised pildid laaditakse, kui vajutad „Laadi üks kord”, ja usaldatud kontaktide puhul. Lülita sisse, et neid kunagi ei laaditaks. Jälgijad on alati blokeeritud.</translation>
     </message>
     <message>
-        <source>New mail</source>
-        <translation>Uus meil</translation>
+        <source>Sync mail</source>
+        <translation>Kirjade sünkroonimine</translation>
     </message>
     <message>
         <source>Minutes between checks (0: only when I ask)</source>
         <translation>Minutid kontrollimiste vahel (0: ainult minu soovil)</translation>
     </message>
     <message>
-        <source>Labels</source>
-        <translation>Sildid</translation>
+        <source>AI LLM (experimental)</source>
+        <translation>AI LLM (katseline)</translation>
     </message>
     <message>
         <source>Label mails with</source>
@@ -1849,8 +1870,8 @@ Kontrolli, et IMAP on sisse lülitatud: Outlook.com &gt; Sätted &gt; Meil &gt; 
         <translation>Kas kasutada keelemudelit?</translation>
     </message>
     <message>
-        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Keelemudel võib selle kirja läbi lugeda ja sinu eest esimese teksti kirjutada. Kontrolli seda enne saatmist: see võib olla vale või välja mõeldud.</translation>
+        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up. It is an experimental feature.</source>
+        <translation>Keelemudel võib selle kirja läbi lugeda ja sinu eest esimese teksti kirjutada. Kontrolli seda enne saatmist: see võib olla vale või välja mõeldud. See on katseline funktsioon.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1869,12 +1890,12 @@ Kontrolli, et IMAP on sisse lülitatud: Outlook.com &gt; Sätted &gt; Meil &gt; 
         <translation>Keelemudel</translation>
     </message>
     <message>
-        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>Kiri jääb sellesse arvutisse. Kirjutamine võib võtta minuti või kauem. Gemma 4 E4B kirjutab palju paremini kui teised mudelid.</translation>
+        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
+        <translation>Kiri jääb sellesse arvutisse. Kirjutamine võib võtta minuti või kauem. Gemma 4 E4B kirjutab paremini kui enamik teisi mudeleid.</translation>
     </message>
     <message>
-        <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Valikuga „Jah“ saadetakse saatja nimi, teema ja kuni 4000 märki sellest kirjast ettevõttele %1, kes saab neid lugeda ja võib neid mõnda aega säilitada. Selle eest maksad oma sealse kontoga. Aadresse ja manuseid ei saadeta.</translation>
+        <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
+        <translation>Valikuga „Kasuta AI-d“ saadetakse saatja nimi, teema, kuni 4000 märki sellest kirjast ja sinu juhised ettevõttele %1, kes saab neid lugeda ja võib neid mõnda aega säilitada. Selle eest maksad oma sealse kontoga. Aadresse ja manuseid ei saadeta.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1897,12 +1918,36 @@ Kontrolli, et IMAP on sisse lülitatud: Outlook.com &gt; Sätted &gt; Meil &gt; 
         <translation>Loobu</translation>
     </message>
     <message>
-        <source>Yes</source>
-        <translation>Jah</translation>
+        <source>Use AI</source>
+        <translation>Kasuta AI-d</translation>
     </message>
     <message>
-        <source>No</source>
-        <translation>Ei</translation>
+        <source>Skip</source>
+        <translation>Jäta vahele</translation>
+    </message>
+    <message>
+        <source>Short instructions, separated by commas (optional)</source>
+        <translation>Lühikesed juhised, komadega eraldatud (valikuline)</translation>
+    </message>
+    <message>
+        <source>For example: accept, ask about the time</source>
+        <translation>Näiteks: nõustu, küsi kellaaega</translation>
+    </message>
+    <message>
+        <source>Message size</source>
+        <translation>Kirja pikkus</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Lühike</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Keskmine</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Pikk</translation>
     </message>
 </context>
 </TS>

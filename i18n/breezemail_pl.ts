@@ -981,6 +981,30 @@ Sprawdź, czy IMAP jest włączony w Outlook.com &gt; Ustawienia &gt; Poczta &gt
         <translation>Oznacz jako przeczytaną</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Otwórz %n wiadomość na karcie</numerusform>
+            <numerusform>Otwórz %n wiadomości na kartach</numerusform>
+            <numerusform>Otwórz %n wiadomości na kartach</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Oznacz %n wiadomość jako nieprzeczytaną</numerusform>
+            <numerusform>Oznacz %n wiadomości jako nieprzeczytane</numerusform>
+            <numerusform>Oznacz %n wiadomości jako nieprzeczytane</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Oznacz %n wiadomość jako przeczytaną</numerusform>
+            <numerusform>Oznacz %n wiadomości jako przeczytane</numerusform>
+            <numerusform>Oznacz %n wiadomości jako przeczytane</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Oflaguj %n wiadomość</numerusform>
@@ -1619,16 +1643,16 @@ Sprawdź, czy IMAP jest włączony w Outlook.com &gt; Ustawienia &gt; Poczta &gt
         <translation>Domyślnie wyłączone: zdalne obrazy są wczytywane po naciśnięciu „Wczytaj raz” oraz dla zaufanych kontaktów. Włącz, aby nigdy ich nie wczytywać. Elementy śledzące są zawsze blokowane.</translation>
     </message>
     <message>
-        <source>New mail</source>
-        <translation>Nowa poczta</translation>
+        <source>Sync mail</source>
+        <translation>Synchronizacja poczty</translation>
     </message>
     <message>
         <source>Minutes between checks (0: only when I ask)</source>
         <translation>Minuty między sprawdzeniami (0: tylko na żądanie)</translation>
     </message>
     <message>
-        <source>Labels</source>
-        <translation>Etykiety</translation>
+        <source>AI LLM (experimental)</source>
+        <translation>AI LLM (eksperymentalne)</translation>
     </message>
     <message>
         <source>Label mails with</source>
@@ -1861,8 +1885,8 @@ Sprawdź, czy IMAP jest włączony w Outlook.com &gt; Ustawienia &gt; Poczta &gt
         <translation>Użyć modelu językowego?</translation>
     </message>
     <message>
-        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Model językowy może przeczytać tę wiadomość i napisać za Ciebie pierwszy tekst. Sprawdź go przed wysłaniem: może być błędny lub zmyślony.</translation>
+        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up. It is an experimental feature.</source>
+        <translation>Model językowy może przeczytać tę wiadomość i napisać za Ciebie pierwszy tekst. Sprawdź go przed wysłaniem: może być błędny lub zmyślony. To funkcja eksperymentalna.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1881,12 +1905,12 @@ Sprawdź, czy IMAP jest włączony w Outlook.com &gt; Ustawienia &gt; Poczta &gt
         <translation>Model językowy</translation>
     </message>
     <message>
-        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>Wiadomość pozostaje na tym komputerze. Pisanie może potrwać minutę lub dłużej. Gemma 4 E4B pisze znacznie lepiej niż pozostałe modele.</translation>
+        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
+        <translation>Wiadomość pozostaje na tym komputerze. Pisanie może potrwać minutę lub dłużej. Gemma 4 E4B pisze lepiej niż większość pozostałych modeli.</translation>
     </message>
     <message>
-        <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Po wybraniu „Tak” nazwa nadawcy, temat i do 4000 znaków tej wiadomości zostaną wysłane do firmy %1, która może je czytać i przez pewien czas przechowywać. Płacisz za to własnym kontem w tej firmie. Adresy i załączniki nie są wysyłane.</translation>
+        <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
+        <translation>Po wybraniu „Użyj AI” nazwa nadawcy, temat, do 4000 znaków tej wiadomości i Twoje wskazówki zostaną wysłane do firmy %1, która może je czytać i przez pewien czas przechowywać. Płacisz za to własnym kontem w tej firmie. Adresy i załączniki nie są wysyłane.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1909,12 +1933,36 @@ Sprawdź, czy IMAP jest włączony w Outlook.com &gt; Ustawienia &gt; Poczta &gt
         <translation>Anuluj</translation>
     </message>
     <message>
-        <source>Yes</source>
-        <translation>Tak</translation>
+        <source>Use AI</source>
+        <translation>Użyj AI</translation>
     </message>
     <message>
-        <source>No</source>
-        <translation>Nie</translation>
+        <source>Skip</source>
+        <translation>Pomiń</translation>
+    </message>
+    <message>
+        <source>Short instructions, separated by commas (optional)</source>
+        <translation>Krótkie wskazówki, oddzielone przecinkami (opcjonalnie)</translation>
+    </message>
+    <message>
+        <source>For example: accept, ask about the time</source>
+        <translation>Na przykład: zgódź się, zapytaj o godzinę</translation>
+    </message>
+    <message>
+        <source>Message size</source>
+        <translation>Rozmiar wiadomości</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Mały</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Średni</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Duży</translation>
     </message>
 </context>
 </TS>

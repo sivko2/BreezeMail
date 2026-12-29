@@ -122,6 +122,14 @@ def ai_service(line, head):
         print("AI", "claude" if claude else "openai", request["model"], subject, label, flush=True)
         # A new mail: names the kind of text, with a mark that turns the direction of text
         words = "Draft: " + re.search(r"^Kind of text: ([\w ]+)", task, re.M)[1] + "\u202e\n[name]" if writes else json.dumps({"label": label})
+        # The instructions of the user come back too
+        notes = re.search(r"^Notes of the user for the new text: (.*)$", text, re.M)
+        size = re.search(r"^- Message size: (\w+)", task, re.M)
+        assert not writes or size, task
+        if writes and size[1] != "small":
+            words = words.replace("\u202e", " (" + size[1] + ")\u202e")
+        if writes and notes:
+            words = words.replace("\u202e", " + " + notes[1] + "\u202e")
         if writes:
             time.sleep(1)
         answer = ({"stop_reason": "end_turn", "content": [{"type": "thinking", "thinking": ""}, {"type": "text", "text": words}]} if claude else

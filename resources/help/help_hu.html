@@ -52,7 +52,7 @@
   <dl>
     <dt>Címzettek</dt><dd>A címeket vesszővel válassza el. Írás közben a program névjegyeket ajánl fel; az Enterrel választhat egyet.</dd>
     <dt>Eredeti továbbítása</dt><dd>A <b>Továbbítás</b> melletti gomb (boríték négyzettel) ugyanazzal a tárggyal, szöveggel és mellékletekkel kezd levelet, de „Fwd:”, valamint az eredeti feladó, dátum és címzettek nélkül, mintha Ön írna új levelet.</dd>
-    <dt>Első szöveg nyelvi modelltől</dt><dd>Ha a beállításokban (a címkéknél) be van állítva egy nyelvi modell, a BreezeMail válaszkor, mindenkinek küldött válaszkor és továbbításkor megkérdezi, hogy megírja-e az első szöveget: családnak, barátnak, kollégának, ismerősnek vagy hivatalosan. A névjegy típusa már ki van választva. Az ezen a számítógépen lévő modellel a levél itt marad; a Claude és a ChatGPT a feladó nevét, a tárgyat és legfeljebb 4000 karaktert kap meg. Ellenőrizze a szöveget, mert hibás vagy kitalált lehet; semmi nem megy el, amíg meg nem nyomja ezt: <b>Küldés</b>. A Gemma 4 E4B sokkal jobban ír, mint a Qwen 3.5 2B.</dd>
+    <dt>Első szöveg nyelvi modelltől</dt><dd>Ha a beállításokban (MI LLM) be van állítva egy nyelvi modell, a BreezeMail válaszkor, mindenkinek küldött válaszkor és továbbításkor megkérdezi, hogy megírja-e az első szöveget: családnak, barátnak, kollégának, ismerősnek vagy hivatalosan. A névjegy típusa már ki van választva. Rövid utasításokat is megadhat, vesszővel elválasztva; ezeket a Claude és a ChatGPT is megkapja. Az üzenet rövid, közepes vagy hosszú lehet; a szöveg az eredeti levél nyelvén készül. Ez egy kísérleti funkció. Az ezen a számítógépen lévő modellel a levél itt marad; a Claude és a ChatGPT a feladó nevét, a tárgyat és legfeljebb 4000 karaktert kap meg. Ellenőrizze a szöveget, mert hibás vagy kitalált lehet; semmi nem megy el, amíg meg nem nyomja ezt: <b>Küldés</b>. A Gemma 4 E4B sokkal jobban ír, mint a Qwen 3.5 2B.</dd>
     <dt>Titkos másolat</dt><dd>Ezek a címzettek megkapják a levelet, de senki más nem látja őket.</dd>
     <dt>Mellékletek</dt><dd>Nyomja meg ezt: <b>Csatolás</b>, vagy húzzon fájlokat az ablakra (egyenként legfeljebb 50 MB; sok szolgáltató kevesebbet enged).</dd>
     <dt>Beolvasás</dt><dd>Ha a számítógépnek van lapolvasója, a <b>Beolvasás</b> gomb a <b>Csatolás</b> mellett egy vagy több oldalt (A4) olvas be, és egyetlen PDF-dokumentumként csatolja. A BreezeMail csak a memóriában tartja az oldalakat; a lapolvasó szoftvere másként működhet.</dd>
@@ -83,7 +83,7 @@
     <dt>Az Ön által megnyitott mellékletek</dt><dd>Ideiglenes, csak olvasható másolat itt: %LOCALAPPDATA%\BreezeMail\opened. Törlődik, amikor a BreezeMail kilép, vagy amikor Ön mindent eléget, illetve a következő indításkor, ha egy másik program még használja. Az a program megjegyezheti a fájl nevét, vagy megtarthat egy saját másolatot.</dd>
   </dl>
 </div>
-<p>A nyelvi modelleken és a mentett vagy megnyitott mellékleteken kívül minden a beállításjegyzékben van, itt: <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. A BreezeMail eltávolítása ezt és a nyelvi modelleket is törli; egy újabb verzió telepítése megtartja őket.</p>
+<p>A nyelvi modelleken és a mentett vagy megnyitott mellékleteken kívül minden a beállításjegyzékben van, itt: <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. A BreezeMail eltávolítása törli ezeket az adatokat, és megkérdezi, hogy a nyelvi modelleket is törölje-e; egy újabb verzió telepítése mindent megtart.</p>
 <div class="callout note">Maga a Windows is írhat memóriatartalmat a lapozófájljába vagy a hibernálási fájljába. Ezek védelméhez kapcsolja be a BitLocker titkosítást.</div>
 
 <h2>Beállítások</h2>
@@ -96,7 +96,7 @@
     <dt>HTTPS-en át működő DNS-feloldó</dt><dd>A közvetlen útvonalhoz keresi ki a kiszolgálóneveket, hogy a hálózata ne lássa őket.</dd>
     <dt>Kizárólag TLS 1.3</dt><dd>Elutasítja a csak TLS 1.2-t ismerő kiszolgálókat.</dd>
     <dt>Minden távoli kép letiltása</dt><dd>Sosem tölt be távoli képeket, még megbízható névjegyeknél sem.</dd>
-    <dt>Új levél érkezett</dt><dd>Percek két ellenőrzés között; a 0 kikapcsolja az automatikus ellenőrzést. Az értesítések csak a fiókot nevezik meg, sosem a feladót vagy a tárgyat.</dd>
+    <dt>Levelek szinkronizálása</dt><dd>Percek két ellenőrzés között; a 0 kikapcsolja az automatikus ellenőrzést. Az értesítések csak a fiókot nevezik meg, sosem a feladót vagy a tárgyat.</dd>
     <dt>Levelek címkézése ezzel</dt><dd>Alapértelmezés szerint ki van kapcsolva. Az <b>Egy modell ezen a számítógépen</b> itt tartja a leveleit (lásd alább). A <b>Claude</b> és a <b>ChatGPT</b> API-kulcsot igényel, amelyet a platform.claude.com vagy a platform.openai.com oldalon hoz létre és ott fizet; ez nem azonos az alkalmazásaik előfizetésével. A kisebb modellek olcsóbbak: a választáshoz nyomja meg ezt: <b>Modellek betöltése</b>. <b>Beépített kis modell</b> nem igényel sem letöltést, sem kulcsot: levelei itt maradnak, és a címke egy pillanat alatt megjelenik. Mutasson egy címkére, és látja, mennyire biztos benne a modell. Szöveget nem tud írni.</dd>
   </dl>
 </div>
@@ -112,6 +112,7 @@
 <div class="defs">
   <dl>
     <dt>Qwen 3.5 2B</dt><dd>Kisebb és gyorsabb: 2,0 GB letöltés, 2,3 GB szabad memória, levelenként egy–tíz másodperc.</dd>
+    <dt>Qwen 3.5 2B Q4</dt><dd>A Qwen 3.5 2B erősebben tömörítve. A legkisebb és leggyorsabb, és nagyjából ugyanolyan gyakran téved: 1,3 GB letöltés, 2,0 GB szabad memória, levelenként egy–tíz másodperc.</dd>
     <dt>Gemma 4 E4B</dt><dd>Gyakrabban jó, de lassabb: 5,2 GB letöltés, 5,6 GB szabad memória, levelenként két–húsz másodperc.</dd>
     <dt>Ministral 3 3B</dt><dd>Gyakrabban jó, mint a Qwen, de lassabb: 3,7 GB letöltés, 4,3 GB szabad memória, levelenként három–harminc másodperc.</dd>
     <dt>EuroLLM 1.7B</dt><dd>Gyors, de a címkéi többnyire hibásak, a szövegei pedig gyengék: 1,8 GB letöltés, 2,1 GB szabad memória, levelenként egy–tíz másodperc.</dd>
@@ -119,6 +120,17 @@
     <dt>Törlés</dt><dd>Eltávolítja a választott modellt erről a számítógépről.</dd>
   </dl>
 </div>
+<p>Ezek a modellek olyan számítógépekhez valók, amelyekben nincs grafikus kártya, vagy 6 GB-nál kevesebb a grafikus memória. Ha az Ön grafikus kártyáján több van, a BreezeMail ezt magától felismeri, és helyettük ezeket a változatokat kínálja (a letöltés méretével):</p>
+<table width="100%" cellpadding="4">
+  <tr><td><b>Grafikus memória</b></td><td><b>6&nbsp;GB</b></td><td><b>8&nbsp;GB</b></td><td><b>12&nbsp;GB</b></td><td><b>16&nbsp;GB</b></td></tr>
+  <tr><td>Qwen 3.5</td><td>4B (3,5&nbsp;GB)</td><td>9B (5,7&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td></tr>
+  <tr><td>Qwen 3.5 2B Q4</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td></tr>
+  <tr><td>Gemma 4</td><td>E4B (5,2&nbsp;GB)</td><td>E4B (4,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td></tr>
+  <tr><td>Ministral 3</td><td>3B (3,7&nbsp;GB)</td><td>8B (5,2&nbsp;GB)</td><td>8B (9,0&nbsp;GB)</td><td>14B (14,4&nbsp;GB)</td></tr>
+  <tr><td>EuroLLM</td><td>1.7B (1,8&nbsp;GB)</td><td>9B (5,6&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td></tr>
+  <tr><td>Granite 4.2</td><td>3B (3,9&nbsp;GB)</td><td>3B (3,9&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td></tr>
+</table>
+<p>Ezeknek a változatoknak körülbelül 1 GB-tal több szabad memóriára van szükségük, mint a letöltés mérete, és általában gyakrabban van igazuk. Ha a modellt más változatban töltötte le, például a BreezeMail frissítése előtt vagy másik grafikus kártyával, nyomja meg újra a <b>Letöltés</b> gombot: csak ezután működik újra, és a régi fájl törlődik.</p>
 <div class="callout note">A modell a Hugging Face oldaláról származik, ahol látják az internetcímét és a letöltött modellt, de a leveleiről semmit. Ha a grafikus kártyán (Vulkan) van elég szabad memória, a modell azon fut, és ezeknek az időknek csak a töredékére van szüksége; különben a processzoron fut. A processzornak ismernie kell az AVX2-t, mint a legtöbb processzornak 2015 óta.</div>
 
 <h2>Címkék a Claude vagy a ChatGPT segítségével</h2>
@@ -131,7 +143,7 @@
     <dt>Ctrl+R, Ctrl+Shift+R</dt><dd>Válasz, válasz mindenkinek</dd>
     <dt>Ctrl+L, Ctrl+Shift+L</dt><dd>Továbbítás, eredeti továbbítása</dd>
     <dt>Ctrl+Enter</dt><dd>Küldés</dd>
-    <dt>Ctrl+A</dt><dd>A lista összes levelének kijelölése. Előbb nyomja meg ezt: <b>Régebbi levelek megjelenítése</b>, hogy azok is bekerüljenek. A Ctrl vagy a Shift és egy kattintás néhányat jelöl ki.</dd>
+    <dt>Ctrl+A</dt><dd>A lista összes levelének kijelölése. Előbb nyomja meg ezt: <b>Régebbi levelek megjelenítése</b>, hogy azok is bekerüljenek. A Ctrl vagy a Shift és egy kattintás néhányat jelöl ki. Kattintson rájuk a jobb gombbal, ha lapokon szeretné megnyitni (legfeljebb 20-at), olvasottként vagy olvasatlanként megjelölni, zászlóval megjelölni vagy törölni őket.</dd>
     <dt>Del</dt><dd>A levelet vagy a kijelölt leveleket a kukába helyezi; a kukában véglegesen törli őket</dd>
     <dt>Ctrl+Shift+G</dt><dd>Zászlót tesz a levélre vagy a kijelölt levelekre, vagy eltávolítja azt</dd>
     <dt>F5</dt><dd>Új levelek keresése</dd>

@@ -977,6 +977,27 @@ Kontrollér, at IMAP er slået til i Outlook.com &gt; Indstillinger &gt; Mail &g
         <translation>Markér som læst</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Åbn %n mail i en fane</numerusform>
+            <numerusform>Åbn %n mails i faner</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Markér %n mail som ulæst</numerusform>
+            <numerusform>Markér %n mails som ulæste</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Markér %n mail som læst</numerusform>
+            <numerusform>Markér %n mails som læste</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Sæt flag på %n mail</numerusform>
@@ -1608,16 +1629,16 @@ Kontrollér, at IMAP er slået til i Outlook.com &gt; Indstillinger &gt; Mail &g
         <translation>Fra som standard: eksterne billeder hentes, når du trykker på »Hent én gang«, og for kontakter, du har tillid til. Slå til for aldrig at hente nogen. Trackere blokeres altid.</translation>
     </message>
     <message>
-        <source>New mail</source>
-        <translation>Ny mail</translation>
+        <source>Sync mail</source>
+        <translation>Synkronisering af mail</translation>
     </message>
     <message>
         <source>Minutes between checks (0: only when I ask)</source>
         <translation>Minutter mellem kontroller (0: kun når jeg beder om det)</translation>
     </message>
     <message>
-        <source>Labels</source>
-        <translation>Mærkater</translation>
+        <source>AI LLM (experimental)</source>
+        <translation>AI LLM (eksperimentel)</translation>
     </message>
     <message>
         <source>Label mails with</source>
@@ -1849,8 +1870,8 @@ Kontrollér, at IMAP er slået til i Outlook.com &gt; Indstillinger &gt; Mail &g
         <translation>Brug en sprogmodel?</translation>
     </message>
     <message>
-        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>En sprogmodel kan læse denne mail og skrive en første tekst for dig. Kontrollér den, før du sender den: Den kan være forkert eller opdigtet.</translation>
+        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up. It is an experimental feature.</source>
+        <translation>En sprogmodel kan læse denne mail og skrive en første tekst for dig. Kontrollér den, før du sender den: Den kan være forkert eller opdigtet. Det er en eksperimentel funktion.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1869,12 +1890,12 @@ Kontrollér, at IMAP er slået til i Outlook.com &gt; Indstillinger &gt; Mail &g
         <translation>Sprogmodel</translation>
     </message>
     <message>
-        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>Mailen bliver på denne computer. Det kan tage et minut eller længere at skrive. Gemma 4 E4B skriver meget bedre end de andre modeller.</translation>
+        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
+        <translation>Mailen bliver på denne computer. Det kan tage et minut eller længere at skrive. Gemma 4 E4B skriver bedre end de fleste andre modeller.</translation>
     </message>
     <message>
-        <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Med Ja sendes afsenderens navn, emnet og op til 4000 tegn af denne mail til %1, som kan læse dem og måske gemmer dem i en periode. Du betaler for det med din egen konto der. Adresser og vedhæftede filer sendes ikke.</translation>
+        <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
+        <translation>Med „Brug AI“ sendes afsenderens navn, emnet, op til 4000 tegn af denne mail og dine instruktioner til %1, som kan læse dem og måske gemmer dem i en periode. Du betaler for det med din egen konto der. Adresser og vedhæftede filer sendes ikke.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1897,12 +1918,36 @@ Kontrollér, at IMAP er slået til i Outlook.com &gt; Indstillinger &gt; Mail &g
         <translation>Annuller</translation>
     </message>
     <message>
-        <source>Yes</source>
-        <translation>Ja</translation>
+        <source>Use AI</source>
+        <translation>Brug AI</translation>
     </message>
     <message>
-        <source>No</source>
-        <translation>Nej</translation>
+        <source>Skip</source>
+        <translation>Spring over</translation>
+    </message>
+    <message>
+        <source>Short instructions, separated by commas (optional)</source>
+        <translation>Korte instruktioner, adskilt af kommaer (valgfrit)</translation>
+    </message>
+    <message>
+        <source>For example: accept, ask about the time</source>
+        <translation>For eksempel: sig ja, spørg om tidspunktet</translation>
+    </message>
+    <message>
+        <source>Message size</source>
+        <translation>Meddelelsens størrelse</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Lille</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Mellem</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Stor</translation>
     </message>
 </context>
 </TS>

@@ -977,6 +977,27 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>Σήμανση ως αναγνωσμένο</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Άνοιγμα %n μηνύματος σε καρτέλα</numerusform>
+            <numerusform>Άνοιγμα %n μηνυμάτων σε καρτέλες</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Σήμανση %n μηνύματος ως μη αναγνωσμένου</numerusform>
+            <numerusform>Σήμανση %n μηνυμάτων ως μη αναγνωσμένων</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Σήμανση %n μηνύματος ως αναγνωσμένου</numerusform>
+            <numerusform>Σήμανση %n μηνυμάτων ως αναγνωσμένων</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Σημαία σε %n μήνυμα</numerusform>
@@ -1608,16 +1629,16 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>Ανενεργό από προεπιλογή: οι απομακρυσμένες εικόνες φορτώνονται όταν πατάτε «Φόρτωση μία φορά» και για επαφές που εμπιστεύεστε. Ενεργοποιήστε το για να μη φορτώνεται ποτέ καμία. Οι ιχνηλάτες αποκλείονται πάντα.</translation>
     </message>
     <message>
-        <source>New mail</source>
-        <translation>Νέα αλληλογραφία</translation>
+        <source>Sync mail</source>
+        <translation>Συγχρονισμός αλληλογραφίας</translation>
     </message>
     <message>
         <source>Minutes between checks (0: only when I ask)</source>
         <translation>Λεπτά μεταξύ ελέγχων (0: μόνο όταν το ζητώ)</translation>
     </message>
     <message>
-        <source>Labels</source>
-        <translation>Ετικέτες</translation>
+        <source>AI LLM (experimental)</source>
+        <translation>AI LLM (πειραματικό)</translation>
     </message>
     <message>
         <source>Label mails with</source>
@@ -1849,8 +1870,8 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>Χρήση γλωσσικού μοντέλου;</translation>
     </message>
     <message>
-        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Ένα γλωσσικό μοντέλο μπορεί να διαβάσει αυτό το μήνυμα και να γράψει ένα πρώτο κείμενο για εσάς. Ελέγξτε το πριν το στείλετε: μπορεί να είναι λανθασμένο ή επινοημένο.</translation>
+        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up. It is an experimental feature.</source>
+        <translation>Ένα γλωσσικό μοντέλο μπορεί να διαβάσει αυτό το μήνυμα και να γράψει ένα πρώτο κείμενο για εσάς. Ελέγξτε το πριν το στείλετε: μπορεί να είναι λανθασμένο ή επινοημένο. Είναι μια πειραματική λειτουργία.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1869,12 +1890,12 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>Γλωσσικό μοντέλο</translation>
     </message>
     <message>
-        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>Το μήνυμα παραμένει σε αυτόν τον υπολογιστή. Η σύνταξη μπορεί να διαρκέσει ένα λεπτό ή περισσότερο. Το Gemma 4 E4B γράφει πολύ καλύτερα από τα άλλα μοντέλα.</translation>
+        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
+        <translation>Το μήνυμα παραμένει σε αυτόν τον υπολογιστή. Η σύνταξη μπορεί να διαρκέσει ένα λεπτό ή περισσότερο. Το Gemma 4 E4B γράφει καλύτερα από τα περισσότερα άλλα μοντέλα.</translation>
     </message>
     <message>
-        <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Με το «Ναι», το όνομα του αποστολέα, το θέμα και έως 4000 χαρακτήρες αυτού του μηνύματος στέλνονται στην %1, που μπορεί να τα διαβάσει και ίσως τα κρατήσει για κάποιο διάστημα. Πληρώνετε γι&apos; αυτό με τον δικό σας λογαριασμό εκεί. Διευθύνσεις και συνημμένα δεν στέλνονται.</translation>
+        <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
+        <translation>Με το «Χρήση AI», το όνομα του αποστολέα, το θέμα, έως 4000 χαρακτήρες αυτού του μηνύματος και οι οδηγίες σας στέλνονται στην %1, που μπορεί να τα διαβάσει και ίσως τα κρατήσει για κάποιο διάστημα. Πληρώνετε γι&apos; αυτό με τον δικό σας λογαριασμό εκεί. Διευθύνσεις και συνημμένα δεν στέλνονται.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1897,12 +1918,36 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>Άκυρο</translation>
     </message>
     <message>
-        <source>Yes</source>
-        <translation>Ναι</translation>
+        <source>Use AI</source>
+        <translation>Χρήση AI</translation>
     </message>
     <message>
-        <source>No</source>
-        <translation>Όχι</translation>
+        <source>Skip</source>
+        <translation>Παράλειψη</translation>
+    </message>
+    <message>
+        <source>Short instructions, separated by commas (optional)</source>
+        <translation>Σύντομες οδηγίες, χωρισμένες με κόμμα (προαιρετικά)</translation>
+    </message>
+    <message>
+        <source>For example: accept, ask about the time</source>
+        <translation>Για παράδειγμα: αποδοχή, ρώτησε για την ώρα</translation>
+    </message>
+    <message>
+        <source>Message size</source>
+        <translation>Μέγεθος μηνύματος</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Μικρό</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Μεσαίο</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Μεγάλο</translation>
     </message>
 </context>
 </TS>

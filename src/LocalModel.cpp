@@ -25,6 +25,8 @@ static const int BATCH_TOKENS = 512;
 static const size_t GPU_SPARE = 400 * 1000 * 1000;
 // Longest text the model writes, in tokens
 static const int DRAFT_TOKENS = 700;
+// The same for a large message
+static const int LARGE_DRAFT_TOKENS = 1400;
 // How the next token of a text is chosen: among the best ones, with little chance and without endless repetition
 static const int DRAFT_TOP_K = 40;
 static const float DRAFT_TOP_P = 0.9f;
@@ -382,6 +384,7 @@ bool LocalModel::write(const DraftInput &input, QString &text, const std::functi
     }
 
     m_stop = stop;
+    const int limit = input.size == DraftInput::Large ? LARGE_DRAFT_TOKENS : DRAFT_TOKENS;
     const llama_vocab *vocab_ptr = llama_model_get_vocab(m_model_ptr);
     const Marks &marks = MARKS[m_format];
     std::vector<int32_t> tokens = tokenize(vocab_ptr, marks.system_ptr, true, true);
@@ -396,7 +399,7 @@ bool LocalModel::write(const DraftInput &input, QString &text, const std::functi
     SecureMemory::wipe(mail);
     // Unusual characters can need several tokens each; the text needs room too
     const std::vector<int32_t> tail = tokenize(vocab_ptr, marks.model_ptr, true);
-    tokens.resize(std::min(tokens.size(), static_cast<size_t>(CONTEXT_TOKENS - DRAFT_TOKENS) - tail.size()));
+    tokens.resize(std::min(tokens.size(), static_cast<size_t>(CONTEXT_TOKENS - limit) - tail.size()));
     append(tail);
 
     llama_sampler *sampler_ptr = llama_sampler_chain_init(llama_sampler_chain_default_params());
@@ -413,7 +416,7 @@ bool LocalModel::write(const DraftInput &input, QString &text, const std::functi
     // Characters can be split over tokens, so bytes are collected
     QByteArray bytes;
 
-    for (int i = 0; ok && !complete && i < DRAFT_TOKENS; ++i)
+    for (int i = 0; ok && !complete && i < limit; ++i)
     {
         const int32_t token = llama_sampler_sample(sampler_ptr, m_context_ptr, -1);
         complete = llama_vocab_is_eog(vocab_ptr, token);

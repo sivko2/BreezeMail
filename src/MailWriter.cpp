@@ -61,6 +61,11 @@ QList<int> MailWriter::engines() const
     return result;
 }
 
+int MailWriter::maxWishes() const
+{
+    return DraftPrompt::MAX_WISHES;
+}
+
 void MailWriter::write(const QString &token, const QVariantMap &values)
 {
     cancel(token);
@@ -77,11 +82,13 @@ void MailWriter::write(const QString &token, const QVariantMap &values)
     DraftInput input;
     input.kind = static_cast<DraftInput::Kind>(qBound(0, values.value(QStringLiteral("kind")).toInt(), int(DraftInput::Forward)));
     input.style = static_cast<DraftInput::Style>(qBound(0, values.value(QStringLiteral("style")).toInt(), int(DraftInput::Formal)));
+    input.size = static_cast<DraftInput::Size>(qBound(0, values.value(QStringLiteral("size")).toInt(), int(DraftInput::Large)));
     input.own = values.value(QStringLiteral("own")).toBool();
     input.isSigned = values.value(QStringLiteral("signed")).toBool();
     input.fromName = values.value(QStringLiteral("name")).toString();
     input.subject = values.value(QStringLiteral("subject")).toString();
     input.text = values.value(QStringLiteral("text")).toString();
+    input.wishes = values.value(QStringLiteral("wishes")).toString();
 
     const Stop stop = std::make_shared<std::atomic_bool>(false);
     m_jobs.insert(token, stop);

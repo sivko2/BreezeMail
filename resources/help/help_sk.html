@@ -52,7 +52,7 @@
   <dl>
     <dt>Príjemcovia</dt><dd>Adresy oddeľujte čiarkami. Počas písania sa ponúkajú kontakty; stlačením klávesu Enter jeden vyberiete.</dd>
     <dt>Preposlať originál</dt><dd>Tlačidlo vedľa <b>Preposlať</b> (obálka so štvorcom) začne správu s rovnakým predmetom, textom a prílohami, ale bez „Fwd:“ a bez pôvodného odosielateľa, dátumu a príjemcov, ako vašu novú správu.</dd>
-    <dt>Prvý text od jazykového modelu</dt><dd>Keď je v nastaveniach pripravený jazykový model (pri štítkoch), BreezeMail sa pri odpovedi, odpovedi všetkým a preposlaní opýta, či má napísať prvý text: pre rodinu, priateľa, kolegu, známeho alebo formálny. Typ kontaktu je už predvolený. S modelom v tomto počítači správa zostáva tu; Claude a ChatGPT dostanú meno odosielateľa, predmet a najviac 4000 znakov. Text skontrolujte, pretože môže byť chybný alebo vymyslený; nič sa neodošle, kým nestlačíte <b>Odoslať</b>. Gemma 4 E4B píše oveľa lepšie ako Qwen 3.5 2B.</dd>
+    <dt>Prvý text od jazykového modelu</dt><dd>Keď je v nastaveniach pripravený jazykový model (AI LLM), BreezeMail sa pri odpovedi, odpovedi všetkým a preposlaní opýta, či má napísať prvý text: pre rodinu, priateľa, kolegu, známeho alebo formálny. Typ kontaktu je už predvolený. Môžete pridať krátke pokyny oddelené čiarkami; Claude a ChatGPT ich dostanú tiež. Správa môže byť krátka, stredná alebo dlhá; text je v jazyku pôvodnej správy. Ide o experimentálnu funkciu. S modelom v tomto počítači správa zostáva tu; Claude a ChatGPT dostanú meno odosielateľa, predmet a najviac 4000 znakov. Text skontrolujte, pretože môže byť chybný alebo vymyslený; nič sa neodošle, kým nestlačíte <b>Odoslať</b>. Gemma 4 E4B píše oveľa lepšie ako Qwen 3.5 2B.</dd>
     <dt>Skrytá</dt><dd>Títo príjemcovia správu dostanú, ale nikto iný ich nevidí.</dd>
     <dt>Prílohy</dt><dd>Stlačte <b>Priložiť</b> alebo presuňte súbory do okna (každý najviac 50 MB; mnohí poskytovatelia dovoľujú menej).</dd>
     <dt>Skenovať</dt><dd>Ak má počítač skener, <b>Skenovať</b> vedľa <b>Priložiť</b> naskenuje jednu alebo viac strán (A4) a priloží ich ako jeden dokument PDF. BreezeMail drží strany len v pamäti; softvér vášho skenera môže fungovať inak.</dd>
@@ -83,7 +83,7 @@
     <dt>Prílohy, ktoré otvoríte</dt><dd>Dočasná kópia len na čítanie v %LOCALAPPDATA%\BreezeMail\opened. Odstráni sa pri ukončení BreezeMailu alebo keď všetko spálite, prípadne pri ďalšom spustení, ak ju iný program ešte používa. Ten program si môže zapamätať názov súboru alebo si ponechať vlastnú kópiu.</dd>
   </dl>
 </div>
-<p>Všetko okrem jazykových modelov a uložených alebo otvorených príloh je v registri pod <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. Odinštalovanie BreezeMailu tieto údaje aj jazykové modely odstráni; inštalácia novšej verzie ich zachová.</p>
+<p>Všetko okrem jazykových modelov a uložených alebo otvorených príloh je v registri pod <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. Odinštalovanie BreezeMailu tieto údaje odstráni a opýta sa, či vymazať aj jazykové modely; inštalácia novšej verzie zachová všetko.</p>
 <div class="callout note">Samotný systém Windows môže zapísať pamäť do stránkovacieho alebo hibernačného súboru. Chráňte ich zapnutím BitLocker.</div>
 
 <h2>Nastavenia</h2>
@@ -96,7 +96,7 @@
     <dt>Prekladač DNS cez HTTPS</dt><dd>Vyhľadáva názvy serverov pre priamu trasu, aby ich vaša sieť nevidela.</dd>
     <dt>Prísne len TLS 1.3</dt><dd>Odmieta servery, ktoré poznajú len TLS 1.2.</dd>
     <dt>Blokovať všetky vzdialené obrázky</dt><dd>Nikdy nenačíta vzdialené obrázky, ani pri dôveryhodných kontaktoch.</dd>
-    <dt>Nová pošta</dt><dd>Minúty medzi dvoma kontrolami; 0 vypne automatickú kontrolu. Oznámenia uvádzajú len účet, nikdy odosielateľa ani predmet.</dd>
+    <dt>Synchronizácia pošty</dt><dd>Minúty medzi dvoma kontrolami; 0 vypne automatickú kontrolu. Oznámenia uvádzajú len účet, nikdy odosielateľa ani predmet.</dd>
     <dt>Označovať správy pomocou</dt><dd>Predvolene vypnuté. <b>Model v tomto počítači</b> ponechá vaše správy tu (pozrite nižšie). <b>Claude</b> a <b>ChatGPT</b> vyžadujú kľúč API, ktorý vytvoríte na platform.claude.com alebo platform.openai.com a tam ho aj platíte; nie je to to isté ako predplatné ich aplikácií. Menšie modely stoja menej: vyberte si stlačením <b>Načítať modely</b>. <b>Vstavaný malý model</b> nepotrebuje sťahovanie ani kľúč: vaše správy zostávajú tu a štítok sa objaví za okamih. Keď ukážete na štítok, uvidíte, ako veľmi si je model istý. Texty písať nevie.</dd>
   </dl>
 </div>
@@ -112,6 +112,7 @@
 <div class="defs">
   <dl>
     <dt>Qwen 3.5 2B</dt><dd>Menší a rýchlejší: 2,0 GB na stiahnutie, 2,3 GB voľnej pamäte, jedna až asi desať sekúnd na správu.</dd>
+    <dt>Qwen 3.5 2B Q4</dt><dd>Qwen 3.5 2B, ale viac komprimovaný. Najmenší a najrýchlejší, správne určuje približne rovnako často: 1,3 GB na stiahnutie, 2,0 GB voľnej pamäte, jedna až asi desať sekúnd na správu.</dd>
     <dt>Gemma 4 E4B</dt><dd>Častejšie správny, ale pomalší: 5,2 GB na stiahnutie, 5,6 GB voľnej pamäte, dve až asi dvadsať sekúnd na správu.</dd>
     <dt>Ministral 3 3B</dt><dd>Správny častejšie ako Qwen, ale pomalší: 3,7 GB na stiahnutie, 4,3 GB voľnej pamäte, tri až asi tridsať sekúnd na správu.</dd>
     <dt>EuroLLM 1.7B</dt><dd>Rýchly, ale jeho štítky sú väčšinou nesprávne a texty slabé: 1,8 GB na stiahnutie, 2,1 GB voľnej pamäte, jedna až asi desať sekúnd na správu.</dd>
@@ -119,6 +120,17 @@
     <dt>Vymazať</dt><dd>Odstráni zvolený model z tohto počítača.</dd>
   </dl>
 </div>
+<p>Tieto modely sú pre počítače bez grafickej karty alebo s menej ako 6 GB grafickej pamäte. Ak má vaša grafická karta viac, BreezeMail to zistí sám a namiesto nich ponúkne tieto verzie (s veľkosťou sťahovania):</p>
+<table width="100%" cellpadding="4">
+  <tr><td><b>Grafická pamäť</b></td><td><b>6&nbsp;GB</b></td><td><b>8&nbsp;GB</b></td><td><b>12&nbsp;GB</b></td><td><b>16&nbsp;GB</b></td></tr>
+  <tr><td>Qwen 3.5</td><td>4B (3,5&nbsp;GB)</td><td>9B (5,7&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td></tr>
+  <tr><td>Qwen 3.5 2B Q4</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td></tr>
+  <tr><td>Gemma 4</td><td>E4B (5,2&nbsp;GB)</td><td>E4B (4,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td></tr>
+  <tr><td>Ministral 3</td><td>3B (3,7&nbsp;GB)</td><td>8B (5,2&nbsp;GB)</td><td>8B (9,0&nbsp;GB)</td><td>14B (14,4&nbsp;GB)</td></tr>
+  <tr><td>EuroLLM</td><td>1.7B (1,8&nbsp;GB)</td><td>9B (5,6&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td></tr>
+  <tr><td>Granite 4.2</td><td>3B (3,9&nbsp;GB)</td><td>3B (3,9&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td></tr>
+</table>
+<p>Tieto verzie potrebujú asi o 1 GB viac voľnej pamäte, ako je veľkosť sťahovania, a zvyčajne majú pravdu častejšie. Ak bol váš model stiahnutý v inej verzii, napríklad pred aktualizáciou BreezeMailu alebo s inou grafickou kartou, stlačte znova <b>Stiahnuť</b>: až potom bude opäť fungovať a starý súbor sa odstráni.</p>
 <div class="callout note">Model pochádza z Hugging Face, ktorý vidí vašu internetovú adresu a sťahovaný model, ale nič o vašich správach. S grafickou kartou (Vulkan), ktorá má dosť voľnej pamäte, beží model na nej a stačí mu zlomok týchto časov; inak beží na procesore. Procesor musí poznať AVX2, ako väčšina procesorov od roku 2015.</div>
 
 <h2>Štítky od Claude alebo ChatGPT</h2>
@@ -131,7 +143,7 @@
     <dt>Ctrl+R, Ctrl+Shift+R</dt><dd>Odpovedať, odpovedať všetkým</dd>
     <dt>Ctrl+L, Ctrl+Shift+L</dt><dd>Preposlať, preposlať originál</dd>
     <dt>Ctrl+Enter</dt><dd>Odoslať</dd>
-    <dt>Ctrl+A</dt><dd>Vyberie všetky správy v zozname. Ak chcete zahrnúť aj staršie, stlačte najprv <b>Zobraziť staršie správy</b>. Ctrl alebo Shift s kliknutím vyberie len niektoré.</dd>
+    <dt>Ctrl+A</dt><dd>Vyberie všetky správy v zozname. Ak chcete zahrnúť aj staršie, stlačte najprv <b>Zobraziť staršie správy</b>. Ctrl alebo Shift s kliknutím vyberie len niektoré. Kliknutím pravým tlačidlom ich otvoríte na kartách (najviac 20), označíte ako prečítané či neprečítané, označíte vlajočkou alebo vymažete.</dd>
     <dt>Del</dt><dd>Presunie správu alebo vybrané správy do koša; v koši ich vymaže natrvalo</dd>
     <dt>Ctrl+Shift+G</dt><dd>Pridá správe alebo vybraným správam príznak, alebo ho odstráni</dd>
     <dt>F5</dt><dd>Skontrolovať novú poštu</dd>

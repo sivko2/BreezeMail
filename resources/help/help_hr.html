@@ -52,7 +52,7 @@
   <dl>
     <dt>Primatelji</dt><dd>Adrese odvojite zarezima. Kontakti se predlažu dok pišete; pritisnite Enter da odaberete jedan.</dd>
     <dt>Proslijedi izvornik</dt><dd>Gumb pokraj <b>Proslijedi</b> (omotnica s kvadratom) započinje poruku s istim predmetom, tekstom i privicima, ali bez „Fwd:” i bez izvornog pošiljatelja, datuma i primatelja, kao novu vašu poruku.</dd>
-    <dt>Prvi tekst jezičnog modela</dt><dd>Kada je u postavkama postavljen jezični model (kod oznaka), BreezeMail pri odgovoru, odgovoru svima i prosljeđivanju pita treba li on napisati prvi tekst: za obitelj, prijatelja, kolegu, poznanika ili službeni. Vrsta kontakta već je odabrana. S modelom na ovom računalu poruka ostaje ovdje; Claude i ChatGPT dobivaju ime pošiljatelja, predmet i do 4000 znakova. Provjerite tekst jer može biti pogrešan ili izmišljen; ništa se ne šalje dok ne pritisnete <b>Pošalji</b>. Gemma 4 E4B piše mnogo bolje od modela Qwen 3.5 2B.</dd>
+    <dt>Prvi tekst jezičnog modela</dt><dd>Kada je u postavkama postavljen jezični model (AI LLM), BreezeMail pri odgovoru, odgovoru svima i prosljeđivanju pita treba li on napisati prvi tekst: za obitelj, prijatelja, kolegu, poznanika ili službeni. Vrsta kontakta već je odabrana. Možete dodati kratke upute, odvojene zarezima; dobivaju ih i Claude i ChatGPT. Poruka može biti mala, srednja ili velika; tekst je na jeziku izvorne poruke. To je eksperimentalna značajka. S modelom na ovom računalu poruka ostaje ovdje; Claude i ChatGPT dobivaju ime pošiljatelja, predmet i do 4000 znakova. Provjerite tekst jer može biti pogrešan ili izmišljen; ništa se ne šalje dok ne pritisnete <b>Pošalji</b>. Gemma 4 E4B piše mnogo bolje od modela Qwen 3.5 2B.</dd>
     <dt>Skrivena kopija</dt><dd>Ovi primatelji dobivaju poruku, ali ih nitko drugi ne vidi.</dd>
     <dt>Privici</dt><dd>Pritisnite <b>Priloži</b> ili ispustite datoteke na prozor (do 50 MB svaka; mnogi davatelji dopuštaju manje).</dd>
     <dt>Skeniraj</dt><dd>Ako računalo ima skener, <b>Skeniraj</b> pokraj <b>Priloži</b> skenira jednu ili više stranica (A4) i prilaže ih kao jedan PDF dokument. BreezeMail drži stranice samo u memoriji; softver vašeg skenera može raditi drukčije.</dd>
@@ -83,7 +83,7 @@
     <dt>Privici koje otvorite</dt><dd>Privremena kopija samo za čitanje u %LOCALAPPDATA%\BreezeMail\opened. Briše se pri izlasku iz BreezeMaila ili kada sve spalite, ili pri sljedećem pokretanju ako je drugi program još upotrebljava. Taj program može zapamtiti naziv datoteke ili zadržati vlastitu kopiju.</dd>
   </dl>
 </div>
-<p>Sve osim jezičnih modela i spremljenih ili otvorenih privitaka nalazi se u registru pod <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. Deinstalacija BreezeMaila uklanja to i jezične modele; instalacija novije verzije ih zadržava.</p>
+<p>Sve osim jezičnih modela i spremljenih ili otvorenih privitaka nalazi se u registru pod <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. Deinstalacija BreezeMaila uklanja te podatke i pita treba li izbrisati i jezične modele; instalacija novije verzije zadržava sve.</p>
 <div class="callout note">Sâm Windows može zapisati memoriju u datoteku za straničenje ili hibernaciju. Uključite BitLocker da ih zaštitite.</div>
 
 <h2>Postavke</h2>
@@ -96,7 +96,7 @@
     <dt>Razrješivač za DNS preko HTTPS-a</dt><dd>Traži imena poslužitelja za izravnu rutu, tako da ih vaša mreža ne vidi.</dd>
     <dt>Strogo samo TLS 1.3</dt><dd>Odbija poslužitelje koji znaju samo TLS 1.2.</dd>
     <dt>Blokiraj sve udaljene slike</dt><dd>Nikad ne učitava udaljene slike, ni za pouzdane kontakte.</dd>
-    <dt>Nova pošta</dt><dd>Minute između dviju provjera; 0 isključuje automatsku provjeru. Obavijesti navode samo račun, nikad pošiljatelja ni predmet.</dd>
+    <dt>Sinkronizacija pošte</dt><dd>Minute između dviju provjera; 0 isključuje automatsku provjeru. Obavijesti navode samo račun, nikad pošiljatelja ni predmet.</dd>
     <dt>Označi poruke pomoću</dt><dd>Zadano isključeno. <b>Model na ovom računalu</b> zadržava vaše poruke ovdje (vidi dolje). <b>Claude</b> i <b>ChatGPT</b> trebaju API ključ, koji izrađujete na platform.claude.com ili platform.openai.com i ondje plaćate; to nije isto što i pretplata na njihove aplikacije. Manji modeli su jeftiniji: pritisnite <b>Učitaj modele</b> da odaberete neki. <b>Ugrađeni mali model</b> ne treba ni preuzimanje ni ključ: vaše poruke ostaju ovdje, a oznaka se pojavi u trenutku. Pokažite na oznaku da vidite koliko je model siguran. Tekstove ne može pisati.</dd>
   </dl>
 </div>
@@ -112,6 +112,7 @@
 <div class="defs">
   <dl>
     <dt>Qwen 3.5 2B</dt><dd>Manji i brži: 2,0 GB za preuzimanje, 2,3 GB slobodne memorije, od jedne do otprilike deset sekundi po poruci.</dd>
+    <dt>Qwen 3.5 2B Q4</dt><dd>Qwen 3.5 2B, ali jače komprimiran. Najmanji i najbrži, a u pravu je otprilike jednako često: 1,3 GB za preuzimanje, 2,0 GB slobodne memorije, od jedne do otprilike deset sekundi po poruci.</dd>
     <dt>Gemma 4 E4B</dt><dd>Češće točan, ali sporiji: 5,2 GB za preuzimanje, 5,6 GB slobodne memorije, od dvije do otprilike dvadeset sekundi po poruci.</dd>
     <dt>Ministral 3 3B</dt><dd>Češće točan od Qwena, ali sporiji: 3,7 GB za preuzimanje, 4,3 GB slobodne memorije, od tri do otprilike trideset sekundi po poruci.</dd>
     <dt>EuroLLM 1.7B</dt><dd>Brz, ali su mu oznake uglavnom pogrešne, a tekstovi slabi: 1,8 GB za preuzimanje, 2,1 GB slobodne memorije, od jedne do otprilike deset sekundi po poruci.</dd>
@@ -119,6 +120,17 @@
     <dt>Izbriši</dt><dd>Uklanja odabrani model s ovog računala.</dd>
   </dl>
 </div>
+<p>Ovi su modeli za računala bez grafičke kartice ili s manje od 6 GB grafičke memorije. Ako vaša grafička kartica ima više, BreezeMail to sam prepoznaje i umjesto njih nudi ove verzije (s veličinom preuzimanja):</p>
+<table width="100%" cellpadding="4">
+  <tr><td><b>Grafička memorija</b></td><td><b>6&nbsp;GB</b></td><td><b>8&nbsp;GB</b></td><td><b>12&nbsp;GB</b></td><td><b>16&nbsp;GB</b></td></tr>
+  <tr><td>Qwen 3.5</td><td>4B (3,5&nbsp;GB)</td><td>9B (5,7&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td></tr>
+  <tr><td>Qwen 3.5 2B Q4</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td></tr>
+  <tr><td>Gemma 4</td><td>E4B (5,2&nbsp;GB)</td><td>E4B (4,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td></tr>
+  <tr><td>Ministral 3</td><td>3B (3,7&nbsp;GB)</td><td>8B (5,2&nbsp;GB)</td><td>8B (9,0&nbsp;GB)</td><td>14B (14,4&nbsp;GB)</td></tr>
+  <tr><td>EuroLLM</td><td>1.7B (1,8&nbsp;GB)</td><td>9B (5,6&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td></tr>
+  <tr><td>Granite 4.2</td><td>3B (3,9&nbsp;GB)</td><td>3B (3,9&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td></tr>
+</table>
+<p>Ove verzije trebaju oko 1 GB više slobodne memorije od veličine preuzimanja i obično su češće u pravu. Ako je vaš model preuzet u drugoj verziji, na primjer prije ažuriranja BreezeMaila ili s drugom grafičkom karticom, ponovno pritisnite <b>Preuzmi</b>: tek tada će opet raditi, a stara će se datoteka izbrisati.</p>
 <div class="callout note">Model dolazi s Hugging Face, koji vidi vašu internetsku adresu i koji model preuzimate, ali ništa o vašim porukama. Uz grafičku karticu (Vulkan) s dovoljno slobodne memorije model radi na njoj i treba mu samo djelić tih vremena; inače radi na procesoru. Procesor mora poznavati AVX2, kao većina procesora od 2015.</div>
 
 <h2>Oznake pomoću Claudea ili ChatGPT-a</h2>
@@ -131,7 +143,7 @@
     <dt>Ctrl+R, Ctrl+Shift+R</dt><dd>Odgovori, odgovori svima</dd>
     <dt>Ctrl+L, Ctrl+Shift+L</dt><dd>Proslijedi, proslijedi izvornik</dd>
     <dt>Ctrl+Enter</dt><dd>Pošalji</dd>
-    <dt>Ctrl+A</dt><dd>Odabire sve poruke na popisu. Najprije pritisnite <b>Prikaži starije poruke</b> da uključite i njih. Ctrl ili Shift i klik odabiru neke od njih.</dd>
+    <dt>Ctrl+A</dt><dd>Odabire sve poruke na popisu. Najprije pritisnite <b>Prikaži starije poruke</b> da uključite i njih. Ctrl ili Shift i klik odabiru neke od njih. Kliknite ih desnom tipkom da ih otvorite u karticama (najviše 20), označite kao pročitane ili nepročitane, označite zastavicom ili izbrišete.</dd>
     <dt>Del</dt><dd>Premješta poruku ili odabrane poruke u smeće; u smeću ih trajno briše</dd>
     <dt>Ctrl+Shift+G</dt><dd>Stavlja zastavicu na poruku ili odabrane poruke ili je uklanja</dd>
     <dt>F5</dt><dd>Provjeri novu poštu</dd>

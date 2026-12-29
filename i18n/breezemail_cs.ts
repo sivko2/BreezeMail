@@ -981,6 +981,30 @@ Zkontrolujte, že je IMAP zapnutý v Outlook.com &gt; Nastavení &gt; Pošta &gt
         <translation>Označit jako přečtené</translation>
     </message>
     <message numerus="yes">
+        <source>Open %n mail(s) in tabs</source>
+        <translation>
+            <numerusform>Otevřít %n zprávu na kartě</numerusform>
+            <numerusform>Otevřít %n zprávy na kartách</numerusform>
+            <numerusform>Otevřít %n zpráv na kartách</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as unread</source>
+        <translation>
+            <numerusform>Označit %n zprávu jako nepřečtenou</numerusform>
+            <numerusform>Označit %n zprávy jako nepřečtené</numerusform>
+            <numerusform>Označit %n zpráv jako nepřečtené</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Mark %n mail(s) as read</source>
+        <translation>
+            <numerusform>Označit %n zprávu jako přečtenou</numerusform>
+            <numerusform>Označit %n zprávy jako přečtené</numerusform>
+            <numerusform>Označit %n zpráv jako přečtené</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Flag %n mail(s)</source>
         <translation>
             <numerusform>Označit %n zprávu příznakem</numerusform>
@@ -1619,16 +1643,16 @@ Zkontrolujte, že je IMAP zapnutý v Outlook.com &gt; Nastavení &gt; Pošta &gt
         <translation>Ve výchozím stavu vypnuto: vzdálené obrázky se načtou po stisknutí „Načíst jednou“ a u kontaktů, kterým důvěřujete. Zapněte, aby se nikdy žádné nenačetly. Sledovací prvky jsou blokovány vždy.</translation>
     </message>
     <message>
-        <source>New mail</source>
-        <translation>Nová pošta</translation>
+        <source>Sync mail</source>
+        <translation>Synchronizace pošty</translation>
     </message>
     <message>
         <source>Minutes between checks (0: only when I ask)</source>
         <translation>Minuty mezi kontrolami (0: jen na požádání)</translation>
     </message>
     <message>
-        <source>Labels</source>
-        <translation>Štítky</translation>
+        <source>AI LLM (experimental)</source>
+        <translation>AI LLM (experimentální)</translation>
     </message>
     <message>
         <source>Label mails with</source>
@@ -1861,8 +1885,8 @@ Zkontrolujte, že je IMAP zapnutý v Outlook.com &gt; Nastavení &gt; Pošta &gt
         <translation>Použít jazykový model?</translation>
     </message>
     <message>
-        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Jazykový model může tuto zprávu přečíst a napsat za vás první text. Před odesláním jej zkontrolujte: může být chybný nebo vymyšlený.</translation>
+        <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up. It is an experimental feature.</source>
+        <translation>Jazykový model může tuto zprávu přečíst a napsat za vás první text. Před odesláním jej zkontrolujte: může být chybný nebo vymyšlený. Jde o experimentální funkci.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1881,12 +1905,12 @@ Zkontrolujte, že je IMAP zapnutý v Outlook.com &gt; Nastavení &gt; Pošta &gt
         <translation>Jazykový model</translation>
     </message>
     <message>
-        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>Zpráva zůstane v tomto počítači. Psaní může trvat minutu i déle. Gemma 4 E4B píše mnohem lépe než ostatní modely.</translation>
+        <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
+        <translation>Zpráva zůstane v tomto počítači. Psaní může trvat minutu i déle. Gemma 4 E4B píše lépe než většina ostatních modelů.</translation>
     </message>
     <message>
-        <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Volbou „Ano“ se jméno odesílatele, předmět a až 4000 znaků této zprávy odešlou společnosti %1, která je může číst a po určitou dobu uchovávat. Platíte za to svým vlastním účtem u ní. Adresy a přílohy se neodesílají.</translation>
+        <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
+        <translation>Volbou „Použít AI“ se jméno odesílatele, předmět, až 4000 znaků této zprávy a vaše pokyny odešlou společnosti %1, která je může číst a po určitou dobu uchovávat. Platíte za to svým vlastním účtem u ní. Adresy a přílohy se neodesílají.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1909,12 +1933,36 @@ Zkontrolujte, že je IMAP zapnutý v Outlook.com &gt; Nastavení &gt; Pošta &gt
         <translation>Zrušit</translation>
     </message>
     <message>
-        <source>Yes</source>
-        <translation>Ano</translation>
+        <source>Use AI</source>
+        <translation>Použít AI</translation>
     </message>
     <message>
-        <source>No</source>
-        <translation>Ne</translation>
+        <source>Skip</source>
+        <translation>Přeskočit</translation>
+    </message>
+    <message>
+        <source>Short instructions, separated by commas (optional)</source>
+        <translation>Krátké pokyny oddělené čárkami (nepovinné)</translation>
+    </message>
+    <message>
+        <source>For example: accept, ask about the time</source>
+        <translation>Například: přijmout, zeptat se na čas</translation>
+    </message>
+    <message>
+        <source>Message size</source>
+        <translation>Délka zprávy</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Krátká</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Střední</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Dlouhá</translation>
     </message>
 </context>
 </TS>

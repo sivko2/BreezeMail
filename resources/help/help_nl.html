@@ -52,7 +52,7 @@
   <dl>
     <dt>Ontvangers</dt><dd>Scheid adressen met komma's. Tijdens het typen worden contacten voorgesteld; druk op Enter om er een te kiezen.</dd>
     <dt>Origineel doorsturen</dt><dd>De knop naast <b>Doorsturen</b> (envelop met een vierkant) begint een e-mail met hetzelfde onderwerp, dezelfde tekst en bijlagen, maar zonder "Fwd:" en zonder de oorspronkelijke afzender, datum en ontvangers, als een nieuwe e-mail van jou.</dd>
-    <dt>Eerste tekst van een taalmodel</dt><dd>Als er in de instellingen een taalmodel is ingesteld (bij de labels), vraagt BreezeMail bij beantwoorden, allen beantwoorden en doorsturen of het een eerste tekst moet schrijven: voor familie, een vriend, een collega, een kennis of formeel. Het type van het contact is al gekozen. Met een model op deze computer blijft de mail hier; Claude en ChatGPT krijgen de naam van de afzender, het onderwerp en maximaal 4000 tekens. Controleer de tekst, want die kan fout of verzonnen zijn; er wordt niets verstuurd voordat je op <b>Verzenden</b> drukt. Gemma 4 E4B schrijft veel beter dan Qwen 3.5 2B.</dd>
+    <dt>Eerste tekst van een taalmodel</dt><dd>Als er in de instellingen een taalmodel is ingesteld (AI LLM), vraagt BreezeMail bij beantwoorden, allen beantwoorden en doorsturen of het een eerste tekst moet schrijven: voor familie, een vriend, een collega, een kennis of formeel. Het type van het contact is al gekozen. Je kunt korte instructies toevoegen, gescheiden door komma's; Claude en ChatGPT krijgen die ook. Het bericht kan klein, middelgroot of groot zijn; de tekst is in de taal van de oorspronkelijke mail. Dit is een experimentele functie. Met een model op deze computer blijft de mail hier; Claude en ChatGPT krijgen de naam van de afzender, het onderwerp en maximaal 4000 tekens. Controleer de tekst, want die kan fout of verzonnen zijn; er wordt niets verstuurd voordat je op <b>Verzenden</b> drukt. Gemma 4 E4B schrijft veel beter dan Qwen 3.5 2B.</dd>
     <dt>Bcc</dt><dd>Deze ontvangers krijgen de e-mail, maar niemand anders ziet hen.</dd>
     <dt>Bijlagen</dt><dd>Druk op <b>Bijvoegen</b> of sleep bestanden naar het venster (tot 50 MB per stuk; veel providers staan minder toe).</dd>
     <dt>Scannen</dt><dd>Als je computer een scanner heeft, scant <b>Scannen</b> naast <b>Bijvoegen</b> een of meer pagina's (A4) en voegt ze toe als één PDF-document. BreezeMail houdt de pagina's alleen in het geheugen; de software van je scanner kan anders werken.</dd>
@@ -83,7 +83,7 @@
     <dt>Bijlagen die je opent</dt><dd>Een tijdelijke alleen-lezen kopie in %LOCALAPPDATA%\BreezeMail\opened. Die wordt gewist wanneer BreezeMail wordt afgesloten of wanneer je alles verbrandt, of bij de volgende start als een ander programma hem nog gebruikt. Dat programma kan de bestandsnaam onthouden of een eigen kopie bewaren.</dd>
   </dl>
 </div>
-<p>Alles behalve taalmodellen en opgeslagen of geopende bijlagen staat in het register onder <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. BreezeMail verwijderen wist dit en de taalmodellen; een nieuwere versie installeren behoudt ze.</p>
+<p>Alles behalve taalmodellen en opgeslagen of geopende bijlagen staat in het register onder <span style="background:{{code}}">&nbsp;HKCU\Software\BreezeMail&nbsp;</span>. BreezeMail verwijderen wist deze gegevens en vraagt of ook de taalmodellen gewist moeten worden; een nieuwere versie installeren behoudt alles.</p>
 <div class="callout note">Windows zelf kan geheugen naar het wisselbestand of het slaapstandbestand schrijven. Zet BitLocker aan om die te beschermen.</div>
 
 <h2>Instellingen</h2>
@@ -96,7 +96,7 @@
     <dt>Resolver voor DNS via HTTPS</dt><dd>Zoekt servernamen op voor de directe route, zodat je netwerk ze niet ziet.</dd>
     <dt>Uitsluitend TLS 1.3</dt><dd>Weigert servers die alleen TLS 1.2 kennen.</dd>
     <dt>Alle externe afbeeldingen blokkeren</dt><dd>Laadt nooit externe afbeeldingen, ook niet voor vertrouwde contacten.</dd>
-    <dt>Nieuwe e-mail</dt><dd>Minuten tussen twee controles; 0 zet de automatische controle uit. Meldingen noemen alleen het account, nooit de afzender of het onderwerp.</dd>
+    <dt>E-mail synchroniseren</dt><dd>Minuten tussen twee controles; 0 zet de automatische controle uit. Meldingen noemen alleen het account, nooit de afzender of het onderwerp.</dd>
     <dt>E-mails labelen met</dt><dd>Standaard uit. <b>Een model op deze computer</b> houdt je e-mails hier (zie hieronder). <b>Claude</b> en <b>ChatGPT</b> vereisen een API-sleutel, die je maakt op platform.claude.com of platform.openai.com en waarvoor je daar betaalt; dat is niet hetzelfde als een abonnement op hun apps. Kleinere modellen kosten minder: druk op <b>Modellen laden</b> om er een te kiezen. <b>Ingebouwd klein model</b> heeft geen download en geen sleutel nodig: je e-mails blijven hier en een label verschijnt in een ogenblik. Wijs een label aan om te zien hoe zeker het model is. Teksten schrijven kan het niet.</dd>
   </dl>
 </div>
@@ -112,6 +112,7 @@
 <div class="defs">
   <dl>
     <dt>Qwen 3.5 2B</dt><dd>Kleiner en sneller: 2,0 GB downloaden, 2,3 GB vrij geheugen, een tot ongeveer tien seconden per e-mail.</dd>
+    <dt>Qwen 3.5 2B Q4</dt><dd>Qwen 3.5 2B, sterker gecomprimeerd. Het kleinst en snelst, en ongeveer even vaak juist: 1,3 GB downloaden, 2,0 GB vrij geheugen, een tot ongeveer tien seconden per e-mail.</dd>
     <dt>Gemma 4 E4B</dt><dd>Vaker juist, maar trager: 5,2 GB downloaden, 5,6 GB vrij geheugen, twee tot ongeveer twintig seconden per e-mail.</dd>
     <dt>Ministral 3 3B</dt><dd>Vaker juist dan Qwen, maar trager: 3,7 GB downloaden, 4,3 GB vrij geheugen, drie tot ongeveer dertig seconden per e-mail.</dd>
     <dt>EuroLLM 1.7B</dt><dd>Snel, maar de labels zijn meestal fout en de teksten zwak: 1,8 GB downloaden, 2,1 GB vrij geheugen, een tot ongeveer tien seconden per e-mail.</dd>
@@ -119,6 +120,17 @@
     <dt>Wissen</dt><dd>Verwijdert het gekozen model van deze computer.</dd>
   </dl>
 </div>
+<p>Deze modellen zijn voor computers zonder grafische kaart of met minder dan 6 GB grafisch geheugen. Heeft je grafische kaart meer, dan merkt BreezeMail dat zelf en biedt het in plaats daarvan deze versies aan (met de grootte van de download):</p>
+<table width="100%" cellpadding="4">
+  <tr><td><b>Grafisch geheugen</b></td><td><b>6&nbsp;GB</b></td><td><b>8&nbsp;GB</b></td><td><b>12&nbsp;GB</b></td><td><b>16&nbsp;GB</b></td></tr>
+  <tr><td>Qwen 3.5</td><td>4B (3,5&nbsp;GB)</td><td>9B (5,7&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td><td>9B (9,5&nbsp;GB)</td></tr>
+  <tr><td>Qwen 3.5 2B Q4</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td><td>2B (1,3&nbsp;GB)</td></tr>
+  <tr><td>Gemma 4</td><td>E4B (5,2&nbsp;GB)</td><td>E4B (4,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td><td>E4B (8,2&nbsp;GB)</td></tr>
+  <tr><td>Ministral 3</td><td>3B (3,7&nbsp;GB)</td><td>8B (5,2&nbsp;GB)</td><td>8B (9,0&nbsp;GB)</td><td>14B (14,4&nbsp;GB)</td></tr>
+  <tr><td>EuroLLM</td><td>1.7B (1,8&nbsp;GB)</td><td>9B (5,6&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td><td>9B (9,7&nbsp;GB)</td></tr>
+  <tr><td>Granite 4.2</td><td>3B (3,9&nbsp;GB)</td><td>3B (3,9&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td><td>8B (9,3&nbsp;GB)</td></tr>
+</table>
+<p>Deze versies hebben ongeveer 1 GB meer vrij geheugen nodig dan de grootte van de download en hebben meestal vaker gelijk. Is je model in een andere versie gedownload, bijvoorbeeld vóór een update van BreezeMail of met een andere grafische kaart, druk dan opnieuw op <b>Downloaden</b>: pas dan werkt het weer, en het oude bestand wordt verwijderd.</p>
 <div class="callout note">Het model komt van Hugging Face, dat je internetadres ziet en welk model je downloadt, maar niets over je e-mails. Met een grafische kaart (Vulkan) die genoeg vrij geheugen heeft, draait het model daarop en heeft het maar een fractie van deze tijden nodig; anders draait het op de processor. De processor moet AVX2 kennen, zoals de meeste processors sinds 2015.</div>
 
 <h2>Labels door Claude of ChatGPT</h2>
@@ -131,7 +143,7 @@
     <dt>Ctrl+R, Ctrl+Shift+R</dt><dd>Beantwoorden, allen beantwoorden</dd>
     <dt>Ctrl+L, Ctrl+Shift+L</dt><dd>Doorsturen, origineel doorsturen</dd>
     <dt>Ctrl+Enter</dt><dd>Verzenden</dd>
-    <dt>Ctrl+A</dt><dd>Alle e-mails in de lijst selecteren. Druk eerst op <b>Oudere e-mails tonen</b> om ook die mee te nemen. Met Ctrl of Shift en een klik selecteer je er enkele.</dd>
+    <dt>Ctrl+A</dt><dd>Alle e-mails in de lijst selecteren. Druk eerst op <b>Oudere e-mails tonen</b> om ook die mee te nemen. Met Ctrl of Shift en een klik selecteer je er enkele. Klik er met de rechtermuisknop op om ze in tabbladen te openen (maximaal 20), als gelezen of ongelezen te markeren, er een vlag aan te geven of ze te wissen.</dd>
     <dt>Del</dt><dd>De e-mail of de geselecteerde e-mails naar de prullenbak verplaatsen; in de prullenbak definitief wissen</dd>
     <dt>Ctrl+Shift+G</dt><dd>De e-mail of de geselecteerde e-mails een vlag geven, of de vlag verwijderen</dd>
     <dt>F5</dt><dd>Controleren op nieuwe e-mail</dd>
