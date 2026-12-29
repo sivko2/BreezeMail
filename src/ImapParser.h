@@ -66,4 +66,14 @@ namespace ImapParser
      * Returns: Readable name.
      */
     QString decodeMailbox(const QByteArray &name);
+
+    /*
+     * Encodes a mailbox name (modified UTF-7).
+     *
+     * Parameters:
+     * - name: Readable name.
+     *
+     * Returns: Name for the server.
+     */
+    QByteArray encodeMailbox(const QString &name);
 }

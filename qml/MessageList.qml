@@ -128,6 +128,14 @@ Rectangle {
         host.openMessageTabs(Mail.currentAccount, Mail.currentFolder, rows.map(function(row) { return Mail.messages.get(row) }))
     }
 
+    // Asks for a folder and moves the selected mails there, or one mail when there is no selection of several
+    function moveFrom(uid) {
+        var account = Mail.currentAccount
+        var folder = Mail.currentFolder
+        folderMenu.choose(account, folder, many ? function(path) { host.moveSelected(path) }
+                                                : function(path) { Mail.moveMessage(account, folder, uid, path) })
+    }
+
     // Ends the selection of several mails
     function dropSelection() {
         uids = []
@@ -290,6 +298,11 @@ Rectangle {
                 }
 
                 MenuItem {
+                    text: messageList.many ? qsTr("Move %n mail(s) to a folder", "", messageList.selectedCount) : qsTr("Move to a folder")
+                    onTriggered: messageList.moveFrom(row.uid)
+                }
+
+                MenuItem {
                     text: messageList.many ? qsTr("Delete %n mail(s)", "", messageList.selectedCount) : qsTr("Delete")
                     onTriggered: messageList.many ? messageList.host.deleteSelected()
                                                   : messageList.host.deleteMessage(Mail.currentAccount, Mail.currentFolder, row.uid)
@@ -407,6 +420,9 @@ Rectangle {
             }
         }
     }
+
+    // Outside of the lines, which can be renewed while it is open
+    FolderMenu { id: folderMenu }
 
     // First start and empty states
     ColumnLayout {

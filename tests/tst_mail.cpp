@@ -477,6 +477,15 @@ private slots:
         QCOMPARE(ImapParser::decodeMailbox("Ko&AWE-"), QStringLiteral("Koš"));
         QCOMPARE(ImapParser::decodeMailbox("A&-B"), QStringLiteral("A&B"));
         QCOMPARE(ImapParser::decodeMailbox("A&x"), QStringLiteral("A&x"));
+        QCOMPARE(ImapParser::encodeMailbox(QStringLiteral("Koš")), QByteArray("Ko&AWE-"));
+        QCOMPARE(ImapParser::encodeMailbox(QStringLiteral("A&B")), QByteArray("A&-B"));
+        // Example of RFC 3501
+        QCOMPARE(ImapParser::encodeMailbox(QStringLiteral("~peter/mail/台北/日本語")), QByteArray("~peter/mail/&U,BTFw-/&ZeVnLIqe-"));
+
+        for (const QString &name : { QStringLiteral("Računi 2026"), QStringLiteral("Ελλάδα & Ко"), QStringLiteral("📬 mail"), QStringLiteral("&&-é-&"), QString() })
+        {
+            QCOMPARE(ImapParser::decodeMailbox(ImapParser::encodeMailbox(name)), name);
+        }
     }
 };
 

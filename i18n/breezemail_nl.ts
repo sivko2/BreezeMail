@@ -507,6 +507,37 @@ Qt is een handelsmerk van The Qt Company Ltd.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Mapnaam wijzigen</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Nieuwe map</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>In de map %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Naam</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Naam wijzigen</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Maken</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuleren</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt is een handelsmerk van The Qt Company Ltd.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>De mappen kunnen niet worden gelezen: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Deze naam kan niet worden gebruikt. Hij mag geen %1 bevatten</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Er is al een map met deze naam.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt is een handelsmerk van The Qt Company Ltd.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>Het aanmelden is onderbroken.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Deze map bevat andere mappen. Wis die eerst.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -829,6 +872,21 @@ Controleer of IMAP aanstaat in Outlook.com &gt; Instellingen &gt; E-mail &gt; Do
     <message>
         <source>They cannot be brought back.</source>
         <translation>Ze kunnen niet worden teruggehaald.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>%n e-mail naar de map %1 verplaatst</numerusform>
+            <numerusform>%n e-mails naar de map %1 verplaatst</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Deze map wissen?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>De map %1 en alle e-mails erin worden definitief gewist. Ze kunnen niet worden teruggehaald.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1018,6 +1076,17 @@ Controleer of IMAP aanstaat in Outlook.com &gt; Instellingen &gt; E-mail &gt; Do
     <message>
         <source>Remove flag</source>
         <translation>Vlag verwijderen</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>%n e-mail naar een map verplaatsen</numerusform>
+            <numerusform>%n e-mails naar een map verplaatsen</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Verplaatsen naar een map</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1732,6 +1801,18 @@ Controleer of IMAP aanstaat in Outlook.com &gt; Instellingen &gt; E-mail &gt; Do
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Nieuwe map hierin...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Mapnaam wijzigen...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Map wissen...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Klik om je aan te melden</translation>
     </message>
@@ -1746,6 +1827,10 @@ Controleer of IMAP aanstaat in Outlook.com &gt; Instellingen &gt; E-mail &gt; Do
     <message>
         <source>Account</source>
         <translation>Account</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Nieuwe map...</translation>
     </message>
     <message>
         <source>Edit account...</source>

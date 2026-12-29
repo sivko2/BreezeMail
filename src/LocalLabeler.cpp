@@ -14,8 +14,8 @@ static const char *const STORE_PATH = "HKEY_CURRENT_USER\\Software\\BreezeMail\\
 // Stored only while a model starts on the graphics card
 static const char *const GPU_MARK = "GpuStarting";
 
-// Time without mails after which the memory of the model is freed, in milliseconds
-static const int IDLE_MS = 60000;
+// Time without labels and texts after which the memory of the model is freed, in milliseconds
+static const int IDLE_MS = 5 * 60000;
 // Smallest and largest number of processor threads
 static const int MIN_THREADS = 2;
 static const int MAX_THREADS = 8;

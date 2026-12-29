@@ -115,6 +115,14 @@ Rectangle {
             Layout.alignment: Qt.AlignHCenter
             onClicked: pane.host.deleteSelected()
         }
+
+        PushButton {
+            text: qsTr("Move to a folder")
+            Layout.alignment: Qt.AlignHCenter
+            onClicked: selectedMenu.choose(Mail.currentAccount, Mail.currentFolder, function(path) { pane.host.moveSelected(path) })
+
+            FolderMenu { id: selectedMenu }
+        }
     }
 
     BusyIndicator {
@@ -175,40 +183,9 @@ Rectangle {
             IconButton {
                 glyph: "\uE8DE"
                 hint: qsTr("Move to a folder")
-                onClicked: {
-                    folderMenu.targets = Mail.foldersOf(pane.account)
-                    folderMenu.popup()
-                }
+                onClicked: folderMenu.choose(pane.account, pane.folder, function(path) { Mail.moveMessage(pane.account, pane.folder, pane.uid, path) })
 
-                Menu {
-                    id: folderMenu
-
-                    property var targets: []
-
-                    // Long lists scroll
-                    height: Math.min(implicitHeight, pane.height * 0.8)
-
-                    Repeater {
-                        model: folderMenu.targets
-
-                        MenuItem {
-                            id: folderEntry
-
-                            required property var modelData
-
-                            enabled: modelData.path !== pane.folder
-                            Accessible.name: modelData.name
-                            contentItem: Label {
-                                text: folderEntry.modelData.name
-                                textFormat: Text.PlainText
-                                elide: Text.ElideRight
-                                verticalAlignment: Text.AlignVCenter
-                                opacity: folderEntry.enabled ? 1 : 0.4
-                            }
-                            onTriggered: Mail.moveMessage(pane.account, pane.folder, pane.uid, modelData.path)
-                        }
-                    }
-                }
+                FolderMenu { id: folderMenu }
             }
 
             Item { Layout.fillWidth: true }

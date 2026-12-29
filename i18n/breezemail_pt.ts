@@ -507,6 +507,37 @@ Qt é uma marca comercial da The Qt Company Ltd.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Mudar o nome da pasta</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Nova pasta</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>Dentro da pasta %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Mudar o nome</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Criar</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt é uma marca comercial da The Qt Company Ltd.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Não é possível ler as pastas: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Não é possível usar este nome. Não pode conter %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Já existe uma pasta com este nome.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt é uma marca comercial da The Qt Company Ltd.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>O início de sessão foi interrompido.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Esta pasta contém outras pastas. Elimine-as primeiro.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -829,6 +872,21 @@ Verifique se o IMAP está ativado em Outlook.com &gt; Definições &gt; Correio 
     <message>
         <source>They cannot be brought back.</source>
         <translation>Não será possível recuperá-las.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>%n mensagem movida para a pasta %1</numerusform>
+            <numerusform>%n mensagens movidas para a pasta %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Eliminar esta pasta?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>A pasta %1 e todas as mensagens nela serão eliminadas definitivamente. Não será possível recuperá-las.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1018,6 +1076,17 @@ Verifique se o IMAP está ativado em Outlook.com &gt; Definições &gt; Correio 
     <message>
         <source>Remove flag</source>
         <translation>Remover sinalizador</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Mover %n mensagem para uma pasta</numerusform>
+            <numerusform>Mover %n mensagens para uma pasta</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Mover para uma pasta</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1732,6 +1801,18 @@ Verifique se o IMAP está ativado em Outlook.com &gt; Definições &gt; Correio 
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Nova pasta no interior...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Mudar o nome da pasta...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Eliminar pasta...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Clique para iniciar sessão</translation>
     </message>
@@ -1746,6 +1827,10 @@ Verifique se o IMAP está ativado em Outlook.com &gt; Definições &gt; Correio 
     <message>
         <source>Account</source>
         <translation>Conta</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Nova pasta...</translation>
     </message>
     <message>
         <source>Edit account...</source>

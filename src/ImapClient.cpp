@@ -17,6 +17,8 @@ static const qsizetype MAX_LINE = 16 * 1024 * 1024;
 static const int COMMAND_TIMEOUT_MS = 180000;
 // Largest number of folders whose unread mails are counted
 static const int MAX_COUNTED_FOLDERS = 60;
+// Longest name of a new folder, in characters
+static const qsizetype MAX_FOLDER_NAME = 100;
 // Values read for the message list
 static const char *const HEADER_ITEMS = " (UID FLAGS RFC822.SIZE INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM TO SUBJECT DATE CONTENT-TYPE)])";
 
@@ -903,39 +905,13 @@ void ImapClient::signIn()
 
 void ImapClient::readFolders()
 {
-    queue({ "LIST \"\" \"*\"" }, [this](bool ok, const QString &message)
+    listFolders([this](bool ok, const QString &message)
     {
-        if (!ok || m_folders.isEmpty())
+        if (!ok)
         {
             fail(tr("The folders cannot be read: %1").arg(message));
 
             return;
-        }
-
-        // Special folders first, then the others by path
-        std::sort(m_folders.begin(), m_folders.end(), [](const MailFolder &left, const MailFolder &right)
-        {
-            if (left.role != right.role)
-            {
-                return left.role < right.role;
-            }
-
-            return left.path.toLower() < right.path.toLower();
-        });
-
-        // Only the first folder keeps a purpose
-        MailFolder::Role previous = MailFolder::Ordinary;
-
-        for (MailFolder &folder : m_folders)
-        {
-            if (folder.role != MailFolder::Ordinary && folder.role == previous)
-            {
-                folder.role = MailFolder::Ordinary;
-            }
-            else
-            {
-                previous = folder.role;
-            }
         }
 
         m_ready = true;
@@ -948,8 +924,61 @@ void ImapClient::readFolders()
                 updateUnseen(m_folders.at(i).path);
             }
         }
+    });
+}
+
+void ImapClient::listFolders(const DoneCallback &callback)
+{
+    auto folders_ptr = std::make_shared<QList<MailFolder>>();
+
+    queue({ "LIST \"\" \"*\"" }, [this, folders_ptr, callback](bool ok, const QString &message)
+    {
+        if (!ok || folders_ptr->isEmpty())
+        {
+            callback(false, message);
+
+            return;
+        }
+
+        // Special folders first, then the others by path
+        std::sort(folders_ptr->begin(), folders_ptr->end(), [](const MailFolder &left, const MailFolder &right)
+        {
+            if (left.role != right.role)
+            {
+                return left.role < right.role;
+            }
+
+            return left.path.toLower() < right.path.toLower();
+        });
+
+        // Only the first folder keeps a purpose
+        MailFolder::Role previous = MailFolder::Ordinary;
+
+        for (MailFolder &folder : *folders_ptr)
+        {
+            if (folder.role != MailFolder::Ordinary && folder.role == previous)
+            {
+                folder.role = MailFolder::Ordinary;
+            }
+            else
+            {
+                previous = folder.role;
+            }
+
+            // The numbers known so far stay
+            for (const MailFolder &known : std::as_const(m_folders))
+            {
+                if (known.path == folder.path)
+                {
+                    folder.unseen = known.unseen;
+                }
+            }
+        }
+
+        m_folders = *folders_ptr;
+        callback(true, message);
     },
-    [this](const QList<ImapToken> &tokens)
+    [folders_ptr](const QList<ImapToken> &tokens)
     {
         if (tokens.size() < 4 || !tokens.constFirst().is("LIST"))
         {
@@ -960,6 +989,8 @@ void ImapClient::readFolders()
         folder.path = tokens.at(3).text;
         const QString path = ImapParser::decodeMailbox(folder.path);
         const QString delimiter = tokens.at(2).type == ImapToken::String ? QString::fromUtf8(tokens.at(2).text) : QString();
+        folder.delimiter = delimiter.toUtf8();
+        folder.nests = !delimiter.isEmpty();
         const QStringList parts = delimiter.isEmpty() ? QStringList { path } : path.split(delimiter);
         folder.name = parts.constLast();
         folder.depth = static_cast<int>(parts.size()) - 1;
@@ -968,14 +999,222 @@ void ImapClient::readFolders()
         for (const ImapToken &flag : tokens.at(1).items)
         {
             folder.selectable = folder.selectable && !flag.is("\\Noselect") && !flag.is("\\NonExistent");
+            folder.nests = folder.nests && !flag.is("\\Noinferiors");
         }
 
         // Control characters would break commands
         if (!folder.path.contains('\r') && !folder.path.contains('\n') && !folder.path.contains('\0'))
         {
-            m_folders.append(folder);
+            folders_ptr->append(folder);
         }
     });
+}
+
+QString ImapClient::nameProblem(const QByteArray &parent, const QString &name, const QByteArray &renamed) const
+{
+    // The wildcards of LIST cause trouble in other mail programs
+    QString forbidden = QStringLiteral("*%");
+
+    for (const MailFolder &folder : m_folders)
+    {
+        const QString delimiter = QString::fromUtf8(folder.delimiter);
+
+        if (!forbidden.contains(delimiter))
+        {
+            forbidden.prepend(delimiter);
+        }
+    }
+
+    const bool bad = std::any_of(name.begin(), name.end(), [&forbidden](QChar character)
+    {
+        return forbidden.contains(character) || character.category() == QChar::Other_Control;
+    });
+
+    if (name.trimmed().isEmpty() || name.size() > MAX_FOLDER_NAME || bad)
+    {
+        return tr("This name cannot be used. It must not contain %1").arg(forbidden.split(QString(), Qt::SkipEmptyParts).join(QLatin1Char(' ')));
+    }
+
+    for (const MailFolder &folder : m_folders)
+    {
+        const QString last = ImapParser::decodeMailbox(folder.path.mid(folder.parent().isEmpty() ? 0 : folder.parent().size() + folder.delimiter.size()));
+
+        if (folder.path != renamed && folder.parent() == parent && last.compare(name, Qt::CaseInsensitive) == 0)
+        {
+            return tr("There is already a folder with this name.");
+        }
+    }
+
+    return QString();
+}
+
+void ImapClient::createFolder(const QByteArray &parent, const QString &name, const DoneCallback &callback)
+{
+    const auto create = [this, name, callback](const QByteArray &prefix)
+    {
+        const QByteArray path = prefix + ImapParser::encodeMailbox(name);
+        queueFor("CREATE", path, [this, path, callback](bool ok, const QString &message)
+        {
+            if (!ok)
+            {
+                callback(false, message);
+
+                return;
+            }
+
+            // Many mail programs show subscribed folders only
+            queueFor("SUBSCRIBE", path, nullptr);
+            finishChange(callback);
+        });
+    };
+
+    for (const MailFolder &folder : std::as_const(m_folders))
+    {
+        if (!parent.isEmpty() && folder.path == parent)
+        {
+            create(parent + folder.delimiter);
+
+            return;
+        }
+    }
+
+    if (!m_capabilities.contains("NAMESPACE"))
+    {
+        create(QByteArray());
+
+        return;
+    }
+
+    // Some servers keep all folders of the user below the inbox: "* NAMESPACE (("INBOX." ".")) NIL NIL"
+    auto prefix_ptr = std::make_shared<QByteArray>();
+    queue({ "NAMESPACE" }, [create, prefix_ptr](bool, const QString &)
+    {
+        create(*prefix_ptr);
+    },
+    [prefix_ptr](const QList<ImapToken> &tokens)
+    {
+        if (tokens.size() > 1 && tokens.constFirst().is("NAMESPACE") && !tokens.at(1).items.isEmpty() && !tokens.at(1).items.constFirst().items.isEmpty())
+        {
+            const QByteArray prefix = tokens.at(1).items.constFirst().items.constFirst().text;
+
+            // Control characters would break commands
+            if (!prefix.contains('\r') && !prefix.contains('\n') && !prefix.contains('\0'))
+            {
+                *prefix_ptr = prefix;
+            }
+        }
+    });
+}
+
+QByteArray ImapClient::renamedPath(const QByteArray &folder, const QString &name) const
+{
+    for (const MailFolder &item : m_folders)
+    {
+        if (item.path == folder && !item.parent().isEmpty())
+        {
+            return item.parent() + item.delimiter + ImapParser::encodeMailbox(name);
+        }
+    }
+
+    return ImapParser::encodeMailbox(name);
+}
+
+void ImapClient::renameFolder(const QByteArray &folder, const QByteArray &target, const DoneCallback &callback)
+{
+    // Subfolders move along; subscriptions do not, because they belong to names
+    QByteArrayList moved { folder };
+
+    for (const MailFolder &item : std::as_const(m_folders))
+    {
+        if (item.isInside(folder))
+        {
+            moved.append(item.path);
+        }
+    }
+
+    leave(folder);
+    QByteArrayList pieces { "RENAME " };
+    appendText(pieces, folder);
+    pieces.last() += ' ';
+    appendText(pieces, target);
+    queue(pieces, [this, folder, target, moved, callback](bool ok, const QString &message)
+    {
+        if (!ok)
+        {
+            callback(false, message);
+
+            return;
+        }
+
+        for (const QByteArray &path : moved)
+        {
+            queueFor("UNSUBSCRIBE", path, nullptr);
+            queueFor("SUBSCRIBE", target + path.mid(folder.size()), nullptr);
+        }
+
+        finishChange(callback);
+    });
+}
+
+void ImapClient::deleteFolder(const QByteArray &folder, const DoneCallback &callback)
+{
+    leave(folder);
+    queueFor("DELETE", folder, [this, folder, callback](bool ok, const QString &message)
+    {
+        if (!ok)
+        {
+            callback(false, message);
+
+            return;
+        }
+
+        queueFor("UNSUBSCRIBE", folder, nullptr);
+        finishChange(callback);
+    });
+}
+
+void ImapClient::finishChange(const DoneCallback &callback)
+{
+    QByteArrayList known;
+
+    for (const MailFolder &folder : std::as_const(m_folders))
+    {
+        known.append(folder.path);
+    }
+
+    listFolders([this, known, callback](bool ok, const QString &message)
+    {
+        emit foldersChanged();
+        callback(ok, message);
+
+        for (const MailFolder &folder : QList<MailFolder>(m_folders))
+        {
+            if (folder.selectable && !known.contains(folder.path))
+            {
+                updateUnseen(folder.path);
+            }
+        }
+    });
+}
+
+void ImapClient::queueFor(const QByteArray &command, const QByteArray &folder, const DoneCallback &done)
+{
+    QByteArrayList pieces { command + ' ' };
+    appendText(pieces, folder);
+    queue(pieces, done);
+}
+
+void ImapClient::leave(const QByteArray &folder)
+{
+    const bool inside = std::any_of(m_folders.cbegin(), m_folders.cend(), [this, &folder](const MailFolder &item)
+    {
+        return item.path == m_selected && item.isInside(folder);
+    });
+
+    if (m_selected == folder || inside)
+    {
+        select(folderFor(MailFolder::Inbox));
+    }
 }
 
 void ImapClient::appendText(QByteArrayList &pieces, const QByteArray &text)

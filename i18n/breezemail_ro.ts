@@ -507,6 +507,37 @@ Qt este o marcă a The Qt Company Ltd.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Redenumește dosarul</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Dosar nou</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>În dosarul %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nume</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Redenumește</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Creează</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anulează</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt este o marcă a The Qt Company Ltd.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Dosarele nu pot fi citite: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Acest nume nu poate fi folosit. Nu trebuie să conțină %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Există deja un dosar cu acest nume.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt este o marcă a The Qt Company Ltd.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>Conectarea a fost întreruptă.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Acest dosar conține alte dosare. Ștergeți-le mai întâi pe acelea.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -832,6 +875,22 @@ Verificați că IMAP este activat în Outlook.com &gt; Setări &gt; E-mail &gt; 
     <message>
         <source>They cannot be brought back.</source>
         <translation>Nu vor putea fi recuperate.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>%n mesaj mutat în dosarul %1</numerusform>
+            <numerusform>%n mesaje mutate în dosarul %1</numerusform>
+            <numerusform>%n de mesaje mutate în dosarul %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Ștergeți acest dosar?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>Dosarul %1 și toate mesajele din el vor fi șterse definitiv. Nu vor putea fi recuperate.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1027,6 +1086,18 @@ Verificați că IMAP este activat în Outlook.com &gt; Setări &gt; E-mail &gt; 
     <message>
         <source>Remove flag</source>
         <translation>Elimină stegulețul</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Mută %n mesaj într-un dosar</numerusform>
+            <numerusform>Mută %n mesaje într-un dosar</numerusform>
+            <numerusform>Mută %n de mesaje într-un dosar</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Mută într-un dosar</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1746,6 +1817,18 @@ Verificați că IMAP este activat în Outlook.com &gt; Setări &gt; E-mail &gt; 
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Dosar nou în interior...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Redenumește dosarul...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Șterge dosarul...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Clic pentru conectare</translation>
     </message>
@@ -1760,6 +1843,10 @@ Verificați că IMAP este activat în Outlook.com &gt; Setări &gt; E-mail &gt; 
     <message>
         <source>Account</source>
         <translation>Cont</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Dosar nou...</translation>
     </message>
     <message>
         <source>Edit account...</source>

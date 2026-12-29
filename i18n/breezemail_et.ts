@@ -507,6 +507,37 @@ Qt on ettevõtte The Qt Company Ltd. kaubamärk.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Nimeta kaust ümber</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Uus kaust</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>Kaustas %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nimi</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Nimeta ümber</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Loo</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Loobu</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt on ettevõtte The Qt Company Ltd. kaubamärk.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Kaustu ei saa lugeda: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Seda nime ei saa kasutada. See ei tohi sisaldada %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Sellise nimega kaust on juba olemas.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt on ettevõtte The Qt Company Ltd. kaubamärk.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>Sisselogimine katkestati.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>See kaust sisaldab teisi kaustu. Kustuta esmalt need.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -829,6 +872,21 @@ Kontrolli, et IMAP on sisse lülitatud: Outlook.com &gt; Sätted &gt; Meil &gt; 
     <message>
         <source>They cannot be brought back.</source>
         <translation>Neid ei saa taastada.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>%n kiri viidud kausta %1</numerusform>
+            <numerusform>%n kirja viidud kausta %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Kas kustutada see kaust?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>Kaust %1 ja kõik selles olevad kirjad kustutatakse jäädavalt. Neid ei saa taastada.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1018,6 +1076,17 @@ Kontrolli, et IMAP on sisse lülitatud: Outlook.com &gt; Sätted &gt; Meil &gt; 
     <message>
         <source>Remove flag</source>
         <translation>Eemalda lipp</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Teisalda %n kiri kausta</numerusform>
+            <numerusform>Teisalda %n kirja kausta</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Teisalda kausta</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1732,6 +1801,18 @@ Kontrolli, et IMAP on sisse lülitatud: Outlook.com &gt; Sätted &gt; Meil &gt; 
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Uus kaust selle sees...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Nimeta kaust ümber...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Kustuta kaust...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Sisselogimiseks klõpsa</translation>
     </message>
@@ -1746,6 +1827,10 @@ Kontrolli, et IMAP on sisse lülitatud: Outlook.com &gt; Sätted &gt; Meil &gt; 
     <message>
         <source>Account</source>
         <translation>Konto</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Uus kaust...</translation>
     </message>
     <message>
         <source>Edit account...</source>

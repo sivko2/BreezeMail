@@ -507,6 +507,37 @@ A Qt a The Qt Company Ltd. védjegye.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Mappa átnevezése</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Új mappa</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>A(z) %1 mappában</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Név</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Átnevezés</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Létrehozás</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ A Qt a The Qt Company Ltd. védjegye.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>A mappák nem olvashatók: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Ez a név nem használható. Nem tartalmazhatja ezeket: %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Már van ilyen nevű mappa.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ A Qt a The Qt Company Ltd. védjegye.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>A bejelentkezés megszakadt.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Ez a mappa más mappákat tartalmaz. Előbb azokat törölje.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -826,6 +869,20 @@ Ellenőrizze, hogy az IMAP be van-e kapcsolva itt: Outlook.com &gt; Beállítás
     <message>
         <source>They cannot be brought back.</source>
         <translation>Nem állíthatók vissza.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>%n levél áthelyezve a(z) %1 mappába</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Törli ezt a mappát?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>A(z) %1 mappa és a benne lévő összes levél véglegesen törlődik. Nem állíthatók vissza.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1009,6 +1066,16 @@ Ellenőrizze, hogy az IMAP be van-e kapcsolva itt: Outlook.com &gt; Beállítás
     <message>
         <source>Remove flag</source>
         <translation>Zászló eltávolítása</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>%n levél áthelyezése mappába</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Áthelyezés mappába</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1718,6 +1785,18 @@ Ellenőrizze, hogy az IMAP be van-e kapcsolva itt: Outlook.com &gt; Beállítás
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Új mappa ezen belül...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Mappa átnevezése...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Mappa törlése...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Kattintson a bejelentkezéshez</translation>
     </message>
@@ -1732,6 +1811,10 @@ Ellenőrizze, hogy az IMAP be van-e kapcsolva itt: Outlook.com &gt; Beállítás
     <message>
         <source>Account</source>
         <translation>Fiók</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Új mappa...</translation>
     </message>
     <message>
         <source>Edit account...</source>

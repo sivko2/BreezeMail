@@ -507,6 +507,37 @@ Qt je ochranná známka spoločnosti The Qt Company Ltd.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Premenovať priečinok</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Nový priečinok</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>V priečinku %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Meno</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Premenovať</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Vytvoriť</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušiť</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt je ochranná známka spoločnosti The Qt Company Ltd.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Priečinky sa nedajú načítať: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Tento názov nemožno použiť. Nesmie obsahovať %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Priečinok s týmto názvom už existuje.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt je ochranná známka spoločnosti The Qt Company Ltd.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>Prihlásenie bolo prerušené.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Tento priečinok obsahuje ďalšie priečinky. Najprv vymažte tie.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -832,6 +875,22 @@ Skontrolujte, či je IMAP zapnutý v Outlook.com &gt; Nastavenia &gt; Pošta &gt
     <message>
         <source>They cannot be brought back.</source>
         <translation>Nebude možné ich obnoviť.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>%n správa presunutá do priečinka %1</numerusform>
+            <numerusform>%n správy presunuté do priečinka %1</numerusform>
+            <numerusform>%n správ presunutých do priečinka %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Vymazať tento priečinok?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>Priečinok %1 a všetky správy v ňom sa natrvalo vymažú. Nebude možné ich obnoviť.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1027,6 +1086,18 @@ Skontrolujte, či je IMAP zapnutý v Outlook.com &gt; Nastavenia &gt; Pošta &gt
     <message>
         <source>Remove flag</source>
         <translation>Odstrániť príznak</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Presunúť %n správu do priečinka</numerusform>
+            <numerusform>Presunúť %n správy do priečinka</numerusform>
+            <numerusform>Presunúť %n správ do priečinka</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Presunúť do priečinka</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1746,6 +1817,18 @@ Skontrolujte, či je IMAP zapnutý v Outlook.com &gt; Nastavenia &gt; Pošta &gt
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Nový priečinok vnútri...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Premenovať priečinok...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Vymazať priečinok...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Kliknite na prihlásenie</translation>
     </message>
@@ -1760,6 +1843,10 @@ Skontrolujte, či je IMAP zapnutý v Outlook.com &gt; Nastavenia &gt; Pošta &gt
     <message>
         <source>Account</source>
         <translation>Účet</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Nový priečinok...</translation>
     </message>
     <message>
         <source>Edit account...</source>

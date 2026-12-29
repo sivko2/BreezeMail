@@ -16,6 +16,51 @@ Rectangle {
 
     color: Settings.darkMode ? "#22272c" : "#f3f7fa"
 
+    // Menu of a folder; outside of the list, which is built again when a number changes
+    Menu {
+        id: folderMenu
+
+        // Line of the folder
+        property var entry: ({})
+        // Folders with a purpose, e.g. the inbox, keep their name
+        readonly property bool own: entry.role === 6
+
+        function show(line) {
+            entry = line
+            if (own || line.nests)
+                popup()
+        }
+
+        // As wide as the longest text; the languages differ
+        width: {
+            var result = 200
+            for (var i = 0; i < count; ++i)
+                result = Math.max(result, itemAt(i).implicitWidth)
+            return result
+        }
+
+        MenuItem {
+            text: qsTr("New folder inside...")
+            visible: folderMenu.entry.nests === true
+            height: visible ? implicitHeight : 0
+            onTriggered: sidebar.host.createFolder(folderMenu.entry.account, folderMenu.entry.folder, folderMenu.entry.name)
+        }
+
+        MenuItem {
+            text: qsTr("Rename folder...")
+            visible: folderMenu.own
+            height: visible ? implicitHeight : 0
+            onTriggered: sidebar.host.renameFolder(folderMenu.entry.account, folderMenu.entry.folder, folderMenu.entry.name)
+        }
+
+        MenuItem {
+            text: qsTr("Delete folder...")
+            visible: folderMenu.own
+            height: visible ? implicitHeight : 0
+            onTriggered: sidebar.host.deleteFolder(folderMenu.entry.account, folderMenu.entry.folder, folderMenu.entry.name)
+        }
+    }
+
     ColumnLayout {
         anchors.fill: parent
         spacing: 0
@@ -111,6 +156,12 @@ Rectangle {
                                     id: accountMenu
 
                                     MenuItem {
+                                        text: qsTr("New folder...")
+                                        enabled: accountItem.accountState === 2
+                                        onTriggered: sidebar.host.createFolder(row.modelData.account, "", "")
+                                    }
+
+                                    MenuItem {
                                         text: qsTr("Edit account...")
                                         onTriggered: sidebar.host.openAccount(row.modelData.account)
                                     }
@@ -141,12 +192,17 @@ Rectangle {
 
                         width: list.width
                         height: 36
-                        enabled: row.modelData.selectable
                         highlighted: current
                         leftPadding: 18 + Math.min(row.modelData.depth, 5) * 14
                         rightPadding: 12
                         Accessible.name: row.modelData.name
-                        onClicked: Mail.selectFolder(row.modelData.account, row.modelData.folder)
+                        // Some folders only contain folders
+                        onClicked: if (row.modelData.selectable) Mail.selectFolder(row.modelData.account, row.modelData.folder)
+
+                        TapHandler {
+                            acceptedButtons: Qt.RightButton
+                            onTapped: folderMenu.show(row.modelData)
+                        }
 
                         contentItem: RowLayout {
                             spacing: 10
@@ -163,6 +219,7 @@ Rectangle {
                                 text: row.modelData.name
                                 textFormat: Text.PlainText
                                 font.weight: row.modelData.unseen > 0 ? Font.DemiBold : Font.Normal
+                                opacity: row.modelData.selectable ? 1 : 0.5
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
                             }

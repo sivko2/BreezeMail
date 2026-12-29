@@ -507,6 +507,37 @@ Qt je zaštitni znak tvrtke The Qt Company Ltd.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Preimenuj mapu</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Nova mapa</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>U mapi %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Ime</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Preimenuj</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Stvori</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Odustani</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt je zaštitni znak tvrtke The Qt Company Ltd.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Mape nije moguće pročitati: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Ovaj se naziv ne može upotrijebiti. Ne smije sadržavati %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Mapa s ovim nazivom već postoji.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt je zaštitni znak tvrtke The Qt Company Ltd.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>Prijava je prekinuta.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Ova mapa sadrži druge mape. Najprije izbrišite njih.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -832,6 +875,22 @@ Provjerite je li IMAP uključen u Outlook.com &gt; Postavke &gt; Pošta &gt; Pro
     <message>
         <source>They cannot be brought back.</source>
         <translation>Neće ih biti moguće vratiti.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>%n poruka premještena u mapu %1</numerusform>
+            <numerusform>%n poruke premještene u mapu %1</numerusform>
+            <numerusform>%n poruka premješteno u mapu %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Izbrisati ovu mapu?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>Mapa %1 i sve poruke u njoj bit će trajno izbrisane. Neće ih biti moguće vratiti.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1027,6 +1086,18 @@ Provjerite je li IMAP uključen u Outlook.com &gt; Postavke &gt; Pošta &gt; Pro
     <message>
         <source>Remove flag</source>
         <translation>Ukloni zastavicu</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Premjesti %n poruku u mapu</numerusform>
+            <numerusform>Premjesti %n poruke u mapu</numerusform>
+            <numerusform>Premjesti %n poruka u mapu</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Premjesti u mapu</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1746,6 +1817,18 @@ Provjerite je li IMAP uključen u Outlook.com &gt; Postavke &gt; Pošta &gt; Pro
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Nova mapa unutar ove...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Preimenuj mapu...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Izbriši mapu...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Kliknite za prijavu</translation>
     </message>
@@ -1760,6 +1843,10 @@ Provjerite je li IMAP uključen u Outlook.com &gt; Postavke &gt; Pošta &gt; Pro
     <message>
         <source>Account</source>
         <translation>Račun</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Nova mapa...</translation>
     </message>
     <message>
         <source>Edit account...</source>

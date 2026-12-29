@@ -507,6 +507,37 @@ Qt ist eine Marke von The Qt Company Ltd.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Ordner umbenennen</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Neuer Ordner</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>Im Ordner %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Umbenennen</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Erstellen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt ist eine Marke von The Qt Company Ltd.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Die Ordner können nicht gelesen werden: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Dieser Name kann nicht verwendet werden. Er darf Folgendes nicht enthalten: %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Es gibt schon einen Ordner mit diesem Namen.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt ist eine Marke von The Qt Company Ltd.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>Die Anmeldung wurde unterbrochen.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Dieser Ordner enthält andere Ordner. Löschen Sie zuerst diese.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -829,6 +872,21 @@ Prüfen Sie, ob IMAP unter Outlook.com &gt; Einstellungen &gt; E-Mail &gt; Weite
     <message>
         <source>They cannot be brought back.</source>
         <translation>Sie können nicht wiederhergestellt werden.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>%n E-Mail in den Ordner %1 verschoben</numerusform>
+            <numerusform>%n E-Mails in den Ordner %1 verschoben</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Diesen Ordner löschen?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>Der Ordner %1 und alle E-Mails darin werden endgültig gelöscht. Sie können nicht wiederhergestellt werden.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1018,6 +1076,17 @@ Prüfen Sie, ob IMAP unter Outlook.com &gt; Einstellungen &gt; E-Mail &gt; Weite
     <message>
         <source>Remove flag</source>
         <translation>Kennzeichnung entfernen</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>%n E-Mail in einen Ordner verschieben</numerusform>
+            <numerusform>%n E-Mails in einen Ordner verschieben</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>In einen Ordner verschieben</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1732,6 +1801,18 @@ Prüfen Sie, ob IMAP unter Outlook.com &gt; Einstellungen &gt; E-Mail &gt; Weite
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Neuer Ordner darin...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Ordner umbenennen...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Ordner löschen...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Zum Anmelden klicken</translation>
     </message>
@@ -1746,6 +1827,10 @@ Prüfen Sie, ob IMAP unter Outlook.com &gt; Einstellungen &gt; E-Mail &gt; Weite
     <message>
         <source>Account</source>
         <translation>Konto</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Neuer Ordner...</translation>
     </message>
     <message>
         <source>Edit account...</source>

@@ -205,7 +205,7 @@ def imap(line):
                 line.start_tls()
                 secure = True
             elif command == "CAPABILITY":
-                line.send("* CAPABILITY IMAP4rev1 " + ("AUTH=PLAIN AUTH=XOAUTH2 UIDPLUS MOVE" if secure else "STARTTLS LOGINDISABLED") + "\r\n")
+                line.send("* CAPABILITY IMAP4rev1 " + ("AUTH=PLAIN AUTH=XOAUTH2 UIDPLUS MOVE NAMESPACE" if secure else "STARTTLS LOGINDISABLED") + "\r\n")
                 ok()
             elif command == "AUTHENTICATE" and secure and rest == "XOAUTH2":
                 line.send("+ \r\n")
@@ -225,6 +225,31 @@ def imap(line):
                 for name, mark in flags.items():
                     line.send(f'* LIST ({mark}) "/" "{name}"\r\n')
                 ok()
+            elif command == "NAMESPACE":
+                line.send('* NAMESPACE (("" "/")) NIL NIL\r\n')
+                ok()
+            elif command in ("CREATE", "RENAME", "DELETE", "SUBSCRIBE", "UNSUBSCRIBE"):
+                names = re.findall(r'"([^"]*)"', rest)
+                print(command, *names, flush=True)
+                if command in ("RENAME", "DELETE"):
+                    assert selected is None or not (selected + "/").startswith(names[0] + "/"), "changes the selected folder"
+                if command == "CREATE" and (names[0] in folders or "refused" in names[0]):
+                    no("[CANNOT] The server refuses this name")
+                    continue
+                if command == "CREATE":
+                    folders[names[0]], flags[names[0]] = [], ""
+                elif command == "DELETE":
+                    del folders[names[0]], flags[names[0]]
+                elif command == "RENAME":
+                    for old in [n for n in folders if (n + "/").startswith(names[0] + "/")]:
+                        folders[names[1] + old[len(names[0]):]] = folders.pop(old)
+                        flags[names[1] + old[len(names[0]):]] = flags.pop(old)
+                ok()
+            elif command in ("STATUS", "SELECT") and re.match(r'"((?:[^"\\]|\\.)*)"', rest)[1] not in folders:
+                print("MISSING", command, rest, flush=True)
+                if command == "SELECT":
+                    selected = None
+                no("[NONEXISTENT] No such folder")
             elif command == "STATUS":
                 name = re.match(r'"((?:[^"\\]|\\.)*)"', rest)[1]
                 unseen = sum("\\Seen" not in m["flags"] for m in folders[name])

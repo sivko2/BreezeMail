@@ -507,6 +507,37 @@ Qt hija trademark ta&apos; The Qt Company Ltd.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Ibdel l-isem tal-folder</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Folder ġdid</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>Ġewwa l-folder %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Isem</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Ibdel l-isem</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Oħloq</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ikkanċella</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt hija trademark ta&apos; The Qt Company Ltd.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Il-folders ma jistgħux jinqraw: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Dan l-isem ma jistax jintuża. Ma jistax ikun fih %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Diġà hemm folder b&apos;dan l-isem.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt hija trademark ta&apos; The Qt Company Ltd.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>Id-dħul ġie interrott.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Dan il-folder fih folders oħra. L-ewwel ħassar lilhom.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -835,6 +878,23 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
     <message>
         <source>They cannot be brought back.</source>
         <translation>Ma jistgħux jiġu rkuprati.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>%n messaġġ imċaqlaq fil-folder %1</numerusform>
+            <numerusform>%n messaġġi mċaqalqa fil-folder %1</numerusform>
+            <numerusform>%n-il messaġġ imċaqalqa fil-folder %1</numerusform>
+            <numerusform>%n messaġġ imċaqalqa fil-folder %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Tħassar dan il-folder?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>Il-folder %1 u l-messaġġi kollha fih jitħassru għal dejjem. Ma jistgħux jiġu rkuprati.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1036,6 +1096,19 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
     <message>
         <source>Remove flag</source>
         <translation>Neħħi l-bandiera</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Mexxi %n messaġġ għal folder</numerusform>
+            <numerusform>Mexxi %n messaġġi għal folder</numerusform>
+            <numerusform>Mexxi %n-il messaġġ għal folder</numerusform>
+            <numerusform>Mexxi %n messaġġ għal folder</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Mexxi għal folder</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1760,6 +1833,18 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Folder ġdid ġewwa...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Ibdel l-isem tal-folder...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Ħassar il-folder...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Ikklikkja biex tidħol</translation>
     </message>
@@ -1774,6 +1859,10 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
     <message>
         <source>Account</source>
         <translation>Kont</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Folder ġdid...</translation>
     </message>
     <message>
         <source>Edit account...</source>
@@ -1921,7 +2010,7 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
     </message>
     <message>
         <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
-        <translation>L-ittra tibqa' fuq dan il-kompjuter. Il-kitba tista' tieħu minuta jew aktar. Gemma 4 E4B jikteb aħjar mill-biċċa l-kbira tal-mudelli l-oħra.</translation>
+        <translation>L-ittra tibqa&apos; fuq dan il-kompjuter. Il-kitba tista&apos; tieħu minuta jew aktar. Gemma 4 E4B jikteb aħjar mill-biċċa l-kbira tal-mudelli l-oħra.</translation>
     </message>
     <message>
         <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>

@@ -202,4 +202,45 @@ QString decodeMailbox(const QByteArray &name)
 
     return result + QString::fromUtf8(name.mid(position));
 }
+
+QByteArray encodeMailbox(const QString &name)
+{
+    QByteArray result;
+    // UTF-16 code units that wait for their Base64 form, high byte first
+    QByteArray waiting;
+
+    const auto flush = [&result, &waiting]()
+    {
+        if (!waiting.isEmpty())
+        {
+            result += '&' + waiting.toBase64(QByteArray::OmitTrailingEquals).replace('/', ',') + '-';
+            waiting.clear();
+        }
+    };
+
+    for (const QChar character : name)
+    {
+        const char16_t unit = character.unicode();
+
+        if (unit < 0x20 || unit > 0x7E)
+        {
+            waiting += static_cast<char>(unit >> 8);
+            waiting += static_cast<char>(unit & 0xFF);
+
+            continue;
+        }
+
+        flush();
+        result += static_cast<char>(unit);
+
+        if (unit == '&')
+        {
+            result += '-';
+        }
+    }
+
+    flush();
+
+    return result;
+}
 }

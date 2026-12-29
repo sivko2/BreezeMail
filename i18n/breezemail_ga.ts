@@ -507,6 +507,37 @@ Is trádmharc de chuid The Qt Company Ltd. é Qt.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Athainmnigh an fillteán</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Fillteán nua</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>San fhillteán %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Ainm</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Athainmnigh</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Cruthaigh</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cealaigh</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Is trádmharc de chuid The Qt Company Ltd. é Qt.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Ní féidir na fillteáin a léamh: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Ní féidir an t-ainm seo a úsáid. Ní ceadmhach %1 a bheith ann</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Tá fillteán leis an ainm seo ann cheana.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Is trádmharc de chuid The Qt Company Ltd. é Qt.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>Cuireadh isteach ar an síniú isteach.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Tá fillteáin eile san fhillteán seo. Scrios iad sin ar dtús.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -832,6 +875,22 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
     <message>
         <source>They cannot be brought back.</source>
         <translation>Ní féidir iad a fháil ar ais.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>Bogadh %n teachtaireacht chuig an bhfillteán %1</numerusform>
+            <numerusform>Bogadh %n theachtaireacht chuig an bhfillteán %1</numerusform>
+            <numerusform>Bogadh %n teachtaireacht chuig an bhfillteán %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Scrios an fillteán seo?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>Scriosfar an fillteán %1 agus gach teachtaireacht ann go deo. Ní féidir iad a fháil ar ais.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1027,6 +1086,18 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
     <message>
         <source>Remove flag</source>
         <translation>Bain an bhratach</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Bog %n teachtaireacht chuig fillteán</numerusform>
+            <numerusform>Bog %n theachtaireacht chuig fillteán</numerusform>
+            <numerusform>Bog %n teachtaireacht chuig fillteán</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Bog chuig fillteán</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1746,6 +1817,18 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Fillteán nua istigh...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Athainmnigh an fillteán...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Scrios an fillteán...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Cliceáil chun síniú isteach</translation>
     </message>
@@ -1760,6 +1843,10 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
     <message>
         <source>Account</source>
         <translation>Cuntas</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Fillteán nua...</translation>
     </message>
     <message>
         <source>Edit account...</source>
@@ -1906,7 +1993,7 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
     </message>
     <message>
         <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
-        <translation>Fanann an ríomhphost ar an ríomhaire seo. D'fhéadfadh an scríobh nóiméad nó níos mó a thógáil. Scríobhann Gemma 4 E4B níos fearr ná formhór na samhlacha eile.</translation>
+        <translation>Fanann an ríomhphost ar an ríomhaire seo. D&apos;fhéadfadh an scríobh nóiméad nó níos mó a thógáil. Scríobhann Gemma 4 E4B níos fearr ná formhór na samhlacha eile.</translation>
     </message>
     <message>
         <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>

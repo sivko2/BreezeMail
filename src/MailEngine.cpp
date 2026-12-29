@@ -768,10 +768,149 @@ void MailEngine::removeMessages(const QString &account, const QString &folder, c
 
 void MailEngine::moveMessage(const QString &account, const QString &folder, quint32 uid, const QString &target)
 {
+    moveMessages(account, folder, { uid }, target);
+}
+
+void MailEngine::moveMessages(const QString &account, const QString &folder, const QList<quint32> &uids, const QString &target)
+{
     if (!target.isEmpty() && target != folder)
     {
-        takeAway(account, folder, { uid }, target);
+        takeAway(account, folder, uids, target);
     }
+}
+
+bool MailEngine::isOwnFolder(const QString &account, const QString &folder, QStringList *inside_ptr) const
+{
+    const ImapClient *client_ptr = client(account);
+    const QByteArray path = folder.toUtf8();
+    bool own = false;
+
+    if (client_ptr == nullptr)
+    {
+        return false;
+    }
+
+    for (const MailFolder &item : client_ptr->folders())
+    {
+        own = own || (item.path == path && item.role == MailFolder::Ordinary);
+
+        if (item.isInside(path))
+        {
+            inside_ptr->append(QString::fromUtf8(item.path));
+        }
+    }
+
+    return own;
+}
+
+QString MailEngine::createFolder(const QString &account, const QString &parent, const QString &name)
+{
+    ImapClient *client_ptr = client(account);
+
+    if (client_ptr == nullptr)
+    {
+        return tr("The account is not connected.");
+    }
+
+    const QString problem = client_ptr->nameProblem(parent.toUtf8(), name.trimmed());
+
+    if (problem.isEmpty())
+    {
+        client_ptr->createFolder(parent.toUtf8(), name.trimmed(), reportFailure());
+    }
+
+    return problem;
+}
+
+QString MailEngine::renameFolder(const QString &account, const QString &folder, const QString &name)
+{
+    ImapClient *client_ptr = client(account);
+    QStringList gone { folder };
+
+    if (client_ptr == nullptr || !isOwnFolder(account, folder, &gone))
+    {
+        return tr("The account is not connected.");
+    }
+
+    const QByteArray path = folder.toUtf8();
+    const QByteArray target = client_ptr->renamedPath(path, name.trimmed());
+
+    if (target == path)
+    {
+        return QString();
+    }
+
+    QByteArray parent;
+
+    for (const MailFolder &item : client_ptr->folders())
+    {
+        parent = item.path == path ? item.parent() : parent;
+    }
+
+    const QString problem = client_ptr->nameProblem(parent, name.trimmed(), path);
+
+    if (!problem.isEmpty())
+    {
+        return problem;
+    }
+
+    client_ptr->renameFolder(path, target, [this, account, path, target, gone](bool ok, const QString &message)
+    {
+        if (!ok)
+        {
+            emit notice(message);
+
+            return;
+        }
+
+        // The numbers of the mails may be new too, so nothing of the old folder stays open
+        for (const QString &old : gone)
+        {
+            emit folderGone(account, old);
+        }
+
+        if (account == m_account && gone.contains(QString::fromUtf8(m_folder)))
+        {
+            selectFolder(account, QString::fromUtf8(target + m_folder.mid(path.size())));
+        }
+    });
+
+    return QString();
+}
+
+void MailEngine::deleteFolder(const QString &account, const QString &folder)
+{
+    ImapClient *client_ptr = client(account);
+    QStringList inside;
+
+    if (client_ptr == nullptr || !isOwnFolder(account, folder, &inside))
+    {
+        return;
+    }
+
+    if (!inside.isEmpty())
+    {
+        emit notice(tr("This folder contains other folders. Delete them first."));
+
+        return;
+    }
+
+    client_ptr->deleteFolder(folder.toUtf8(), [this, account, folder](bool ok, const QString &message)
+    {
+        if (!ok)
+        {
+            emit notice(message);
+
+            return;
+        }
+
+        emit folderGone(account, folder);
+
+        if (account == m_account && folder.toUtf8() == m_folder)
+        {
+            selectFolder(account, folderFor(account, MailFolder::Inbox));
+        }
+    });
 }
 
 void MailEngine::takeAway(const QString &account, const QString &folder, const QList<quint32> &uids, const QString &target)
@@ -868,7 +1007,8 @@ QVariantList MailEngine::foldersOf(const QString &account) const
         if (folder.selectable)
         {
             result.append(QVariantMap { { QStringLiteral("path"), QString::fromUtf8(folder.path) },
-                                        { QStringLiteral("name"), folder.role == MailFolder::Inbox ? tr("Inbox") : folder.name } });
+                                        { QStringLiteral("name"), folder.role == MailFolder::Inbox ? tr("Inbox") : folder.name },
+                                        { QStringLiteral("depth"), folder.role == MailFolder::Ordinary ? folder.depth : 0 } });
         }
     }
 
@@ -1167,7 +1307,8 @@ QVariantList MailEngine::sidebar() const
                                       { QStringLiteral("folder"), QString::fromUtf8(folder.path) },
                                       { QStringLiteral("name"), folder.role == MailFolder::Inbox ? tr("Inbox") : folder.name },
                                       { QStringLiteral("role"), static_cast<int>(folder.role) }, { QStringLiteral("depth"), folder.role == MailFolder::Ordinary ? folder.depth : 0 },
-                                      { QStringLiteral("selectable"), folder.selectable }, { QStringLiteral("unseen"), folder.unseen } });
+                                      { QStringLiteral("selectable"), folder.selectable }, { QStringLiteral("nests"), folder.nests },
+                                      { QStringLiteral("unseen"), folder.unseen } });
         }
     }
 

@@ -18,6 +18,13 @@
         </translation>
     </message>
     <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>%n mail moved to %1</numerusform>
+            <numerusform>%n mails moved to %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Delete %n mail(s) for good?</source>
         <translation>
             <numerusform>Delete %n mail for good?</numerusform>
@@ -67,6 +74,13 @@
         <translation>
             <numerusform>Remove flag from %n mail</numerusform>
             <numerusform>Remove flag from %n mails</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Move %n mail to a folder</numerusform>
+            <numerusform>Move %n mails to a folder</numerusform>
         </translation>
     </message>
     <message numerus="yes">

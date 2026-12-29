@@ -507,6 +507,37 @@ Qt yra The Qt Company Ltd. prekių ženklas.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Pervardyti aplanką</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Naujas aplankas</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>Aplanke %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Vardas</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Pervardyti</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Sukurti</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atšaukti</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt yra The Qt Company Ltd. prekių ženklas.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Aplankų perskaityti negalima: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Šio pavadinimo naudoti negalima. Jame negali būti %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Aplankas tokiu pavadinimu jau yra.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt yra The Qt Company Ltd. prekių ženklas.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>Prisijungimas nutrauktas.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Šiame aplanke yra kitų aplankų. Pirmiausia ištrinkite juos.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -832,6 +875,22 @@ Patikrinkite, ar IMAP įjungtas: Outlook.com &gt; Parametrai &gt; Paštas &gt; P
     <message>
         <source>They cannot be brought back.</source>
         <translation>Jų atkurti nebus galima.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>Į aplanką %1 perkeltas %n laiškas</numerusform>
+            <numerusform>Į aplanką %1 perkelti %n laiškai</numerusform>
+            <numerusform>Į aplanką %1 perkelta %n laiškų</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Ištrinti šį aplanką?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>Aplankas %1 ir visi jame esantys laiškai bus ištrinti visam laikui. Jų atkurti nebus galima.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1027,6 +1086,18 @@ Patikrinkite, ar IMAP įjungtas: Outlook.com &gt; Parametrai &gt; Paštas &gt; P
     <message>
         <source>Remove flag</source>
         <translation>Nuimti vėliavėlę</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Perkelti %n laišką į aplanką</numerusform>
+            <numerusform>Perkelti %n laiškus į aplanką</numerusform>
+            <numerusform>Perkelti %n laiškų į aplanką</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Perkelti į aplanką</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1746,6 +1817,18 @@ Patikrinkite, ar IMAP įjungtas: Outlook.com &gt; Parametrai &gt; Paštas &gt; P
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Naujas aplankas viduje...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Pervardyti aplanką...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Ištrinti aplanką...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Spustelėkite, kad prisijungtumėte</translation>
     </message>
@@ -1760,6 +1843,10 @@ Patikrinkite, ar IMAP įjungtas: Outlook.com &gt; Parametrai &gt; Paštas &gt; P
     <message>
         <source>Account</source>
         <translation>Paskyra</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Naujas aplankas...</translation>
     </message>
     <message>
         <source>Edit account...</source>

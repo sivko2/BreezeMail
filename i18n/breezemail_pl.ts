@@ -507,6 +507,37 @@ Qt jest znakiem towarowym The Qt Company Ltd.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Zmień nazwę folderu</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Nowy folder</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>W folderze %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nazwa</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Zmień nazwę</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Utwórz</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt jest znakiem towarowym The Qt Company Ltd.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Nie można odczytać folderów: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Nie można użyć tej nazwy. Nie może ona zawierać %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Folder o tej nazwie już istnieje.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt jest znakiem towarowym The Qt Company Ltd.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>Logowanie zostało przerwane.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Ten folder zawiera inne foldery. Najpierw usuń je.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -832,6 +875,22 @@ Sprawdź, czy IMAP jest włączony w Outlook.com &gt; Ustawienia &gt; Poczta &gt
     <message>
         <source>They cannot be brought back.</source>
         <translation>Nie będzie można ich przywrócić.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>Przeniesiono do folderu %1 %n wiadomość</numerusform>
+            <numerusform>Przeniesiono do folderu %1 %n wiadomości</numerusform>
+            <numerusform>Przeniesiono do folderu %1 %n wiadomości</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Usunąć ten folder?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>Folder %1 i wszystkie wiadomości w nim zostaną trwale usunięte. Nie będzie można ich przywrócić.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1027,6 +1086,18 @@ Sprawdź, czy IMAP jest włączony w Outlook.com &gt; Ustawienia &gt; Poczta &gt
     <message>
         <source>Remove flag</source>
         <translation>Usuń flagę</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Przenieś %n wiadomość do folderu</numerusform>
+            <numerusform>Przenieś %n wiadomości do folderu</numerusform>
+            <numerusform>Przenieś %n wiadomości do folderu</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Przenieś do folderu</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1746,6 +1817,18 @@ Sprawdź, czy IMAP jest włączony w Outlook.com &gt; Ustawienia &gt; Poczta &gt
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Nowy folder wewnątrz...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Zmień nazwę folderu...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Usuń folder...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Kliknij, aby się zalogować</translation>
     </message>
@@ -1760,6 +1843,10 @@ Sprawdź, czy IMAP jest włączony w Outlook.com &gt; Ustawienia &gt; Poczta &gt
     <message>
         <source>Account</source>
         <translation>Konto</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Nowy folder...</translation>
     </message>
     <message>
         <source>Edit account...</source>

@@ -11,6 +11,7 @@ encrypted, and a mail can never load anything from the internet unless you allow
 ## Features
 
 - Several IMAP/SMTP accounts, folders with unread counts, search on the server, flag, archive, junk, move, delete
+- Create, rename and delete folders: right-click a folder, or use the menu of the account
 - Mails open next to the list or in tabs; reply, reply to all, forward, attachments, signatures, contacts with a type (family member, friend, colleague, acquaintance, formal person, other)
 - Optional first text when you reply or forward, written by the language model on your computer, Claude or ChatGPT: for family, a friend, a colleague, an acquaintance or formal, chosen by the type of the contact. You choose the message size (small, medium or large) and can add short instructions, separated by commas; the text is in the language of the original mail. BreezeMail asks every time and never sends the text by itself. This is an experimental feature. It needs a language model that is set up in Settings under *AI LLM (experimental)*; the labels themselves can stay off
 - **Forward original** (envelope with a square) sends a mail on like a new one: same subject, text and attachments, without "Fwd:" and without the original sender
@@ -27,7 +28,7 @@ encrypted, and a mail can never load anything from the internet unless you allow
   NEWSLETTER (purple, news and offers you signed up for), RECEIPT (brown, invoices, receipts and order confirmations), SPAM (red, possible spam), OK (green, every other message) and ??? (black, not checked yet). They come from a small model that is part of BreezeMail (no download, a moment for a mail, and it tells how sure it is), from a language model on your computer (Qwen 3.5, also in a smaller version, Gemma 4, Ministral 3, EuroLLM or Granite 4.2, in the size for your graphics card), or from Claude or ChatGPT with your own API key; off by default, and mails are only marked
 - Language models on your computer run on the graphics card when it has enough free memory (Vulkan: AMD, Intel, NVIDIA), otherwise on the processor. The memory of the graphics card decides which size of a model is offered (see *Language models on this computer*)
 - Opens PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI and MKV attachments with the program Windows uses for them, after asking; every attachment can be saved
-- Select several mails (Ctrl+A, Ctrl or Shift and click) and delete them with Del, or right-click them to open them in tabs (up to 20), mark them as read or unread, flag or delete them
+- Select several mails (Ctrl+A, Ctrl or Shift and click) and delete them with Del, or right-click them to open them in tabs (up to 20), mark them as read or unread, flag, move or delete them
 - Runs in the system tray with the number of unread mails on the icon, announces new mail for two seconds and shows it in the open list as soon as the server reports it, dark mode, zoom, keyboard shortcuts, `mailto:` links
 - **Burn everything**: signs out and wipes mails, pictures and unsaved passwords from memory
 

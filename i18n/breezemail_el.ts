@@ -507,6 +507,37 @@ Qt is a trademark of The Qt Company Ltd.</source>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Μετονομασία φακέλου</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Νέος φάκελος</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>Μέσα στον φάκελο %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Όνομα</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Μετονομασία</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Δημιουργία</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Άκυρο</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt is a trademark of The Qt Company Ltd.</source>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Οι φάκελοι δεν μπορούν να διαβαστούν: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Αυτό το όνομα δεν μπορεί να χρησιμοποιηθεί. Δεν πρέπει να περιέχει %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Υπάρχει ήδη φάκελος με αυτό το όνομα.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt is a trademark of The Qt Company Ltd.</source>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>Η σύνδεση διακόπηκε.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Αυτός ο φάκελος περιέχει άλλους φακέλους. Διαγράψτε πρώτα εκείνους.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -829,6 +872,21 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
     <message>
         <source>They cannot be brought back.</source>
         <translation>Δεν μπορούν να ανακτηθούν.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>Μεταφέρθηκε στον φάκελο %1 %n μήνυμα</numerusform>
+            <numerusform>Μεταφέρθηκαν στον φάκελο %1 %n μηνύματα</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Διαγραφή αυτού του φακέλου;</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>Ο φάκελος %1 και όλα τα μηνύματα μέσα του θα διαγραφούν οριστικά. Δεν μπορούν να ανακτηθούν.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1018,6 +1076,17 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
     <message>
         <source>Remove flag</source>
         <translation>Αφαίρεση σημαίας</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Μετακίνηση %n μηνύματος σε φάκελο</numerusform>
+            <numerusform>Μετακίνηση %n μηνυμάτων σε φάκελο</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Μετακίνηση σε φάκελο</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1732,6 +1801,18 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Νέος φάκελος μέσα...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Μετονομασία φακέλου...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Διαγραφή φακέλου...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Κάντε κλικ για σύνδεση</translation>
     </message>
@@ -1746,6 +1827,10 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
     <message>
         <source>Account</source>
         <translation>Λογαριασμός</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Νέος φάκελος...</translation>
     </message>
     <message>
         <source>Edit account...</source>

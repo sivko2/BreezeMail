@@ -507,6 +507,37 @@ Qt е търговска марка на The Qt Company Ltd.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Преименуване на папка</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Нова папка</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>В папката %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Име</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Преименуване</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Създаване</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отказ</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt е търговска марка на The Qt Company Ltd.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Папките не могат да бъдат прочетени: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Това име не може да се използва. То не трябва да съдържа %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Вече има папка с това име.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt е търговска марка на The Qt Company Ltd.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>Влизането беше прекъснато.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Тази папка съдържа други папки. Първо изтрийте тях.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -829,6 +872,21 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
     <message>
         <source>They cannot be brought back.</source>
         <translation>Те не могат да бъдат възстановени.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>%n писмо е преместено в папка %1</numerusform>
+            <numerusform>%n писма са преместени в папка %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Да се изтрие ли тази папка?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>Папката %1 и всички писма в нея ще бъдат изтрити окончателно. Те не могат да бъдат възстановени.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1018,6 +1076,17 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
     <message>
         <source>Remove flag</source>
         <translation>Премахване на флагчето</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Преместване на %n писмо в папка</numerusform>
+            <numerusform>Преместване на %n писма в папка</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Преместване в папка</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1732,6 +1801,18 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Нова папка вътре...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Преименуване на папка...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Изтриване на папка...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Щракнете, за да влезете</translation>
     </message>
@@ -1746,6 +1827,10 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
     <message>
         <source>Account</source>
         <translation>Акаунт</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Нова папка...</translation>
     </message>
     <message>
         <source>Edit account...</source>

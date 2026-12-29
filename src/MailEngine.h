@@ -306,6 +306,50 @@ public:
     Q_INVOKABLE void moveMessage(const QString &account, const QString &folder, quint32 uid, const QString &target);
 
     /*
+     * Moves several mails like moveMessage().
+     *
+     * Parameters:
+     * - account: Account identifier.
+     * - folder: Folder.
+     * - uids: Mails.
+     * - target: New folder.
+     */
+    Q_INVOKABLE void moveMessages(const QString &account, const QString &folder, const QList<quint32> &uids, const QString &target);
+
+    /*
+     * Creates a folder. A refusal of the server is told with notice().
+     *
+     * Parameters:
+     * - account: Account identifier.
+     * - parent: Folder that will contain it, empty at the top.
+     * - name: Readable name.
+     *
+     * Returns: Error text when the name cannot be used, otherwise empty.
+     */
+    Q_INVOKABLE QString createFolder(const QString &account, const QString &parent, const QString &name);
+
+    /*
+     * Renames a folder of the user. A refusal of the server is told with notice().
+     *
+     * Parameters:
+     * - account: Account identifier.
+     * - folder: Folder; those with a purpose, e.g. the inbox, are never renamed.
+     * - name: New readable name.
+     *
+     * Returns: Error text when the name cannot be used, otherwise empty.
+     */
+    Q_INVOKABLE QString renameFolder(const QString &account, const QString &folder, const QString &name);
+
+    /*
+     * Deletes a folder of the user with its mails, unless it contains other folders.
+     *
+     * Parameters:
+     * - account: Account identifier.
+     * - folder: Folder; those with a purpose, e.g. the inbox, are never deleted.
+     */
+    Q_INVOKABLE void deleteFolder(const QString &account, const QString &folder);
+
+    /*
      * Finds the folder for a purpose.
      *
      * Parameters:
@@ -322,7 +366,7 @@ public:
      * Parameters:
      * - account: Account identifier.
      *
-     * Returns: Folders with path and name.
+     * Returns: Folders with path, name and depth.
      */
     Q_INVOKABLE QVariantList foldersOf(const QString &account) const;
 
@@ -553,6 +597,8 @@ signals:
     void sendFinished(const QString &token, bool ok, const QString &error);
     // A mail was moved or deleted: views showing it have to close
     void messageGone(const QString &account, const QString &folder, quint32 uid);
+    // A folder was renamed or deleted: views showing mails of it have to close
+    void folderGone(const QString &account, const QString &folder);
     // A mail was flagged, or its flag was removed
     void flaggedChanged(const QString &account, const QString &folder, quint32 uid, bool on);
     // Views have to forget the mails of an account (of all accounts when it is empty)
@@ -665,6 +711,18 @@ private:
      * - target: Folder that receives them, empty to delete them for good.
      */
     void takeAway(const QString &account, const QString &folder, const QList<quint32> &uids, const QString &target);
+
+    /*
+     * Finds a folder the user may rename or delete.
+     *
+     * Parameters:
+     * - account: Account identifier.
+     * - folder: Folder path.
+     * - inside_ptr: Receives the paths of its subfolders.
+     *
+     * Returns: True when it exists and has no special purpose.
+     */
+    bool isOwnFolder(const QString &account, const QString &folder, QStringList *inside_ptr) const;
 
     /*
      * Announces changes of the sidebar soon; many changes become one.

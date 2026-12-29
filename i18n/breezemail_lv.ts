@@ -507,6 +507,37 @@ Qt ir uzņēmuma The Qt Company Ltd. preču zīme.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Pārdēvēt mapi</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Jauna mape</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>Mapē %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Vārds</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Pārdēvēt</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Izveidot</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atcelt</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt ir uzņēmuma The Qt Company Ltd. preču zīme.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Mapes nevar nolasīt: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Šo nosaukumu nevar izmantot. Tajā nedrīkst būt %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Mape ar šādu nosaukumu jau ir.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt ir uzņēmuma The Qt Company Ltd. preču zīme.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>Pierakstīšanās tika pārtraukta.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Šajā mapē ir citas mapes. Vispirms izdzēsiet tās.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -832,6 +875,22 @@ Pārbaudiet, vai IMAP ir ieslēgts: Outlook.com &gt; Iestatījumi &gt; Pasts &gt
     <message>
         <source>They cannot be brought back.</source>
         <translation>Tās nevarēs atgūt.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>Uz mapi %1 pārvietota %n vēstule</numerusform>
+            <numerusform>Uz mapi %1 pārvietotas %n vēstules</numerusform>
+            <numerusform>Uz mapi %1 pārvietotas %n vēstules</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Vai dzēst šo mapi?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>Mape %1 un visas tajā esošās vēstules tiks neatgriezeniski izdzēstas. Tās nevarēs atgūt.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1027,6 +1086,18 @@ Pārbaudiet, vai IMAP ir ieslēgts: Outlook.com &gt; Iestatījumi &gt; Pasts &gt
     <message>
         <source>Remove flag</source>
         <translation>Noņemt karodziņu</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Pārvietot %n vēstuli uz mapi</numerusform>
+            <numerusform>Pārvietot %n vēstules uz mapi</numerusform>
+            <numerusform>Pārvietot %n vēstules uz mapi</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Pārvietot uz mapi</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1746,6 +1817,18 @@ Pārbaudiet, vai IMAP ir ieslēgts: Outlook.com &gt; Iestatījumi &gt; Pasts &gt
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Jauna mape šajā mapē...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Pārdēvēt mapi...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Dzēst mapi...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Noklikšķiniet, lai pierakstītos</translation>
     </message>
@@ -1760,6 +1843,10 @@ Pārbaudiet, vai IMAP ir ieslēgts: Outlook.com &gt; Iestatījumi &gt; Pasts &gt
     <message>
         <source>Account</source>
         <translation>Konts</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Jauna mape...</translation>
     </message>
     <message>
         <source>Edit account...</source>

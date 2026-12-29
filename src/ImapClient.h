@@ -37,6 +37,33 @@ struct MailFolder
     bool selectable = true;
     // Number of unread mails
     int unseen = 0;
+    // Character between the parts of a path, empty when the server has no nested folders
+    QByteArray delimiter;
+    // Other folders can be created in it
+    bool nests = true;
+
+    /*
+     * Returns: Path of the folder that contains this one, empty at the top.
+     */
+    QByteArray parent() const
+    {
+        const qsizetype end = delimiter.isEmpty() ? -1 : path.lastIndexOf(delimiter);
+
+        return end < 0 ? QByteArray() : path.left(end);
+    }
+
+    /*
+     * Tells whether this folder is somewhere inside another one.
+     *
+     * Parameters:
+     * - other: Path of the other folder.
+     *
+     * Returns: True for its subfolders, not for the folder itself.
+     */
+    bool isInside(const QByteArray &other) const
+    {
+        return !delimiter.isEmpty() && path.startsWith(other + delimiter);
+    }
 };
 
 // Line of the message list
@@ -111,7 +138,7 @@ public:
     bool isReady() const;
 
     /*
-     * Returns: Folders, read when signing in.
+     * Returns: Folders, read when signing in and after changes made here.
      */
     const QList<MailFolder> &folders() const;
 
@@ -207,6 +234,58 @@ public:
      * - callback: Receives the result.
      */
     void append(const QByteArray &folder, const QByteArray &raw, const DoneCallback &callback);
+
+    /*
+     * Checks a name before a folder is created or renamed.
+     *
+     * Parameters:
+     * - parent: Path of the folder that contains it, empty at the top.
+     * - name: Readable name.
+     * - renamed: Path of the folder that gets the name, empty for a new one.
+     *
+     * Returns: Error text, empty when the name can be used.
+     */
+    QString nameProblem(const QByteArray &parent, const QString &name, const QByteArray &renamed = QByteArray()) const;
+
+    /*
+     * Creates a folder and reads the folders again.
+     *
+     * Parameters:
+     * - parent: Path of the folder that will contain it, empty at the top.
+     * - name: Readable name, checked with nameProblem().
+     * - callback: Receives the result.
+     */
+    void createFolder(const QByteArray &parent, const QString &name, const DoneCallback &callback);
+
+    /*
+     * Renames a folder, which stays where it is, and reads the folders again.
+     *
+     * Parameters:
+     * - folder: Folder.
+     * - target: New path (see renamedPath()).
+     * - callback: Receives the result.
+     */
+    void renameFolder(const QByteArray &folder, const QByteArray &target, const DoneCallback &callback);
+
+    /*
+     * Deletes a folder with its mails and reads the folders again.
+     *
+     * Parameters:
+     * - folder: Folder.
+     * - callback: Receives the result.
+     */
+    void deleteFolder(const QByteArray &folder, const DoneCallback &callback);
+
+    /*
+     * Finds the path a folder has with another name.
+     *
+     * Parameters:
+     * - folder: Folder.
+     * - name: Readable new name.
+     *
+     * Returns: Path.
+     */
+    QByteArray renamedPath(const QByteArray &folder, const QString &name) const;
 
     /*
      * Asks for the number of unread mails.
@@ -331,6 +410,40 @@ private:
      * Reads the folders and their unread mails, then announces ready().
      */
     void readFolders();
+
+    /*
+     * Reads the list of folders. The old one stays when that fails.
+     *
+     * Parameters:
+     * - callback: Receives the result.
+     */
+    void listFolders(const DoneCallback &callback);
+
+    /*
+     * Ends a change of the folders: reads them again and counts the unread mails of new ones.
+     *
+     * Parameters:
+     * - callback: Receives the success.
+     */
+    void finishChange(const DoneCallback &callback);
+
+    /*
+     * Queues a command that has one folder as argument.
+     *
+     * Parameters:
+     * - command: Command.
+     * - folder: Folder.
+     * - done: Called at the end (may be null).
+     */
+    void queueFor(const QByteArray &command, const QByteArray &folder, const DoneCallback &done);
+
+    /*
+     * Leaves a folder that will be renamed or deleted: many servers refuse that for the selected one.
+     *
+     * Parameters:
+     * - folder: Folder.
+     */
+    void leave(const QByteArray &folder);
 
     /*
      * Appends a text argument to a command, as quoted string or literal.

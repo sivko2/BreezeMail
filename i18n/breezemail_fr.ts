@@ -507,6 +507,37 @@ Qt est une marque de The Qt Company Ltd.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Renommer le dossier</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Nouveau dossier</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>Dans le dossier %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nom</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Renommer</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Créer</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt est une marque de The Qt Company Ltd.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Impossible de lire les dossiers : %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Ce nom ne peut pas être utilisé. Il ne doit pas contenir %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Il existe déjà un dossier portant ce nom.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt est une marque de The Qt Company Ltd.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>La connexion a été interrompue.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Ce dossier contient d&apos;autres dossiers. Supprimez-les d&apos;abord.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -829,6 +872,21 @@ Vérifiez qu&apos;IMAP est activé dans Outlook.com &gt; Paramètres &gt; Courri
     <message>
         <source>They cannot be brought back.</source>
         <translation>Ils ne pourront pas être récupérés.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>%n message déplacé vers le dossier %1</numerusform>
+            <numerusform>%n messages déplacés vers le dossier %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Supprimer ce dossier ?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>Le dossier %1 et tous ses messages seront supprimés définitivement. Ils ne pourront pas être récupérés.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1018,6 +1076,17 @@ Vérifiez qu&apos;IMAP est activé dans Outlook.com &gt; Paramètres &gt; Courri
     <message>
         <source>Remove flag</source>
         <translation>Retirer le drapeau</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Déplacer %n message vers un dossier</numerusform>
+            <numerusform>Déplacer %n messages vers un dossier</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Déplacer vers un dossier</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1732,6 +1801,18 @@ Vérifiez qu&apos;IMAP est activé dans Outlook.com &gt; Paramètres &gt; Courri
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Nouveau dossier à l&apos;intérieur...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Renommer le dossier...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Supprimer le dossier...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Cliquez pour vous connecter</translation>
     </message>
@@ -1746,6 +1827,10 @@ Vérifiez qu&apos;IMAP est activé dans Outlook.com &gt; Paramètres &gt; Courri
     <message>
         <source>Account</source>
         <translation>Compte</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Nouveau dossier...</translation>
     </message>
     <message>
         <source>Edit account...</source>
@@ -1891,7 +1976,7 @@ Vérifiez qu&apos;IMAP est activé dans Outlook.com &gt; Paramètres &gt; Courri
     </message>
     <message>
         <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes better than most other models.</source>
-        <translation>Le message reste sur cet ordinateur. L'écriture peut prendre une minute ou plus. Gemma 4 E4B écrit mieux que la plupart des autres modèles.</translation>
+        <translation>Le message reste sur cet ordinateur. L&apos;écriture peut prendre une minute ou plus. Gemma 4 E4B écrit mieux que la plupart des autres modèles.</translation>
     </message>
     <message>
         <source>With &quot;Use AI&quot;, the name of the sender, the subject, up to 4000 characters of this mail and your instructions are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>

@@ -507,6 +507,37 @@ Qt è un marchio di The Qt Company Ltd.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Rinomina cartella</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Nuova cartella</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>Nella cartella %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Rinomina</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Crea</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annulla</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt è un marchio di The Qt Company Ltd.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Impossibile leggere le cartelle: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Questo nome non può essere usato. Non deve contenere %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Esiste già una cartella con questo nome.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt è un marchio di The Qt Company Ltd.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>L&apos;accesso è stato interrotto.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Questa cartella contiene altre cartelle. Elimina prima quelle.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -829,6 +872,21 @@ Controlla che IMAP sia attivo in Outlook.com &gt; Impostazioni &gt; Posta &gt; I
     <message>
         <source>They cannot be brought back.</source>
         <translation>Non potranno essere recuperati.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>%n messaggio spostato nella cartella %1</numerusform>
+            <numerusform>%n messaggi spostati nella cartella %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Eliminare questa cartella?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>La cartella %1 e tutti i messaggi che contiene verranno eliminati definitivamente. Non potranno essere recuperati.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1018,6 +1076,17 @@ Controlla che IMAP sia attivo in Outlook.com &gt; Impostazioni &gt; Posta &gt; I
     <message>
         <source>Remove flag</source>
         <translation>Rimuovi contrassegno</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Sposta %n messaggio in una cartella</numerusform>
+            <numerusform>Sposta %n messaggi in una cartella</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Sposta in una cartella</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1732,6 +1801,18 @@ Controlla che IMAP sia attivo in Outlook.com &gt; Impostazioni &gt; Posta &gt; I
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Nuova cartella all&apos;interno...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Rinomina cartella...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Elimina cartella...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Fai clic per accedere</translation>
     </message>
@@ -1746,6 +1827,10 @@ Controlla che IMAP sia attivo in Outlook.com &gt; Impostazioni &gt; Posta &gt; I
     <message>
         <source>Account</source>
         <translation>Account</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Nuova cartella...</translation>
     </message>
     <message>
         <source>Edit account...</source>

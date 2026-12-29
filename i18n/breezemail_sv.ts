@@ -507,6 +507,37 @@ Qt är ett varumärke som tillhör The Qt Company Ltd.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Byt namn på mappen</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Ny mapp</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>I mappen %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Namn</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Byt namn</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Skapa</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt är ett varumärke som tillhör The Qt Company Ltd.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Mapparna kan inte läsas: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Namnet kan inte användas. Det får inte innehålla %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Det finns redan en mapp med det namnet.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt är ett varumärke som tillhör The Qt Company Ltd.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>Inloggningen avbröts.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Den här mappen innehåller andra mappar. Radera dem först.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -829,6 +872,21 @@ Kontrollera att IMAP är aktiverat i Outlook.com &gt; Inställningar &gt; E-post
     <message>
         <source>They cannot be brought back.</source>
         <translation>De går inte att få tillbaka.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>%n mejl flyttat till mappen %1</numerusform>
+            <numerusform>%n mejl flyttade till mappen %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Radera den här mappen?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>Mappen %1 och alla mejl i den raderas för gott. De går inte att få tillbaka.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1018,6 +1076,17 @@ Kontrollera att IMAP är aktiverat i Outlook.com &gt; Inställningar &gt; E-post
     <message>
         <source>Remove flag</source>
         <translation>Ta bort flagga</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Flytta %n mejl till en mapp</numerusform>
+            <numerusform>Flytta %n mejl till en mapp</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Flytta till en mapp</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1732,6 +1801,18 @@ Kontrollera att IMAP är aktiverat i Outlook.com &gt; Inställningar &gt; E-post
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Ny mapp inuti...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Byt namn på mappen...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Radera mapp...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Klicka för att logga in</translation>
     </message>
@@ -1746,6 +1827,10 @@ Kontrollera att IMAP är aktiverat i Outlook.com &gt; Inställningar &gt; E-post
     <message>
         <source>Account</source>
         <translation>Konto</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Ny mapp...</translation>
     </message>
     <message>
         <source>Edit account...</source>

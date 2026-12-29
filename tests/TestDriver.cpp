@@ -994,6 +994,178 @@ void TestDriver::checkLanguages()
     settings_ptr->setLabelEngine(engine);
 }
 
+void TestDriver::checkFolders()
+{
+    QObject *root_ptr = m_qml_ptr->rootObjects().constFirst();
+    QQuickWindow *window_ptr = qobject_cast<QQuickWindow *>(root_ptr);
+    QQuickItem *content_ptr = window_ptr->contentItem();
+    QObject *list_ptr = root_ptr->findChild<QObject *>(QStringLiteral("messageList"));
+    QObject *dialog_ptr = root_ptr->findChild<QObject *>(QStringLiteral("folderDialog"));
+    QObject *field_ptr = dialog_ptr->findChild<QObject *>(QStringLiteral("folderName"));
+    const QString account = m_mail_ptr->currentAccount();
+    MessageListModel *messages_ptr = m_mail_ptr->messages();
+    const auto has = [this, &account](const QString &path)
+    {
+        for (const QVariant &entry : m_mail_ptr->foldersOf(account))
+        {
+            if (entry.toMap().value(QStringLiteral("path")).toString() == path)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    };
+    const auto click = [window_ptr, content_ptr](const QString &text, Qt::MouseButton button = Qt::LeftButton)
+    {
+        QQuickItem *item_ptr = findItem(content_ptr, "text", text);
+
+        if (item_ptr != nullptr)
+        {
+            QTest::mouseClick(window_ptr, button, Qt::NoModifier, item_ptr->mapToScene(QPointF(20, item_ptr->height() / 2)).toPoint());
+            QTest::qWait(500);
+        }
+
+        return item_ptr != nullptr;
+    };
+    const auto enter = [window_ptr, field_ptr](const QString &name)
+    {
+        field_ptr->setProperty("text", name);
+        QTest::keyClick(window_ptr, Qt::Key_Return);
+        QTest::qWait(500);
+    };
+
+    // The tab of the written mail is in front
+    for (int number = root_ptr->property("nextTab").toInt() - 1; number >= 0; --number)
+    {
+        QMetaObject::invokeMethod(root_ptr, "removeTab", Q_ARG(QVariant, number));
+    }
+
+    m_mail_ptr->selectFolder(account, QStringLiteral("Trash"));
+    QTest::qWait(700);
+
+    QMetaObject::invokeMethod(root_ptr, "createFolder", Q_ARG(QVariant, account), Q_ARG(QVariant, QString()), Q_ARG(QVariant, QString()));
+    QTest::qWait(400);
+    enter(QStringLiteral("a/b"));
+    check(dialog_ptr->property("opened").toBool() && !dialog_ptr->property("error").toString().isEmpty(), QStringLiteral("a bad folder name is refused: ") + dialog_ptr->property("error").toString());
+    enter(QStringLiteral("trash"));
+    check(dialog_ptr->property("opened").toBool() && !dialog_ptr->property("error").toString().isEmpty(), QStringLiteral("a name that exists is refused"));
+    shot(QStringLiteral("24-folder"));
+    enter(QStringLiteral("Računi"));
+    check(!dialog_ptr->property("visible").toBool() && has(QStringLiteral("Ra&AQ0-uni")), QStringLiteral("a folder is created"));
+    check(click(QStringLiteral("Računi"), Qt::RightButton), QStringLiteral("and shown"));
+    shot(QStringLiteral("24-folder-menu"));
+    check(click(QStringLiteral("New folder inside...")) && dialog_ptr->property("opened").toBool(), QStringLiteral("its menu creates folders"));
+    enter(QStringLiteral("2026"));
+    check(has(QStringLiteral("Ra&AQ0-uni/2026")), QStringLiteral("a folder is created inside"));
+    m_mail_ptr->createFolder(account, QString(), QStringLiteral("refused"));
+    QTest::qWait(400);
+    check(!has(QStringLiteral("refused")) && findItem(content_ptr, "text", QStringLiteral("The server refuses this name")) != nullptr, QStringLiteral("a refusal of the server is shown"));
+
+    // The dialog has room for its texts in all languages
+    QMetaObject::invokeMethod(root_ptr, "renameFolder", Q_ARG(QVariant, account), Q_ARG(QVariant, QStringLiteral("Ra&AQ0-uni")), Q_ARG(QVariant, QStringLiteral("Računi")));
+    QTest::qWait(400);
+    QStringList clipped;
+
+    for (const QString &code : m_mail_ptr->settings()->languageCodes())
+    {
+        m_mail_ptr->settings()->setLanguage(code);
+        field_ptr->setProperty("text", QStringLiteral("a%b"));
+        QMetaObject::invokeMethod(dialog_ptr, "submit");
+        QTest::qWait(60);
+        QStringList texts;
+        findClippedTexts(qvariant_cast<QQuickItem *>(dialog_ptr->property("contentItem")), &texts);
+        findClippedTexts(qvariant_cast<QQuickItem *>(dialog_ptr->property("footer")), &texts);
+        findClippedTexts(qvariant_cast<QQuickItem *>(dialog_ptr->property("header")), &texts);
+
+        for (const QString &text : std::as_const(texts))
+        {
+            clipped.append(code + QLatin1Char(' ') + text);
+        }
+    }
+
+    m_mail_ptr->settings()->setLanguage(QStringLiteral("en"));
+    check(clipped.isEmpty(), QStringLiteral("the folder dialog has room for all languages: ") + clipped.join(QStringLiteral(" | ")));
+    QMetaObject::invokeMethod(dialog_ptr, "close");
+    QTest::qWait(400);
+
+    // Several mails
+    const int total = m_mail_ptr->total();
+    const QVariantList chosen { messages_ptr->get(0).value(QStringLiteral("uid")), messages_ptr->get(1).value(QStringLiteral("uid")), messages_ptr->get(3).value(QStringLiteral("uid")) };
+    QMetaObject::invokeMethod(list_ptr, "setSelection", Q_ARG(QVariant, chosen));
+    QTest::qWait(300);
+    shot(QStringLiteral("24-selected"));
+    QQuickItem *item_ptr = qobject_cast<QQuickItem *>(list_ptr);
+    QTest::mouseClick(window_ptr, Qt::RightButton, Qt::NoModifier, item_ptr->mapToScene(QPointF(150, 30)).toPoint());
+    QTest::qWait(400);
+    check(click(QStringLiteral("Move 3 mails to a folder")), QStringLiteral("the menu can move three mails"));
+    shot(QStringLiteral("24-move"));
+    QQuickItem *target_ptr = nullptr;
+    const auto findTarget = [&target_ptr](auto &&self, QQuickItem *where_ptr) -> void
+    {
+        if (where_ptr->isVisible() && where_ptr->objectName() == QLatin1String("moveTarget") && where_ptr->property("modelData").toMap().value(QStringLiteral("name")) == QLatin1String("2026"))
+        {
+            target_ptr = where_ptr;
+        }
+
+        for (QQuickItem *child_ptr : where_ptr->childItems())
+        {
+            self(self, child_ptr);
+        }
+    };
+    findTarget(findTarget, content_ptr);
+    check(target_ptr != nullptr, QStringLiteral("the new folder is offered"));
+
+    if (target_ptr != nullptr)
+    {
+        QTest::mouseClick(window_ptr, Qt::LeftButton, Qt::NoModifier, target_ptr->mapToScene(QPointF(60, target_ptr->height() / 2)).toPoint());
+    }
+
+    QTest::qWait(700);
+    check(m_mail_ptr->total() == total - 3 && list_ptr->property("selectedCount").toInt() == 0, QStringLiteral("three mails are moved away"));
+    check(findItem(content_ptr, "text", QStringLiteral("3 mails moved to 2026")) != nullptr, QStringLiteral("and a message tells it"));
+    m_mail_ptr->selectFolder(account, QStringLiteral("Ra&AQ0-uni/2026"));
+    QTest::qWait(700);
+    check(m_mail_ptr->total() == 3 && messages_ptr->count() == 3, QStringLiteral("they are in the new folder"));
+
+    // One mail, and a tab with a mail of the folder
+    const uint first = messages_ptr->get(0).value(QStringLiteral("uid")).toUInt();
+    m_mail_ptr->moveMessage(account, m_mail_ptr->currentFolder(), first, QStringLiteral("Ra&AQ0-uni"));
+    QMetaObject::invokeMethod(root_ptr, "openMessageTab", Q_ARG(QVariant, account), Q_ARG(QVariant, m_mail_ptr->currentFolder()),
+                              Q_ARG(QVariant, messages_ptr->get(0).value(QStringLiteral("uid"))), Q_ARG(QVariant, QString()));
+    QTest::qWait(600);
+    check(m_mail_ptr->total() == 2 && qvariant_cast<QObject *>(root_ptr->property("currentPage")) != nullptr, QStringLiteral("one mail is moved, another is open in a tab"));
+
+    // Renaming the folder around the shown one
+    check(!m_mail_ptr->renameFolder(account, QStringLiteral("Trash"), QStringLiteral("Bin")).isEmpty() && has(QStringLiteral("Trash")), QStringLiteral("the trash cannot be renamed"));
+    check(m_mail_ptr->renameFolder(account, QStringLiteral("Ra&AQ0-uni"), QStringLiteral("Bills & more")).isEmpty(), QStringLiteral("a folder can be renamed"));
+    QTest::qWait(900);
+    check(has(QStringLiteral("Bills &- more/2026")) && !has(QStringLiteral("Ra&AQ0-uni")), QStringLiteral("the folder inside moves along"));
+    check(m_mail_ptr->currentFolder() == QLatin1String("Bills &- more/2026") && messages_ptr->count() == 2 && m_mail_ptr->listError().isEmpty(),
+          QStringLiteral("the shown folder stays open"));
+    check(qvariant_cast<QObject *>(root_ptr->property("currentPage")) == nullptr, QStringLiteral("tabs of the old folder are closed"));
+
+    // Deleting
+    m_mail_ptr->deleteFolder(account, QStringLiteral("Trash"));
+    m_mail_ptr->deleteFolder(account, QStringLiteral("Bills &- more"));
+    QTest::qWait(500);
+    check(has(QStringLiteral("Trash")) && has(QStringLiteral("Bills &- more")), QStringLiteral("neither the trash nor a folder with folders is deleted"));
+    check(click(QStringLiteral("2026"), Qt::RightButton) && click(QStringLiteral("Delete folder...")), QStringLiteral("the menu deletes a folder"));
+    shot(QStringLiteral("24-delete"));
+    check(has(QStringLiteral("Bills &- more/2026")), QStringLiteral("but asks first"));
+    click(QStringLiteral("Yes"));
+    QTest::qWait(900);
+    check(!has(QStringLiteral("Bills &- more/2026")) && m_mail_ptr->currentFolder() == QLatin1String("INBOX") && m_mail_ptr->listError().isEmpty(),
+          QStringLiteral("then it is gone and the inbox is shown"));
+    m_mail_ptr->deleteFolder(account, QStringLiteral("Bills &- more"));
+    QTest::qWait(700);
+    check(!has(QStringLiteral("Bills &- more")), QStringLiteral("the outer folder can be deleted now"));
+
+    // Restores what the next step expects: a mail being written
+    QMetaObject::invokeMethod(root_ptr, "compose", Q_ARG(QVariant, QVariantMap()));
+    QTest::qWait(300);
+}
+
 void TestDriver::checkContactTypes()
 {
     ContactStore *contacts_ptr = m_mail_ptr->contacts();
@@ -1600,6 +1772,10 @@ void TestDriver::next()
     }
 
     case 28:
+        checkFolders();
+        break;
+
+    case 29:
         checkLanguages();
         break;
 

@@ -105,6 +105,11 @@ private:
     void checkLanguages();
 
     /*
+     * Creates, renames and deletes folders and moves mails between them.
+     */
+    void checkFolders();
+
+    /*
      * Opens an attachment of the shown mail with another program.
      *
      * Parameters:

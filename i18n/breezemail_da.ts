@@ -507,6 +507,37 @@ Qt er et varemærke tilhørende The Qt Company Ltd.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Omdøb mappe</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Ny mappe</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>I mappen %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Navn</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Omdøb</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Opret</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuller</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt er et varemærke tilhørende The Qt Company Ltd.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Mapperne kan ikke læses: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Dette navn kan ikke bruges. Det må ikke indeholde %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Der findes allerede en mappe med dette navn.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt er et varemærke tilhørende The Qt Company Ltd.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>Pålogningen blev afbrudt.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Denne mappe indeholder andre mapper. Slet dem først.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -829,6 +872,21 @@ Kontrollér, at IMAP er slået til i Outlook.com &gt; Indstillinger &gt; Mail &g
     <message>
         <source>They cannot be brought back.</source>
         <translation>De kan ikke gendannes.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>%n mail flyttet til mappen %1</numerusform>
+            <numerusform>%n mails flyttet til mappen %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Slet denne mappe?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>Mappen %1 og alle mails i den slettes for altid. De kan ikke gendannes.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1018,6 +1076,17 @@ Kontrollér, at IMAP er slået til i Outlook.com &gt; Indstillinger &gt; Mail &g
     <message>
         <source>Remove flag</source>
         <translation>Fjern flag</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Flyt %n mail til en mappe</numerusform>
+            <numerusform>Flyt %n mails til en mappe</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Flyt til en mappe</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1732,6 +1801,18 @@ Kontrollér, at IMAP er slået til i Outlook.com &gt; Indstillinger &gt; Mail &g
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Ny mappe indeni...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Omdøb mappe...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Slet mappe...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Klik for at logge på</translation>
     </message>
@@ -1746,6 +1827,10 @@ Kontrollér, at IMAP er slået til i Outlook.com &gt; Indstillinger &gt; Mail &g
     <message>
         <source>Account</source>
         <translation>Konto</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Ny mappe...</translation>
     </message>
     <message>
         <source>Edit account...</source>

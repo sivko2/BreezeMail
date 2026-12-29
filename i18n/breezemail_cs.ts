@@ -507,6 +507,37 @@ Qt je ochranná známka společnosti The Qt Company Ltd.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Přejmenovat složku</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Nová složka</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>Ve složce %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Jméno</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Přejmenovat</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Vytvořit</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt je ochranná známka společnosti The Qt Company Ltd.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Složky nelze načíst: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Tento název nelze použít. Nesmí obsahovat %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Složka s tímto názvem už existuje.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt je ochranná známka společnosti The Qt Company Ltd.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>Přihlášení bylo přerušeno.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Tato složka obsahuje další složky. Nejprve smažte je.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -832,6 +875,22 @@ Zkontrolujte, že je IMAP zapnutý v Outlook.com &gt; Nastavení &gt; Pošta &gt
     <message>
         <source>They cannot be brought back.</source>
         <translation>Nebude možné je obnovit.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>%n zpráva přesunuta do složky %1</numerusform>
+            <numerusform>%n zprávy přesunuty do složky %1</numerusform>
+            <numerusform>%n zpráv přesunuto do složky %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Smazat tuto složku?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>Složka %1 a všechny zprávy v ní budou trvale smazány. Nebude možné je obnovit.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1027,6 +1086,18 @@ Zkontrolujte, že je IMAP zapnutý v Outlook.com &gt; Nastavení &gt; Pošta &gt
     <message>
         <source>Remove flag</source>
         <translation>Odebrat příznak</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Přesunout %n zprávu do složky</numerusform>
+            <numerusform>Přesunout %n zprávy do složky</numerusform>
+            <numerusform>Přesunout %n zpráv do složky</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Přesunout do složky</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1746,6 +1817,18 @@ Zkontrolujte, že je IMAP zapnutý v Outlook.com &gt; Nastavení &gt; Pošta &gt
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Nová složka uvnitř...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Přejmenovat složku...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Smazat složku...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Klikněte pro přihlášení</translation>
     </message>
@@ -1760,6 +1843,10 @@ Zkontrolujte, že je IMAP zapnutý v Outlook.com &gt; Nastavení &gt; Pošta &gt
     <message>
         <source>Account</source>
         <translation>Účet</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Nová složka...</translation>
     </message>
     <message>
         <source>Edit account...</source>

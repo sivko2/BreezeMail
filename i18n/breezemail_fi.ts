@@ -507,6 +507,37 @@ Qt on The Qt Company Ltd:n tavaramerkki.</translation>
     </message>
 </context>
 <context>
+    <name>FolderDialog</name>
+    <message>
+        <source>Rename folder</source>
+        <translation>Nimeä kansio uudelleen</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Uusi kansio</translation>
+    </message>
+    <message>
+        <source>Inside the folder %1</source>
+        <translation>Kansiossa %1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nimi</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Nimeä uudelleen</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Luo</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Peruuta</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Tip</source>
@@ -586,6 +617,14 @@ Qt on The Qt Company Ltd:n tavaramerkki.</translation>
     <message>
         <source>The folders cannot be read: %1</source>
         <translation>Kansioita ei voi lukea: %1</translation>
+    </message>
+    <message>
+        <source>This name cannot be used. It must not contain %1</source>
+        <translation>Tätä nimeä ei voi käyttää. Siinä ei saa olla merkkejä %1</translation>
+    </message>
+    <message>
+        <source>There is already a folder with this name.</source>
+        <translation>Tämänniminen kansio on jo olemassa.</translation>
     </message>
 </context>
 <context>
@@ -682,6 +721,10 @@ Qt on The Qt Company Ltd:n tavaramerkki.</translation>
     <message>
         <source>The sign-in was interrupted.</source>
         <translation>Kirjautuminen keskeytyi.</translation>
+    </message>
+    <message>
+        <source>This folder contains other folders. Delete them first.</source>
+        <translation>Tämä kansio sisältää muita kansioita. Poista ne ensin.</translation>
     </message>
     <message>
         <source>Inbox</source>
@@ -829,6 +872,21 @@ Tarkista, että IMAP on käytössä kohdassa Outlook.com &gt; Asetukset &gt; Sä
     <message>
         <source>They cannot be brought back.</source>
         <translation>Niitä ei voi palauttaa.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mail(s) moved to %1</source>
+        <translation>
+            <numerusform>%n viesti siirretty kansioon %1</numerusform>
+            <numerusform>%n viestiä siirretty kansioon %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete this folder?</source>
+        <translation>Poistetaanko tämä kansio?</translation>
+    </message>
+    <message>
+        <source>The folder %1 and all mails in it are deleted for good. They cannot be brought back.</source>
+        <translation>Kansio %1 ja kaikki sen viestit poistetaan pysyvästi. Niitä ei voi palauttaa.</translation>
     </message>
     <message>
         <source>Burn everything?</source>
@@ -1018,6 +1076,17 @@ Tarkista, että IMAP on käytössä kohdassa Outlook.com &gt; Asetukset &gt; Sä
     <message>
         <source>Remove flag</source>
         <translation>Poista lippu</translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n mail(s) to a folder</source>
+        <translation>
+            <numerusform>Siirrä %n viesti kansioon</numerusform>
+            <numerusform>Siirrä %n viestiä kansioon</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Move to a folder</source>
+        <translation>Siirrä kansioon</translation>
     </message>
     <message numerus="yes">
         <source>Delete %n mail(s)</source>
@@ -1732,6 +1801,18 @@ Tarkista, että IMAP on käytössä kohdassa Outlook.com &gt; Asetukset &gt; Sä
 <context>
     <name>Sidebar</name>
     <message>
+        <source>New folder inside...</source>
+        <translation>Uusi kansio tähän...</translation>
+    </message>
+    <message>
+        <source>Rename folder...</source>
+        <translation>Nimeä kansio uudelleen...</translation>
+    </message>
+    <message>
+        <source>Delete folder...</source>
+        <translation>Poista kansio...</translation>
+    </message>
+    <message>
         <source>Click to sign in</source>
         <translation>Kirjaudu napsauttamalla</translation>
     </message>
@@ -1746,6 +1827,10 @@ Tarkista, että IMAP on käytössä kohdassa Outlook.com &gt; Asetukset &gt; Sä
     <message>
         <source>Account</source>
         <translation>Tili</translation>
+    </message>
+    <message>
+        <source>New folder...</source>
+        <translation>Uusi kansio...</translation>
     </message>
     <message>
         <source>Edit account...</source>

@@ -224,6 +224,32 @@ ApplicationWindow {
             remove()
     }
 
+    // Moves the selected mails of the list to another folder of the account
+    function moveSelected(path) {
+        var uids = messageList.selection()
+        var target = Mail.foldersOf(Mail.currentAccount).find(function(entry) { return entry.path === path })
+        if (uids.length === 0 || !target)
+            return
+        var account = Mail.currentAccount
+        var folder = Mail.currentFolder
+        messageList.clearSelection()
+        preview.forget()
+        Mail.moveMessages(account, folder, uids, path)
+        toast.show(qsTr("%n mail(s) moved to %1", "", uids.length).arg(target.name))
+    }
+
+    // Asks for the name of a new folder; the parent is empty at the top
+    function createFolder(account, parentPath, parentName) { folderDialog.create(account, parentPath, parentName) }
+
+    // Asks for another name of a folder
+    function renameFolder(account, path, name) { folderDialog.rename(account, path, name) }
+
+    // Deletes a folder after a question
+    function deleteFolder(account, path, name) {
+        ask(qsTr("Delete this folder?"), qsTr("The folder %1 and all mails in it are deleted for good. They cannot be brought back.").arg(name),
+            function() { Mail.deleteFolder(account, path) })
+    }
+
     // Signs out and wipes everything from memory
     function burn() {
         ask(qsTr("Burn everything?"),
@@ -331,6 +357,14 @@ ApplicationWindow {
             for (var i = tabs.count - 1; i >= 0; --i) {
                 var values = mainWindow.tabValues[tabs.get(i).number]
                 if (tabs.get(i).kind === "message" && values.account === account && values.folder === folder && values.uid === uid)
+                    mainWindow.removeTab(tabs.get(i).number)
+            }
+        }
+
+        function onFolderGone(account, folder) {
+            for (var i = tabs.count - 1; i >= 0; --i) {
+                var values = mainWindow.tabValues[tabs.get(i).number]
+                if (tabs.get(i).kind === "message" && values.account === account && values.folder === folder)
                     mainWindow.removeTab(tabs.get(i).number)
             }
         }
@@ -707,6 +741,7 @@ ApplicationWindow {
     LinkDialog { id: linkDialog }
     WriteDialog { id: writeDialog; objectName: "writeDialog"; host: mainWindow }
     PasswordDialog { id: passwordDialog }
+    FolderDialog { id: folderDialog; objectName: "folderDialog" }
     CertificateDialog { id: certificateDialog }
 
     // Shows the encryption of an account's connection
