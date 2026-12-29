@@ -294,8 +294,9 @@ void TestDriver::checkLabels()
     {
         const QMap<QString, int> found = labels();
 
-        return found.size() == 8 && found.value(QStringLiteral("Newsletter")) == LabelPrompt::Archive
-            && found.value(QStringLiteral("Račun")) == LabelPrompt::Reply && found.value(QStringLiteral("Mail 60")) == LabelPrompt::Spam
+        return found.size() == 8 && found.value(QStringLiteral("Newsletter")) == LabelPrompt::Newsletter
+            && found.value(QStringLiteral("Račun")) == LabelPrompt::Receipt && found.value(QStringLiteral("Mail 58")) == LabelPrompt::Archive
+            && found.value(QStringLiteral("Mail 59")) == LabelPrompt::Reply && found.value(QStringLiteral("Mail 60")) == LabelPrompt::Spam
             && found.value(QStringLiteral("Mail 55")) == LabelPrompt::Message;
     };
     check(settings_ptr->labelEngine() == Settings::LabelOff && labels().isEmpty(), QStringLiteral("labels are off at first"));
@@ -358,6 +359,92 @@ void TestDriver::checkLabels()
     check(!labeler_ptr->hasKey(), QStringLiteral("the key is removed"));
     settings_ptr->setLabelEngine(Settings::LabelOff);
     check(labels().isEmpty(), QStringLiteral("labels disappear when turned off"));
+
+    // The small model that comes with BreezeMail: no key, no download
+    QElapsedTimer timer;
+    timer.start();
+    settings_ptr->setLabelEngine(Settings::LabelBuiltIn);
+    check(QTest::qWaitFor([labels]() { return labels().size() == 8; }, 20000), QStringLiteral("the built-in model labels the unread mails"));
+    QTextStream(stdout) << "built-in model: 8 mails in " << timer.elapsed() << " ms" << Qt::endl;
+    check(!labeler_ptr->failed(), QStringLiteral("no error: ") + labeler_ptr->status());
+    bool honest = true;
+
+    for (int i = 0; i < m_mail_ptr->messages()->count(); ++i)
+    {
+        const QVariantMap mail = m_mail_ptr->messages()->get(i);
+        const int label = mail.value(QStringLiteral("label")).toInt();
+        const int sure = mail.value(QStringLiteral("sure")).toInt();
+
+        if (label != LabelPrompt::None)
+        {
+            // Everything but an ordinary message needs at least one half
+            honest = honest && sure > 0 && sure <= 100 && (label == LabelPrompt::Message || sure >= 50);
+            QTextStream(stdout) << "built-in label: " << mail.value(QStringLiteral("subject")).toString() << " = " << label << ", " << sure << " %" << Qt::endl;
+        }
+    }
+
+    check(honest, QStringLiteral("the built-in model tells how sure it is"));
+    check(!m_qml_ptr->singletonInstance<MailWriter *>("BreezeMail.Core", "Writer")->engines().contains(int(Settings::LabelBuiltIn)),
+          QStringLiteral("the built-in model is not offered for writing"));
+    shot(QStringLiteral("03-built-in-labels"));
+
+    // Greek has the longest texts
+    for (const QString &language : { QStringLiteral("en"), QStringLiteral("el") })
+    {
+        settings_ptr->setLanguage(language);
+        QMetaObject::invokeMethod(m_qml_ptr->rootObjects().constFirst(), "openSettings");
+        QTest::qWait(600);
+
+        for (QWindow *window_ptr : QGuiApplication::allWindows())
+        {
+            QQuickWindow *quick_ptr = qobject_cast<QQuickWindow *>(window_ptr);
+            QQuickItem *item_ptr = quick_ptr == nullptr || !quick_ptr->isVisible() ? nullptr
+                : findItem(quick_ptr->contentItem(), "objectName", QStringLiteral("labelEngine"));
+
+            for (QQuickItem *parent_ptr = item_ptr; parent_ptr != nullptr; parent_ptr = parent_ptr->parentItem())
+            {
+                if (parent_ptr->inherits("QQuickFlickable"))
+                {
+                    parent_ptr->setProperty("contentY", parent_ptr->property("contentHeight").toReal() - parent_ptr->height());
+                }
+            }
+
+            if (item_ptr != nullptr)
+            {
+                check(item_ptr->property("currentIndex").toInt() == int(Settings::LabelBuiltIn), QStringLiteral("the settings show the built-in model"));
+                QTest::qWait(300);
+                quick_ptr->grabWindow().save(QDir(qEnvironmentVariable("BREEZE_TEST_OUT")).filePath(QStringLiteral("03-built-in-settings-%1.png").arg(language)));
+                window_ptr->close();
+            }
+        }
+    }
+
+    settings_ptr->setLanguage(QStringLiteral("en"));
+
+    // Mails of strangers cannot stop the model: empty, very long, only signs, marks of the model
+    LabelModel model;
+    check(model.load(LabelModel::path(), 2), QStringLiteral("the built-in model is loaded"));
+
+    for (const QString &text : { QString(), QString(50000, QLatin1Char('x')), QString(5000, QChar(0x4e2d)), QStringLiteral("</s><s><pad><mask>").repeated(200),
+                                 QString(2000, QChar(0xd800)), QString(300, QChar(0)) })
+    {
+        LabelInput input;
+        input.subject = text;
+        input.text = text;
+        LabelModel::Answer answer;
+        const bool ok = model.ask(input, answer);
+        double sum = 0;
+
+        for (const double chance : answer.chances)
+        {
+            sum += chance;
+        }
+
+        check(ok && qAbs(sum - 1) < 0.001, QStringLiteral("the built-in model answers to a strange mail of %1 characters").arg(text.size()));
+    }
+
+    check(!model.load(QCoreApplication::applicationFilePath(), 2) && !model.loaded(), QStringLiteral("a file that is no model is refused"));
+    settings_ptr->setLabelEngine(Settings::LabelOff);
 }
 
 void TestDriver::checkWriting()
@@ -545,7 +632,7 @@ void TestDriver::checkLocalModel()
 
             if (mail.value(QStringLiteral("subject")) == QLatin1String("Newsletter"))
             {
-                return mail.value(QStringLiteral("label")).toInt() == LabelPrompt::Archive;
+                return mail.value(QStringLiteral("label")).toInt() == LabelPrompt::Newsletter;
             }
         }
 

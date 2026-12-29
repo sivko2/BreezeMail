@@ -25,18 +25,20 @@ struct LabelInput
 };
 
 // Asks language models for the kind of a mail and reads their answers. A mail comes from
-// strangers and may try to talk to the model; the answer can only be one of four words, and
+// strangers and may try to talk to the model; the answer can only be one of six words, and
 // BreezeMail only shows it.
 namespace LabelPrompt
 {
     // Kind of a mail
     enum Label
     {
-        None = 0,      // Not known
-        Reply = 1,     // The sender expects an answer
-        Message = 2,   // Worth reading, no answer needed
-        Archive = 3,   // Receipts, notifications, newsletters
-        Spam = 4       // Unwanted advertising or fraud
+        None = 0,       // Not known
+        Reply = 1,      // The sender expects an answer
+        Message = 2,    // Worth reading, no answer needed
+        Archive = 3,    // Notifications and other routine mail
+        Newsletter = 4, // News and offers the reader signed up for
+        Receipt = 5,    // Receipts, invoices, confirmed orders
+        Spam = 6        // Unwanted advertising or fraud
     };
 
     /*
@@ -62,6 +64,18 @@ namespace LabelPrompt
      * Returns: Text.
      */
     QString describe(const LabelInput &input);
+
+    /*
+     * Chooses the label that is shown for the answer of a model on this computer. A mail is an ordinary message
+     * unless the model is sure enough of something else.
+     *
+     * Parameters:
+     * - best: Most probable label.
+     * - sure: Its probability, 0 to 1.
+     *
+     * Returns: Label.
+     */
+    Label choose(Label best, double sure);
 
     /*
      * Builds a request for Claude (Messages API of Anthropic).

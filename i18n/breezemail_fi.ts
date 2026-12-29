@@ -626,6 +626,10 @@ Qt on The Qt Company Ltd:n tavaramerkki.</translation>
         <translation>Kielimalli ei antanut vastausta.</translation>
     </message>
     <message>
+        <source>The built-in label model does not work. Install BreezeMail again.</source>
+        <translation>Sisäänrakennettu merkintämalli ei toimi. Asenna BreezeMail uudelleen.</translation>
+    </message>
+    <message>
         <source>The language model was stopped.</source>
         <translation>Kielimalli pysäytettiin.</translation>
     </message>
@@ -758,6 +762,17 @@ Tarkista, että IMAP on käytössä kohdassa Outlook.com &gt; Asetukset &gt; Sä
     <message>
         <source>New mail</source>
         <translation>Uutta postia</translation>
+    </message>
+</context>
+<context>
+    <name>MailWriter</name>
+    <message>
+        <source>The language model is not set up any more.</source>
+        <translation>Kielimallia ei ole enää määritetty.</translation>
+    </message>
+    <message>
+        <source>The language model wrote no usable text.</source>
+        <translation>Kielimalli ei kirjoittanut käyttökelpoista tekstiä.</translation>
     </message>
 </context>
 <context>
@@ -938,6 +953,14 @@ Tarkista, että IMAP on käytössä kohdassa Outlook.com &gt; Asetukset &gt; Sä
         <translation>ARKISTO</translation>
     </message>
     <message>
+        <source>NEWSLETTER</source>
+        <translation>UUTISKIRJE</translation>
+    </message>
+    <message>
+        <source>RECEIPT</source>
+        <translation>KUITTI</translation>
+    </message>
+    <message>
         <source>SPAM</source>
         <translation>ROSKA</translation>
     </message>
@@ -993,6 +1016,10 @@ Tarkista, että IMAP on käytössä kohdassa Outlook.com &gt; Asetukset &gt; Sä
     <message>
         <source>(no subject)</source>
         <translation>(ei aihetta)</translation>
+    </message>
+    <message>
+        <source>%1 % sure</source>
+        <translation>Varmuus %1 %</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -1486,6 +1513,10 @@ Tarkista, että IMAP on käytössä kohdassa Outlook.com &gt; Asetukset &gt; Sä
         <translation>Tämän tietokoneen malli</translation>
     </message>
     <message>
+        <source>Built-in small model (fast)</source>
+        <translation>Sisäänrakennettu pieni malli (nopea)</translation>
+    </message>
+    <message>
         <source>Direct (DNS over HTTPS)</source>
         <translation>Suora (DNS HTTPS:n kautta)</translation>
     </message>
@@ -1593,12 +1624,16 @@ Tarkista, että IMAP on käytössä kohdassa Outlook.com &gt; Asetukset &gt; Sä
         <translation>Merkitse viestit</translation>
     </message>
     <message>
-        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
-        <translation>Oletuksena pois. Kielimalli voi merkitä saapuneiden lukemattomat viestit: VASTAA (odottaa vastausta), ARKISTO tai ROSKA (mahdollista roskapostia) ja kaikki muut OK (viesti); ??? tarkoittaa, ettei viestiä ole vielä tarkistettu. Se vain merkitsee: mitään ei siirretä tai poisteta.</translation>
+        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
+        <translation>Oletuksena pois. Kielimalli voi merkitä saapuneiden lukemattomat viestit: VASTAA (odottaa vastausta), ARKISTO, UUTISKIRJE, KUITTI tai ROSKA (mahdollista roskapostia) ja kaikki muut OK (viesti); ??? tarkoittaa, ettei viestiä ole vielä tarkistettu. Se vain merkitsee: mitään ei siirretä tai poisteta.</translation>
     </message>
     <message>
         <source>Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.</source>
         <translation>Viestisi pysyvät tällä tietokoneella. Malli ladataan kerran Hugging Face -palvelusta, joka näkee silloin verkko-osoitteesi ja valitsemasi mallin mutta ei mitään viesteistäsi. Merkinnät ilmestyvät yksi kerrallaan, kukin muutamassa sekunnissa.</translation>
+    </message>
+    <message>
+        <source>Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.</source>
+        <translation>Viestisi pysyvät tällä tietokoneella, eikä mitään ladata. Pieni malli tulee BreezeMailin mukana ja tarvitsee viestiin vain hetken. Osoita merkintää, niin näet, kuinka varma se on.</translation>
     </message>
     <message>
         <source>The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.</source>
@@ -1868,17 +1903,6 @@ Tarkista, että IMAP on käytössä kohdassa Outlook.com &gt; Asetukset &gt; Sä
     <message>
         <source>No</source>
         <translation>Ei</translation>
-    </message>
-</context>
-<context>
-    <name>MailWriter</name>
-    <message>
-        <source>The language model is not set up any more.</source>
-        <translation>Kielimallia ei ole enää määritetty.</translation>
-    </message>
-    <message>
-        <source>The language model wrote no usable text.</source>
-        <translation>Kielimalli ei kirjoittanut käyttökelpoista tekstiä.</translation>
     </message>
 </context>
 </TS>

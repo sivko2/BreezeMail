@@ -14,7 +14,7 @@ struct llama_context;
 struct llama_model;
 
 // A small language model on this computer (llama.cpp), on the graphics card or the processor. For a label it never
-// writes text: after one step the probabilities of the letters A to D are compared. It writes
+// writes text: after one step the probabilities of the letters A to F are compared. It writes
 // only when the user wants the text of a new mail. All functions of one object have to be
 // called from the same thread.
 class LocalModel
@@ -35,9 +35,9 @@ public:
     {
         // Most probable label
         LabelPrompt::Label label = LabelPrompt::None;
-        // Its share among the four labels, 0 to 1
+        // Its share among all labels, 0 to 1
         double sure = 0;
-        // Share of the four letters among everything the model could say; low when a prompt does not fit the model
+        // Share of the letters among everything the model could say; low when a prompt does not fit the model
         double share = 0;
         // Length of the mail in tokens
         int tokens = 0;
@@ -52,6 +52,12 @@ public:
      * Returns: True when the processor has the instructions the library was built for (AVX2 and others).
      */
     static bool supported();
+
+    /*
+     * Loads the parts of llama.cpp for the processor and for graphics cards, once. They are taken from the folder
+     * of BreezeMail only. The one for graphics cards is missing without Vulkan. Needs a supported processor.
+     */
+    static void loadBackends();
 
     /*
      * Looks for a graphics card with enough free memory: first one of its own, then the graphics of the processor.
@@ -139,6 +145,8 @@ private:
     std::vector<uint8_t> m_state;
     // Length of the instructions in tokens
     int m_prefix = 0;
+    // Number of labels
+    static const int LABEL_COUNT = 6;
     // Tokens of the letters
-    std::vector<int32_t> m_letters[4];
+    std::vector<int32_t> m_letters[LABEL_COUNT];
 };

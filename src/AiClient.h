@@ -25,6 +25,8 @@ struct AiResult
     QString error;
     // Label of the mail
     LabelPrompt::Label label = LabelPrompt::None;
+    // How probable the label is, in percent; 0 when the model does not tell it honestly
+    int sure = 0;
     // Text of a new mail
     QString text;
     // Models the user can choose

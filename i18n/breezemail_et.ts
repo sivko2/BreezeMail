@@ -626,6 +626,10 @@ Qt on ettevõtte The Qt Company Ltd. kaubamärk.</translation>
         <translation>Keelemudel ei andnud vastust.</translation>
     </message>
     <message>
+        <source>The built-in label model does not work. Install BreezeMail again.</source>
+        <translation>Sisseehitatud siltide mudel ei tööta. Paigalda BreezeMail uuesti.</translation>
+    </message>
+    <message>
         <source>The language model was stopped.</source>
         <translation>Keelemudel peatati.</translation>
     </message>
@@ -758,6 +762,17 @@ Kontrolli, et IMAP on sisse lülitatud: Outlook.com &gt; Sätted &gt; Meil &gt; 
     <message>
         <source>New mail</source>
         <translation>Uus meil</translation>
+    </message>
+</context>
+<context>
+    <name>MailWriter</name>
+    <message>
+        <source>The language model is not set up any more.</source>
+        <translation>Keelemudel ei ole enam seadistatud.</translation>
+    </message>
+    <message>
+        <source>The language model wrote no usable text.</source>
+        <translation>Keelemudel ei kirjutanud kasutatavat teksti.</translation>
     </message>
 </context>
 <context>
@@ -938,6 +953,14 @@ Kontrolli, et IMAP on sisse lülitatud: Outlook.com &gt; Sätted &gt; Meil &gt; 
         <translation>ARHIIV</translation>
     </message>
     <message>
+        <source>NEWSLETTER</source>
+        <translation>UUDISKIRI</translation>
+    </message>
+    <message>
+        <source>RECEIPT</source>
+        <translation>KVIITUNG</translation>
+    </message>
+    <message>
         <source>SPAM</source>
         <translation>RÄMPS</translation>
     </message>
@@ -993,6 +1016,10 @@ Kontrolli, et IMAP on sisse lülitatud: Outlook.com &gt; Sätted &gt; Meil &gt; 
     <message>
         <source>(no subject)</source>
         <translation>(teema puudub)</translation>
+    </message>
+    <message>
+        <source>%1 % sure</source>
+        <translation>Kindlus %1 %</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -1486,6 +1513,10 @@ Kontrolli, et IMAP on sisse lülitatud: Outlook.com &gt; Sätted &gt; Meil &gt; 
         <translation>Mudel selles arvutis</translation>
     </message>
     <message>
+        <source>Built-in small model (fast)</source>
+        <translation>Sisseehitatud väike mudel (kiire)</translation>
+    </message>
+    <message>
         <source>Direct (DNS over HTTPS)</source>
         <translation>Otse (DNS üle HTTPS-i)</translation>
     </message>
@@ -1593,12 +1624,16 @@ Kontrolli, et IMAP on sisse lülitatud: Outlook.com &gt; Sätted &gt; Meil &gt; 
         <translation>Sildista kirju</translation>
     </message>
     <message>
-        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
-        <translation>Vaikimisi väljas. Keelemudel võib märkida sisendkausta lugemata kirjad siltidega VASTA (ootab vastust), ARHIIV või RÄMPS (võimalik rämpspost) ja kõik teised sildiga OK (kiri); ??? tähendab, et kirja ei ole veel kontrollitud. See ainult märgib: midagi ei teisaldata ega kustutata.</translation>
+        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
+        <translation>Vaikimisi väljas. Keelemudel võib märkida sisendkausta lugemata kirjad siltidega VASTA (ootab vastust), ARHIIV, UUDISKIRI, KVIITUNG või RÄMPS (võimalik rämpspost) ja kõik teised sildiga OK (kiri); ??? tähendab, et kirja ei ole veel kontrollitud. See ainult märgib: midagi ei teisaldata ega kustutata.</translation>
     </message>
     <message>
         <source>Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.</source>
         <translation>Sinu kirjad jäävad sellesse arvutisse. Mudel laaditakse üks kord alla teenusest Hugging Face, kus nähakse siis sinu internetiaadressi ja valitud mudelit, kuid mitte midagi sinu kirjade kohta. Sildid ilmuvad üksteise järel, igaüks mõne sekundiga.</translation>
+    </message>
+    <message>
+        <source>Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.</source>
+        <translation>Sinu kirjad jäävad sellesse arvutisse ja midagi ei laadita alla. Väike mudel on BreezeMailiga kaasas ja vajab kirja jaoks vaid hetke. Osuta sildile, et näha, kui kindel see on.</translation>
     </message>
     <message>
         <source>The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.</source>
@@ -1868,17 +1903,6 @@ Kontrolli, et IMAP on sisse lülitatud: Outlook.com &gt; Sätted &gt; Meil &gt; 
     <message>
         <source>No</source>
         <translation>Ei</translation>
-    </message>
-</context>
-<context>
-    <name>MailWriter</name>
-    <message>
-        <source>The language model is not set up any more.</source>
-        <translation>Keelemudel ei ole enam seadistatud.</translation>
-    </message>
-    <message>
-        <source>The language model wrote no usable text.</source>
-        <translation>Keelemudel ei kirjutanud kasutatavat teksti.</translation>
     </message>
 </context>
 </TS>

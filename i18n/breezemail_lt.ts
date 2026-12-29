@@ -626,6 +626,10 @@ Qt yra The Qt Company Ltd. prekių ženklas.</translation>
         <translation>Kalbos modelis nepateikė atsakymo.</translation>
     </message>
     <message>
+        <source>The built-in label model does not work. Install BreezeMail again.</source>
+        <translation>Integruotas žymų modelis neveikia. Įdiekite BreezeMail iš naujo.</translation>
+    </message>
+    <message>
         <source>The language model was stopped.</source>
         <translation>Kalbos modelis buvo sustabdytas.</translation>
     </message>
@@ -758,6 +762,17 @@ Patikrinkite, ar IMAP įjungtas: Outlook.com &gt; Parametrai &gt; Paštas &gt; P
     <message>
         <source>New mail</source>
         <translation>Naujas paštas</translation>
+    </message>
+</context>
+<context>
+    <name>MailWriter</name>
+    <message>
+        <source>The language model is not set up any more.</source>
+        <translation>Kalbos modelis nebenustatytas.</translation>
+    </message>
+    <message>
+        <source>The language model wrote no usable text.</source>
+        <translation>Kalbos modelis neparašė tinkamo teksto.</translation>
     </message>
 </context>
 <context>
@@ -942,6 +957,14 @@ Patikrinkite, ar IMAP įjungtas: Outlook.com &gt; Parametrai &gt; Paštas &gt; P
         <translation>ARCHYVAS</translation>
     </message>
     <message>
+        <source>NEWSLETTER</source>
+        <translation>NAUJIENLAIŠKIS</translation>
+    </message>
+    <message>
+        <source>RECEIPT</source>
+        <translation>KVITAS</translation>
+    </message>
+    <message>
         <source>SPAM</source>
         <translation>ŠLAMŠTAS</translation>
     </message>
@@ -1000,6 +1023,10 @@ Patikrinkite, ar IMAP įjungtas: Outlook.com &gt; Parametrai &gt; Paštas &gt; P
     <message>
         <source>(no subject)</source>
         <translation>(be temos)</translation>
+    </message>
+    <message>
+        <source>%1 % sure</source>
+        <translation>Tikrumas %1 %</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -1497,6 +1524,10 @@ Patikrinkite, ar IMAP įjungtas: Outlook.com &gt; Parametrai &gt; Paštas &gt; P
         <translation>Modelis šiame kompiuteryje</translation>
     </message>
     <message>
+        <source>Built-in small model (fast)</source>
+        <translation>Integruotas mažas modelis (greitas)</translation>
+    </message>
+    <message>
         <source>Direct (DNS over HTTPS)</source>
         <translation>Tiesiogiai (DNS per HTTPS)</translation>
     </message>
@@ -1604,12 +1635,16 @@ Patikrinkite, ar IMAP įjungtas: Outlook.com &gt; Parametrai &gt; Paštas &gt; P
         <translation>Žymėti laiškus naudojant</translation>
     </message>
     <message>
-        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
-        <translation>Pagal numatymą išjungta. Kalbos modelis gali neskaitytus gautus laiškus pažymėti ATSAKYTI (laukia atsakymo), ARCHYVAS arba ŠLAMŠTAS (galimas šlamštas), o visus kitus – OK (laiškas); ??? reiškia, kad dar nepatikrinta. Jis tik pažymi: niekas neperkeliama ir neištrinama.</translation>
+        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
+        <translation>Pagal numatymą išjungta. Kalbos modelis gali neskaitytus gautus laiškus pažymėti ATSAKYTI (laukia atsakymo), ARCHYVAS, NAUJIENLAIŠKIS, KVITAS arba ŠLAMŠTAS (galimas šlamštas), o visus kitus – OK (laiškas); ??? reiškia, kad dar nepatikrinta. Jis tik pažymi: niekas neperkeliama ir neištrinama.</translation>
     </message>
     <message>
         <source>Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.</source>
         <translation>Jūsų laiškai lieka šiame kompiuteryje. Modelis vieną kartą atsisiunčiamas iš Hugging Face, kuri tada mato jūsų interneto adresą ir pasirinktą modelį, bet nieko apie laiškus. Žymos atsiranda viena po kitos, kiekviena per kelias sekundes.</translation>
+    </message>
+    <message>
+        <source>Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.</source>
+        <translation>Jūsų laiškai lieka šiame kompiuteryje ir niekas neatsisiunčiama. Mažas modelis pateikiamas kartu su BreezeMail ir laiškui jam reikia tik akimirkos. Užveskite žymeklį ant žymos ir pamatysite, kiek jis tikras.</translation>
     </message>
     <message>
         <source>The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.</source>
@@ -1880,17 +1915,6 @@ Patikrinkite, ar IMAP įjungtas: Outlook.com &gt; Parametrai &gt; Paštas &gt; P
     <message>
         <source>No</source>
         <translation>Ne</translation>
-    </message>
-</context>
-<context>
-    <name>MailWriter</name>
-    <message>
-        <source>The language model is not set up any more.</source>
-        <translation>Kalbos modelis nebenustatytas.</translation>
-    </message>
-    <message>
-        <source>The language model wrote no usable text.</source>
-        <translation>Kalbos modelis neparašė tinkamo teksto.</translation>
     </message>
 </context>
 </TS>

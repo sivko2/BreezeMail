@@ -53,7 +53,8 @@ public:
         LabelOff = 0,      // No labels, no mail leaves BreezeMail
         LabelClaude = 1,   // Claude of Anthropic
         LabelOpenAi = 2,   // ChatGPT of OpenAI
-        LabelLocal = 3     // A model on this computer (see ModelStore)
+        LabelLocal = 3,    // A model on this computer (see ModelStore)
+        LabelBuiltIn = 4   // The small model that comes with BreezeMail (see LabelModel); it cannot write texts
     };
     Q_ENUM(LabelEngine)
 

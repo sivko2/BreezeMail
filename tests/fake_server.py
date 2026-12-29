@@ -118,7 +118,7 @@ def ai_service(line, head):
         assert claude or request["store"] is False
         assert "test@example.com" not in text and "bor@example.si" not in text and "report.pdf" not in text, text
         subject = re.search(r"^Subject: (.*)$", text, re.M)[1]
-        label = {"Newsletter": "archive", "Račun": "reply", "Mail 60": "spam"}.get(subject, "message")
+        label = {"Newsletter": "newsletter", "Račun": "receipt", "Mail 58": "archive", "Mail 59": "reply", "Mail 60": "spam"}.get(subject, "message")
         print("AI", "claude" if claude else "openai", request["model"], subject, label, flush=True)
         # A new mail: names the kind of text, with a mark that turns the direction of text
         words = "Draft: " + re.search(r"^Kind of text: ([\w ]+)", task, re.M)[1] + "\u202e\n[name]" if writes else json.dumps({"label": label})

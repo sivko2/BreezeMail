@@ -24,7 +24,7 @@ encrypted, and a mail can never load anything from the internet unless you allow
   (English when that is another one); choose a different one in Settings, and it changes at once
 - Can start when you log in to Windows (Settings, off by default)
 - Optional labels for unread mails among the newest 50 of the inbox: REPLY (yellow, expects an answer), ARCHIVE (blue, routine mail),
-  SPAM (red, possible spam), OK (green, every other message) and ??? (black, not checked yet). They come from a language model on your computer (Qwen 3.5 2B, Gemma 4 E4B, Ministral 3 3B, EuroLLM 1.7B or Granite 4.2 3B), or from Claude or ChatGPT with your own API key; off by default, and mails are only marked
+  NEWSLETTER (purple, news and offers you signed up for), RECEIPT (brown, invoices, receipts and order confirmations), SPAM (red, possible spam), OK (green, every other message) and ??? (black, not checked yet). They come from a small model that is part of BreezeMail (no download, a moment for a mail, and it tells how sure it is), from a language model on your computer (Qwen 3.5 2B, Gemma 4 E4B, Ministral 3 3B, EuroLLM 1.7B or Granite 4.2 3B), or from Claude or ChatGPT with your own API key; off by default, and mails are only marked
 - Language models on your computer run on the graphics card when it has enough free memory (Vulkan: AMD, Intel, NVIDIA), otherwise on the processor
 - Opens PDF, DOCX, PPTX, XLSX, JPG, PNG, GIF, MP4, AVI and MKV attachments with the program Windows uses for them, after asking; every attachment can be saved
 - Select several mails (Ctrl+A, Ctrl or Shift and click) and delete them with Del
@@ -40,7 +40,7 @@ encrypted, and a mail can never load anything from the internet unless you allow
 | Route | Direct with DNS over HTTPS (Cloudflare or Quad9), Tor Browser, Tor service or a SOCKS5 proxy |
 | Remote pictures | Not loaded until you press **Load once** or trust the sender. Then: https only, no cookies, no referrer, never into the local network. |
 | Trackers | Tracking pixels and pictures of known tracker hosts (`resources/filters/blocklist.txt`) are never loaded |
-| Labels (off by default) | With a model on your computer, no mail leaves it. The model is downloaded once from Hugging Face, checked against a built-in checksum and stored in `%LOCALAPPDATA%\BreezeMail\models`. When you choose Claude or ChatGPT and save an API key, the sender, the subject and up to 2000 characters of text of the unread mails in the inbox you open (among the newest 50) are sent to Anthropic or OpenAI, and also whether you know the sender and whether the mail is from a mailing list or was sent automatically. Their rules on keeping data apply, and they charge your account there. Recipients and attachments are not sent. |
+| Labels (off by default) | With the built-in model or a language model on your computer, no mail leaves it. A language model is downloaded once from Hugging Face, checked against a built-in checksum and stored in `%LOCALAPPDATA%\BreezeMail\models`. When you choose Claude or ChatGPT and save an API key, the sender, the subject and up to 2000 characters of text of the unread mails in the inbox you open (among the newest 50) are sent to Anthropic or OpenAI, and also whether you know the sender and whether the mail is from a mailing list or was sent automatically. Their rules on keeping data apply, and they charge your account there. Recipients and attachments are not sent. |
 | Links | The real website is shown before the browser opens; http becomes https; tracking parameters are removed |
 | Attachments | Saved and opened with the "from the internet" mark, so SmartScreen and Office protect you. Only documents, pictures and videos of the types above can be opened, never programs or Office files with macros, and only after you agree. For that, a read-only copy is written to `%LOCALAPPDATA%\BreezeMail\opened`; it is deleted when BreezeMail exits, with **Burn everything**, or at the next start when a program still held it. |
 | Sent mails | No program name, computer name or time zone; random Message-ID; plain text |
@@ -59,7 +59,9 @@ encrypted, and a mail can never load anything from the internet unless you allow
 - Memory is wiped where BreezeMail controls it. Copies inside Qt and in the Windows page file cannot be wiped; use BitLocker.
 - The first text of a language model can be wrong or made up. All models but Gemma 4 E4B write poor texts, above all in smaller languages. EuroLLM 1.7B often answers in English.
 - Labels are guesses of a language model and can be wrong. They are not kept after BreezeMail exits, so mails that are still unread are labelled again after the next start; a service then charges them again.
-- EuroLLM 1.7B is not suited for labels: it gets only about a third right (see *Test*), and is so unsure that BreezeMail marks nearly every mail OK.
+- Smaller models sometimes take a fake invoice or parcel fee for a real one and mark it RECEIPT. A label says nothing about whether a mail is genuine.
+- The built-in label model recognises only about four of ten well-made spam mails; the others mostly look like routine mail or newsletters to it. How sure it is was measured with made-up mails; with real mails the numbers can be off.
+- EuroLLM 1.7B is not suited for labels: it gets only about one in eight right (see *Test*), and is so unsure that BreezeMail marks nearly every mail OK.
 - Models on your computer need a processor with AVX2 and 2.1 GB (EuroLLM), 2.3 GB (Qwen), 4.2 GB (Granite), 4.3 GB (Ministral) or 5.6 GB (Gemma) of free memory. On the processor they take one to about thirty seconds to label a mail, and a first text can take a minute or longer; a graphics card is several times faster. The first start on a graphics card can take half a minute, because its driver prepares the programs.
 - If BreezeMail ends while a model starts on the graphics card (for example because of a faulty driver), this version uses the processor from then on. To try the graphics card again, delete the value `GpuStarting` in `HKCU\Software\BreezeMail\BreezeMail`.
 - A program that shows an opened attachment may remember its name or keep a copy; BreezeMail cannot delete those. Mails the model is not sure enough about are marked OK, like ordinary messages.
@@ -154,15 +156,44 @@ It uses the graphics card if it can; `cpu` at the end keeps it on the processor.
 
 | Model | Right of 100 | Processor (4 threads): usual / longest mail | GeForce RTX 3070 Laptop: usual mail |
 | --- | --- | --- | --- |
-| Gemma 4 E4B (Q4_0) | 98 | not measured again | 0.26 s |
-| Ministral 3 3B (Q8_0) | 92 | 2.6 s / 27 s | 0.25 s |
-| Qwen 3.5 2B (Q8_0) | 86 | 1.4 s / 12 s | 0.17 s |
-| Granite 4.2 3B (Q8_0) | 84 | 3.3 s / 33 s | 0.32 s |
-| EuroLLM 1.7B (Q8_0) | 35 | 1.2 s / 8 s | 0.16 s |
+| Built-in label model | 92 | 0.05 to 0.08 s / 0.1 s (2 threads) | not used |
+| Gemma 4 E4B (Q4_0) | 96 | not measured again | 0.26 s |
+| Ministral 3 3B (Q8_0) | 90 | 2.6 s / 27 s | 0.25 s |
+| Qwen 3.5 2B (Q8_0) | 82 | 1.4 s / 12 s | 0.17 s |
+| Granite 4.2 3B (Q8_0) | 79 | 3.3 s / 33 s | 0.32 s |
+| EuroLLM 1.7B (Q8_0) | 13 | 1.2 s / 8 s | 0.16 s |
 
-The number right is that of the processor (Gemma: graphics card); on the graphics card Qwen got 85 and EuroLLM 27, the others the same.
-Qwen in the smaller Q4_K_M, which older versions used, got 88 and needed 0.8 s and 7 s. The graphics of the processor (AMD Ryzen 7 5800H)
+The number right is that of the processor (Gemma: graphics card); on the graphics card Qwen got 83, Granite 77 and EuroLLM 12, Ministral the same.
+The times are those of version 0.6, which had four labels instead of six; the models then got 98, 92, 86, 84 and 35 right.
+Qwen in the smaller Q4_K_M, which older versions used, got 88 with four labels and needed 0.8 s and 7 s. The graphics of the processor (AMD Ryzen 7 5800H)
 labelled with Qwen in 0.5 s.
+
+## Label model
+
+`resources/models/labels.gguf` (58 MB) is an encoder with 12 layers, made from multilingual-e5-small (MIT license, based on MiniLM).
+It reads the first 256 tokens of a mail and gives one probability for each of the six labels. `tools/labeltrain` makes it, on Windows
+with Python 3.12, `torch`, `transformers`, `sentencepiece` and `gguf`. The mails are all made up; real ones are never used.
+
+1. Download [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (revision `614241f622f53c4eeff9890bdc4f31cfecc418b3`).
+2. `python prepare.py <its folder> start` removes the tokens of scripts that BreezeMail does not need.
+3. `python generate.py <address of llama-server> test 5 development.jsonl` and `... final 3 final.jsonl` let Gemma 4 E4B write mails to test with (then the seed and the languages left out: `1 mt,ga,et,lv,lt,sl`).
+4. `python train.py start development.jsonl final.jsonl BreezeMail-labels 16` trains with the mails of `written.txt`, calibrates and measures.
+5. `python convert_hf_to_gguf.py BreezeMail-labels --outtype f16 --outfile labels-f16.gguf` (of llama.cpp), then
+   `llama-quantize --token-embedding-type q4_0 labels-f16.gguf labels.gguf q8_0`.
+6. `aitest labels.gguf tools/aitest/mails.json 2` must give nearly the same numbers as `train.py`.
+
+`final.jsonl` has 286 mails in 18 languages, by another author and from situations that the training does not have. It is the hardest test:
+
+| Model | Right | Calibration error | Mean sureness |
+| --- | --- | --- | --- |
+| Ministral 3 3B | 78 % | 0.06 | 83 % |
+| Built-in label model | 75 % | 0.06 (0.15 before the calibration) | 77 % |
+| Qwen 3.5 2B | 57 % | 0.18 | 75 % |
+
+The calibration error is the mean difference between how sure a model is and how often it is right (0 is perfect). For the built-in model
+it was measured with a temperature from the other half of the mails. With the easier mails of `tools/aitest` it is too modest (84 % sure,
+92 % right, error 0.11). Irish, Estonian, Latvian, Lithuanian, Maltese and Slovenian are not in `final.jsonl`, because Gemma writes them badly;
+`tools/aitest` has Slovenian. Do not read the mistakes with `final.jsonl` or `tools/aitest` to improve the training; use `development.jsonl`.
 
 ## Source
 
@@ -174,6 +205,7 @@ labelled with Qwen in 0.5 s.
 | `src/MessageView`, `src/ImageLoader`, `src/ImageStore` | One open mail and its pictures |
 | `src/Scanner`, `src/ScannerDevice`, `src/ScanDocument` | Scanning pages and building the PDF document |
 | `src/MailLabeler`, `src/LabelPrompt`, `src/AiClient` | Labels: choice of mails, instructions for the models, Claude and ChatGPT |
+| `src/LabelModel`, `resources/models/`, `tools/labeltrain` | Built-in small model for labels, and how it is trained |
 | `src/MailWriter`, `src/DraftPrompt` | First text of a mail: instructions for the models and their answers |
 | `src/AttachmentOpener` | Temporary copies of attachments for other programs |
 | `src/ModelStore`, `src/LocalModel`, `src/LocalLabeler` | Download and use of language models on this computer (llama.cpp) |

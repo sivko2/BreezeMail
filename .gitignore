@@ -93,6 +93,8 @@ CMakeLists.txt.user*
 # Language models
 *.gguf
 *.gguf.part
+# The small model for labels is part of BreezeMail
+!/resources/models/labels.gguf
 
 # Keys and certificates of the test server
 *.key

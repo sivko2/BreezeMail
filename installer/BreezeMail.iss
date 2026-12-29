@@ -8,7 +8,7 @@
 #endif
 
 #ifndef BreezeMailVersion
-  #define BreezeMailVersion "0.6"
+  #define BreezeMailVersion "0.7"
 #endif
 
 #ifndef BreezeMailBuild

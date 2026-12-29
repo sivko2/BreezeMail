@@ -84,6 +84,9 @@ QVariant MessageListModel::data(const QModelIndex &index, int role) const
     case LabelRole:
         return header.label;
 
+    case SureRole:
+        return header.sure;
+
     default:
         return QVariant();
     }
@@ -93,7 +96,7 @@ QHash<int, QByteArray> MessageListModel::roleNames() const
 {
     return { { UidRole, "uid" }, { PersonRole, "person" }, { EmailRole, "email" }, { SubjectRole, "subject" },
              { DateRole, "date" }, { SeenRole, "seen" }, { FlaggedRole, "flagged" }, { AnsweredRole, "answered" },
-             { AttachmentsRole, "attachments" }, { LabelRole, "label" } };
+             { AttachmentsRole, "attachments" }, { LabelRole, "label" }, { SureRole, "sure" } };
 }
 
 void MessageListModel::retranslate()

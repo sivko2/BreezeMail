@@ -23,8 +23,6 @@ static const int CONTEXT_TOKENS = 4096;
 static const int BATCH_TOKENS = 512;
 // Memory of the graphics card that stays free for other programs, in bytes
 static const size_t GPU_SPARE = 400 * 1000 * 1000;
-// Number of labels
-static const int LABEL_COUNT = 4;
 // Longest text the model writes, in tokens
 static const int DRAFT_TOKENS = 700;
 // How the next token of a text is chosen: among the best ones, with little chance and without endless repetition
@@ -93,19 +91,19 @@ static QList<QPair<LabelInput, char>> examples()
         { { QStringLiteral("Bojan"), QStringLiteral("bojan@example.net"), QStringLiteral("Sestanek"),
             QStringLiteral("Ali ti ustreza sestanek v ponedeljek ob devetih?"), false, false, true }, 'A' },
         { { QStringLiteral("Parcel"), QStringLiteral("no-reply@example.net"), QStringLiteral("Invoice 12"),
-            QStringLiteral("Your invoice is attached. This is an automatic message."), false, true, false }, 'C' },
+            QStringLiteral("Your invoice is attached. This is an automatic message."), false, true, false }, 'E' },
         { { QStringLiteral("Karin"), QStringLiteral("karin@example.net"), QStringLiteral("Danke"),
             QStringLiteral("Vielen Dank, alles ist angekommen."), false, false, true }, 'B' },
+        { { QStringLiteral("Museum"), QStringLiteral("news@example.net"), QStringLiteral("Museum news"),
+            QStringLiteral("This month: two new exhibitions and a lecture. Unsubscribe at any time."), true, false, false }, 'D' },
+        { { QStringLiteral("Server"), QStringLiteral("no-reply@example.net"), QStringLiteral("Backup"),
+            QStringLiteral("Varnostna kopija je končana. To je samodejno obvestilo."), false, true, false }, 'C' },
         { { QStringLiteral("Bank"), QStringLiteral("x@login.example"), QStringLiteral("Hitno"),
-            QStringLiteral("Potvrdite lozinku i PIN odmah ili gubite novac."), false, false, false }, 'D' }
+            QStringLiteral("Potvrdite lozinku i PIN odmah ili gubite novac."), false, false, false }, 'F' }
     };
 }
 
-/*
- * Loads the parts of llama.cpp for the processor and for graphics cards, once. They are taken from
- * the folder of BreezeMail only. The one for graphics cards is missing without Vulkan.
- */
-static void loadBackends()
+void LocalModel::loadBackends()
 {
     static std::once_flag once;
     std::call_once(once, []()
@@ -255,7 +253,7 @@ bool LocalModel::load(const QString &path, Format format, int threads, const QSt
         prefix.insert(prefix.end(), tokens.begin(), tokens.end());
     };
     append(tokenize(vocab_ptr, LabelPrompt::instructions().toUtf8()
-                                   + "\nAnswer with one letter only: A = reply, B = message, C = archive, D = spam.", false));
+                                   + "\nAnswer with one letter only: A = reply, B = message, C = archive, D = newsletter, E = receipt, F = spam.", false));
 
     append(tokenize(vocab_ptr, marks.user_ptr, true));
 
@@ -322,7 +320,8 @@ bool LocalModel::ask(const LabelInput &input, Answer &answer, const std::functio
     m_stop = stop;
 
     // Only letters are labels; their order is the one of LabelPrompt::instructions
-    static const LabelPrompt::Label LABELS[LABEL_COUNT] = { LabelPrompt::Reply, LabelPrompt::Message, LabelPrompt::Archive, LabelPrompt::Spam };
+    static const LabelPrompt::Label LABELS[LABEL_COUNT] = { LabelPrompt::Reply, LabelPrompt::Message, LabelPrompt::Archive,
+                                                            LabelPrompt::Newsletter, LabelPrompt::Receipt, LabelPrompt::Spam };
     const llama_vocab *vocab_ptr = llama_model_get_vocab(m_model_ptr);
     QByteArray text = LabelPrompt::describe(input).toUtf8();
     std::vector<int32_t> tokens = tokenize(vocab_ptr, text, false);

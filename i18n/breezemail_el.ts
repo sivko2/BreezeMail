@@ -626,6 +626,10 @@ Qt is a trademark of The Qt Company Ltd.</source>
         <translation>Το γλωσσικό μοντέλο δεν έδωσε απάντηση.</translation>
     </message>
     <message>
+        <source>The built-in label model does not work. Install BreezeMail again.</source>
+        <translation>Το ενσωματωμένο μοντέλο ετικετών δεν λειτουργεί. Εγκαταστήστε ξανά το BreezeMail.</translation>
+    </message>
+    <message>
         <source>The language model was stopped.</source>
         <translation>Το γλωσσικό μοντέλο σταμάτησε.</translation>
     </message>
@@ -758,6 +762,17 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
     <message>
         <source>New mail</source>
         <translation>Νέα αλληλογραφία</translation>
+    </message>
+</context>
+<context>
+    <name>MailWriter</name>
+    <message>
+        <source>The language model is not set up any more.</source>
+        <translation>Το γλωσσικό μοντέλο δεν είναι πλέον ρυθμισμένο.</translation>
+    </message>
+    <message>
+        <source>The language model wrote no usable text.</source>
+        <translation>Το γλωσσικό μοντέλο δεν έγραψε χρήσιμο κείμενο.</translation>
     </message>
 </context>
 <context>
@@ -938,6 +953,14 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>ΑΡΧΕΙΟ</translation>
     </message>
     <message>
+        <source>NEWSLETTER</source>
+        <translation>ΕΝΗΜΕΡΩΤΙΚΟ</translation>
+    </message>
+    <message>
+        <source>RECEIPT</source>
+        <translation>ΑΠΟΔΕΙΞΗ</translation>
+    </message>
+    <message>
         <source>SPAM</source>
         <translation>ΑΝΕΠΙΘΥΜΗΤΟ</translation>
     </message>
@@ -993,6 +1016,10 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
     <message>
         <source>(no subject)</source>
         <translation>(χωρίς θέμα)</translation>
+    </message>
+    <message>
+        <source>%1 % sure</source>
+        <translation>Βεβαιότητα %1 %</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -1486,6 +1513,10 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>Μοντέλο σε αυτόν τον υπολογιστή</translation>
     </message>
     <message>
+        <source>Built-in small model (fast)</source>
+        <translation>Ενσωματωμένο μικρό μοντέλο (γρήγορο)</translation>
+    </message>
+    <message>
         <source>Direct (DNS over HTTPS)</source>
         <translation>Απευθείας (DNS μέσω HTTPS)</translation>
     </message>
@@ -1593,12 +1624,16 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>Ετικέτες μηνυμάτων με</translation>
     </message>
     <message>
-        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
-        <translation>Ανενεργό από προεπιλογή. Ένα γλωσσικό μοντέλο μπορεί να σημειώνει τα μη αναγνωσμένα μηνύματα στα εισερχόμενα ως ΑΠΑΝΤΗΣΗ (περιμένει απάντηση), ΑΡΧΕΙΟ ή ΑΝΕΠΙΘΥΜΗΤΟ (πιθανώς ανεπιθύμητο) και όλα τα άλλα ως OK (μήνυμα)· το ??? σημαίνει ότι δεν έχει ελεγχθεί ακόμη. Μόνο τα σημειώνει: τίποτα δεν μετακινείται ούτε διαγράφεται.</translation>
+        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
+        <translation>Ανενεργό από προεπιλογή. Ένα γλωσσικό μοντέλο μπορεί να σημειώνει τα μη αναγνωσμένα μηνύματα στα εισερχόμενα ως ΑΠΑΝΤΗΣΗ (περιμένει απάντηση), ΑΡΧΕΙΟ, ΕΝΗΜΕΡΩΤΙΚΟ, ΑΠΟΔΕΙΞΗ ή ΑΝΕΠΙΘΥΜΗΤΟ (πιθανώς ανεπιθύμητο) και όλα τα άλλα ως OK (μήνυμα)· το ??? σημαίνει ότι δεν έχει ελεγχθεί ακόμη. Μόνο τα σημειώνει: τίποτα δεν μετακινείται ούτε διαγράφεται.</translation>
     </message>
     <message>
         <source>Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.</source>
         <translation>Τα μηνύματά σας μένουν σε αυτόν τον υπολογιστή. Το μοντέλο κατεβαίνει μία φορά από το Hugging Face, που βλέπει τότε τη διεύθυνσή σας στο διαδίκτυο και ποιο μοντέλο επιλέξατε, αλλά τίποτα για τα μηνύματά σας. Οι ετικέτες εμφανίζονται η μία μετά την άλλη, καθεμία σε λίγα δευτερόλεπτα.</translation>
+    </message>
+    <message>
+        <source>Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.</source>
+        <translation>Τα μηνύματά σας μένουν σε αυτόν τον υπολογιστή και δεν γίνεται καμία λήψη. Το μικρό μοντέλο περιλαμβάνεται στο BreezeMail και χρειάζεται μόνο μια στιγμή για κάθε μήνυμα. Δείξτε μια ετικέτα για να δείτε πόσο βέβαιο είναι.</translation>
     </message>
     <message>
         <source>The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.</source>
@@ -1839,7 +1874,7 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
     </message>
     <message>
         <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Με το «Ναι», το όνομα του αποστολέα, το θέμα και έως 4000 χαρακτήρες αυτού του μηνύματος στέλνονται στην %1, που μπορεί να τα διαβάσει και ίσως τα κρατήσει για κάποιο διάστημα. Πληρώνετε γι' αυτό με τον δικό σας λογαριασμό εκεί. Διευθύνσεις και συνημμένα δεν στέλνονται.</translation>
+        <translation>Με το «Ναι», το όνομα του αποστολέα, το θέμα και έως 4000 χαρακτήρες αυτού του μηνύματος στέλνονται στην %1, που μπορεί να τα διαβάσει και ίσως τα κρατήσει για κάποιο διάστημα. Πληρώνετε γι&apos; αυτό με τον δικό σας λογαριασμό εκεί. Διευθύνσεις και συνημμένα δεν στέλνονται.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1868,17 +1903,6 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
     <message>
         <source>No</source>
         <translation>Όχι</translation>
-    </message>
-</context>
-<context>
-    <name>MailWriter</name>
-    <message>
-        <source>The language model is not set up any more.</source>
-        <translation>Το γλωσσικό μοντέλο δεν είναι πλέον ρυθμισμένο.</translation>
-    </message>
-    <message>
-        <source>The language model wrote no usable text.</source>
-        <translation>Το γλωσσικό μοντέλο δεν έγραψε χρήσιμο κείμενο.</translation>
     </message>
 </context>
 </TS>

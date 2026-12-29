@@ -4,8 +4,12 @@
 //
 // With "write" it does not label: it prints answers and a forwarded mail in all kinds of text, to be judged by eye.
 //
+// A model whose file name begins with "labels" is the small one that comes with BreezeMail (tools/labeltrain). It
+// uses the processor only and cannot write.
+//
 // The mails are made up. Do not change the instructions or examples of BreezeMail to suit them.
 
+#include "LabelModel.h"
 #include "LocalModel.h"
 
 #include <QCoreApplication>
@@ -19,15 +23,16 @@
 #include <QTextStream>
 
 #include <algorithm>
+#include <cmath>
 #include <vector>
 
 #include <windows.h>
 #include <psapi.h>
 
 // Labels in the order of LabelPrompt::Label, without None
-static const char *const LABELS[] = { "reply", "message", "archive", "spam" };
+static const char *const LABELS[] = { "reply", "message", "archive", "newsletter", "receipt", "spam" };
 // Number of labels
-static const int LABEL_COUNT = 4;
+static const int LABEL_COUNT = 6;
 
 /*
  * Reads a mail from JSON.
@@ -105,6 +110,35 @@ static int writeDrafts(LocalModel &model, const QJsonArray &mails, QTextStream &
 }
 
 /*
+ * Tells how far the probabilities of a model are from the truth (expected calibration error, ten groups).
+ *
+ * Parameters:
+ * - results: How sure the model was, and whether it was right.
+ *
+ * Returns: Mean difference, 0 is perfect.
+ */
+static double calibrationError(std::vector<std::pair<double, bool>> results)
+{
+    static const size_t GROUPS = 10;
+    double error = 0;
+    std::sort(results.begin(), results.end());
+
+    for (size_t group = 0; group < GROUPS; ++group)
+    {
+        double difference = 0;
+
+        for (size_t i = group * results.size() / GROUPS; i < (group + 1) * results.size() / GROUPS; ++i)
+        {
+            difference += results[i].first - (results[i].second ? 1 : 0);
+        }
+
+        error += std::abs(difference) / static_cast<double>(results.size());
+    }
+
+    return error;
+}
+
+/*
  * Compares a model with the expected labels.
  *
  * Parameters:
@@ -134,14 +168,16 @@ int main(int argc, char **argv_ptr_ptr)
         : name.startsWith(QLatin1String("Qwen")) ? LocalModel::Qwen
         : name.startsWith(QLatin1String("Ministral")) ? LocalModel::Mistral
         : name.startsWith(QLatin1String("granite")) ? LocalModel::Granite : LocalModel::ChatMl;
+    const bool small = name.startsWith(QLatin1String("labels"));
     LocalModel model;
+    LabelModel labelModel;
     QElapsedTimer timer;
     timer.start();
 
-    const QString gpu = arguments.contains(QStringLiteral("cpu")) ? QString() : LocalModel::findGpu(QFileInfo(arguments.at(1)).size() * 11 / 10);
+    const QString gpu = small || arguments.contains(QStringLiteral("cpu")) ? QString() : LocalModel::findGpu(QFileInfo(arguments.at(1)).size() * 11 / 10);
     out << "runs on " << (gpu.isEmpty() ? QStringLiteral("the processor") : gpu) << Qt::endl;
 
-    if (!model.load(arguments.at(1), format, threads, gpu, []() { return false; }))
+    if (!(small ? labelModel.load(arguments.at(1), threads) : model.load(arguments.at(1), format, threads, gpu, []() { return false; })))
     {
         out << "The model cannot be loaded" << Qt::endl;
 
@@ -153,9 +189,20 @@ int main(int argc, char **argv_ptr_ptr)
         return writeDrafts(model, mails, out);
     }
 
-    const auto go = []()
+    const auto ask = [&](const LabelInput &input, LocalModel::Answer &answer)
     {
-        return false;
+        if (!small)
+        {
+            return model.ask(input, answer, []() { return false; });
+        }
+
+        LabelModel::Answer chances;
+        const bool ok = labelModel.ask(input, chances);
+        answer.label = chances.best();
+        answer.sure = chances.chance(answer.label);
+        answer.share = 1;
+
+        return ok;
     };
     const double loadSeconds = timer.elapsed() / 1000.0;
     QMap<QString, QPair<int, int>> byLanguage;
@@ -179,7 +226,7 @@ int main(int argc, char **argv_ptr_ptr)
         LocalModel::Answer answer;
         timer.restart();
 
-        if (!model.ask(inputOf(mail), answer, go))
+        if (!ask(inputOf(mail), answer))
         {
             out << "failed" << Qt::endl;
 
@@ -213,7 +260,7 @@ int main(int argc, char **argv_ptr_ptr)
 
     LocalModel::Answer longAnswer;
     timer.restart();
-    model.ask(longest, longAnswer, go);
+    ask(longest, longAnswer);
     const double longSeconds = timer.nsecsElapsed() / 1e9;
     PROCESS_MEMORY_COUNTERS memory = {};
     GetProcessMemoryInfo(GetCurrentProcess(), &memory, sizeof(memory));
@@ -226,11 +273,11 @@ int main(int argc, char **argv_ptr_ptr)
         out << "  " << it.key() << ' ' << it->first << '/' << it->second;
     }
 
-    out << Qt::endl << "  rows expected, columns given: reply message archive spam" << Qt::endl;
+    out << Qt::endl << "  rows expected, columns given: reply message archive newsletter receipt spam" << Qt::endl;
 
     for (int i = 0; i < LABEL_COUNT; ++i)
     {
-        out << "  " << QString::fromLatin1(LABELS[i]).leftJustified(8);
+        out << "  " << QString::fromLatin1(LABELS[i]).leftJustified(10);
 
         for (int j = 0; j < LABEL_COUNT; ++j)
         {
@@ -254,10 +301,19 @@ int main(int argc, char **argv_ptr_ptr)
         out << "  at least " << limit << " sure: " << labelled << ", of these right: " << good << Qt::endl;
     }
 
+    double sureness = 0;
+
+    for (const auto &result : results)
+    {
+        sureness += result.first;
+    }
+
+    out << QStringLiteral("  mean sureness %1 %, calibration error %2").arg(100 * sureness / mails.size(), 0, 'f', 1)
+               .arg(calibrationError(results), 0, 'f', 3) << Qt::endl;
     out << QStringLiteral("  letters hold %1 % of the probability").arg(100 * shares / mails.size(), 0, 'f', 1) << Qt::endl;
     out << QStringLiteral("  load %1 s, mail median %2 s, longest %3 s, 2000 characters (%4 tokens) %5 s, peak memory %6 GB")
-               .arg(loadSeconds, 0, 'f', 1).arg(times[times.size() / 2], 0, 'f', 2).arg(times.back(), 0, 'f', 2)
-               .arg(longAnswer.tokens).arg(longSeconds, 0, 'f', 2).arg(memory.PeakWorkingSetSize / 1073741824.0, 0, 'f', 1) << Qt::endl;
+               .arg(loadSeconds, 0, 'f', 1).arg(times[times.size() / 2], 0, 'f', 3).arg(times.back(), 0, 'f', 3)
+               .arg(longAnswer.tokens).arg(longSeconds, 0, 'f', 3).arg(memory.PeakWorkingSetSize / 1073741824.0, 0, 'f', 1) << Qt::endl;
 
     return 0;
 }

@@ -14,6 +14,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 qt_add_executable(aitest main.cpp
     ../../src/LabelPrompt.h ../../src/LabelPrompt.cpp
     ../../src/DraftPrompt.h ../../src/DraftPrompt.cpp
+    ../../src/LabelModel.h ../../src/LabelModel.cpp
     ../../src/LocalModel.h ../../src/LocalModel.cpp
     ../../src/SecureMemory.h ../../src/SecureMemory.cpp)
 target_include_directories(aitest PRIVATE ../../src)

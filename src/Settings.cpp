@@ -50,11 +50,11 @@ static const int WINDOW_MAX_SIDE = 16384;
 static const int MAX_CHECK_MINUTES = 1440;
 
 // Names of the services in the registry, by LabelEngine
-static const char *const LABEL_NAMES[] = { "", "Claude", "OpenAi", "Local" };
+static const char *const LABEL_NAMES[] = { "", "Claude", "OpenAi", "Local", "BuiltIn" };
 // Models used until the user chooses another one, by LabelEngine
-static const char *const LABEL_MODELS[] = { "", "claude-opus-5-6", "gpt-6.2-sol", "qwen" };
+static const char *const LABEL_MODELS[] = { "", "claude-opus-5-6", "gpt-6.2-sol", "qwen", "" };
 // Last choice for labelling mails
-static const int LABEL_LAST = 3;
+static const int LABEL_LAST = 4;
 
 /*
  * Checks a window size read from the registry or reported by a window.
@@ -352,7 +352,7 @@ void Settings::setLabelEngine(int value)
 
 QStringList Settings::labelEngineNames() const
 {
-    return { tr("Off"), tr("Claude (Anthropic)"), tr("ChatGPT (OpenAI)"), tr("A model on this computer") };
+    return { tr("Off"), tr("Claude (Anthropic)"), tr("ChatGPT (OpenAI)"), tr("A model on this computer"), tr("Built-in small model (fast)") };
 }
 
 QString Settings::labelKey(int engine) const

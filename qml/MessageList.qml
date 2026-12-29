@@ -162,9 +162,12 @@ Rectangle {
             required property bool answered
             required property bool attachments
             required property int label
+            // How probable the label is, in percent; 0 when it is not known
+            required property int sure
             // Text and color of the label a language model gave
             readonly property var tag: [unknown, { text: qsTr("REPLY"), color: "#fdd835", ink: "#000000" }, { text: qsTr("OK"), color: "#2e7d32", ink: "#ffffff" },
-                                        { text: qsTr("ARCHIVE"), color: "#1565c0", ink: "#ffffff" }, { text: qsTr("SPAM"), color: "#d32f2f", ink: "#ffffff" }][label] || null
+                                        { text: qsTr("ARCHIVE"), color: "#1565c0", ink: "#ffffff" }, { text: qsTr("NEWSLETTER"), color: "#7b1fa2", ink: "#ffffff" },
+                                        { text: qsTr("RECEIPT"), color: "#6d4c41", ink: "#ffffff" }, { text: qsTr("SPAM"), color: "#d32f2f", ink: "#ffffff" }][label] || null
             // A new mail of the inbox that was not checked yet
             readonly property var unknown: !seen && Labeler.ready && Mail.currentRole === 0
                                            ? { text: "???", color: Settings.darkMode ? "#ffffff" : "#000000", ink: Settings.darkMode ? "#000000" : "#ffffff" } : null
@@ -298,6 +301,14 @@ Rectangle {
                         radius: 4
                         implicitWidth: tagText.implicitWidth + 12
                         implicitHeight: tagText.implicitHeight + 4
+
+                        ToolTip.visible: tagHover.hovered && row.label > 0 && row.sure > 0
+                        ToolTip.delay: 300
+                        ToolTip.text: qsTr("%1 % sure").arg(row.sure)
+
+                        HoverHandler {
+                            id: tagHover
+                        }
 
                         Label {
                             id: tagText

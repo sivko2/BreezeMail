@@ -626,6 +626,10 @@ A Qt a The Qt Company Ltd. védjegye.</translation>
         <translation>A nyelvi modell nem adott választ.</translation>
     </message>
     <message>
+        <source>The built-in label model does not work. Install BreezeMail again.</source>
+        <translation>A beépített címkemodell nem működik. Telepítse újra a BreezeMailt.</translation>
+    </message>
+    <message>
         <source>The language model was stopped.</source>
         <translation>A nyelvi modell leállt.</translation>
     </message>
@@ -758,6 +762,17 @@ Ellenőrizze, hogy az IMAP be van-e kapcsolva itt: Outlook.com &gt; Beállítás
     <message>
         <source>New mail</source>
         <translation>Új levél érkezett</translation>
+    </message>
+</context>
+<context>
+    <name>MailWriter</name>
+    <message>
+        <source>The language model is not set up any more.</source>
+        <translation>A nyelvi modell már nincs beállítva.</translation>
+    </message>
+    <message>
+        <source>The language model wrote no usable text.</source>
+        <translation>A nyelvi modell nem írt használható szöveget.</translation>
     </message>
 </context>
 <context>
@@ -934,6 +949,14 @@ Ellenőrizze, hogy az IMAP be van-e kapcsolva itt: Outlook.com &gt; Beállítás
         <translation>ARCHÍV</translation>
     </message>
     <message>
+        <source>NEWSLETTER</source>
+        <translation>HÍRLEVÉL</translation>
+    </message>
+    <message>
+        <source>RECEIPT</source>
+        <translation>SZÁMLA</translation>
+    </message>
+    <message>
         <source>SPAM</source>
         <translation>SPAM</translation>
     </message>
@@ -986,6 +1009,10 @@ Ellenőrizze, hogy az IMAP be van-e kapcsolva itt: Outlook.com &gt; Beállítás
     <message>
         <source>(no subject)</source>
         <translation>(nincs tárgy)</translation>
+    </message>
+    <message>
+        <source>%1 % sure</source>
+        <translation>Bizonyosság: %1 %</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -1475,6 +1502,10 @@ Ellenőrizze, hogy az IMAP be van-e kapcsolva itt: Outlook.com &gt; Beállítás
         <translation>Egy modell ezen a számítógépen</translation>
     </message>
     <message>
+        <source>Built-in small model (fast)</source>
+        <translation>Beépített kis modell (gyors)</translation>
+    </message>
+    <message>
         <source>Direct (DNS over HTTPS)</source>
         <translation>Közvetlen (DNS HTTPS-en át)</translation>
     </message>
@@ -1582,12 +1613,16 @@ Ellenőrizze, hogy az IMAP be van-e kapcsolva itt: Outlook.com &gt; Beállítás
         <translation>Levelek címkézése ezzel</translation>
     </message>
     <message>
-        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
-        <translation>Alapértelmezés szerint ki van kapcsolva. Egy nyelvi modell a beérkezett olvasatlan leveleket megjelölheti így: VÁLASZ (választ vár), ARCHÍV vagy SPAM (lehetséges levélszemét), az összes többit pedig OK (egy üzenet) címkével; a ??? jelentése: még nincs ellenőrizve. Csak megjelöli őket: semmi sem kerül át máshová, és semmi sem törlődik.</translation>
+        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
+        <translation>Alapértelmezés szerint ki van kapcsolva. Egy nyelvi modell a beérkezett olvasatlan leveleket megjelölheti így: VÁLASZ (választ vár), ARCHÍV, HÍRLEVÉL, SZÁMLA vagy SPAM (lehetséges levélszemét), az összes többit pedig OK (egy üzenet) címkével; a ??? jelentése: még nincs ellenőrizve. Csak megjelöli őket: semmi sem kerül át máshová, és semmi sem törlődik.</translation>
     </message>
     <message>
         <source>Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.</source>
         <translation>A levelei ezen a számítógépen maradnak. A modell egyszer letöltődik a Hugging Face oldaláról, ahol ekkor látják az internetcímét és a választott modellt, de a leveleiről semmit. A címkék egymás után jelennek meg, egyenként néhány másodperc alatt.</translation>
+    </message>
+    <message>
+        <source>Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.</source>
+        <translation>Levelei ezen a számítógépen maradnak, és semmi sem töltődik le. A kis modell a BreezeMail része, és egy levélhez csak egy pillanat kell neki. Mutasson egy címkére, és látja, mennyire biztos benne.</translation>
     </message>
     <message>
         <source>The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.</source>
@@ -1856,17 +1891,6 @@ Ellenőrizze, hogy az IMAP be van-e kapcsolva itt: Outlook.com &gt; Beállítás
     <message>
         <source>No</source>
         <translation>Nem</translation>
-    </message>
-</context>
-<context>
-    <name>MailWriter</name>
-    <message>
-        <source>The language model is not set up any more.</source>
-        <translation>A nyelvi modell már nincs beállítva.</translation>
-    </message>
-    <message>
-        <source>The language model wrote no usable text.</source>
-        <translation>A nyelvi modell nem írt használható szöveget.</translation>
     </message>
 </context>
 </TS>

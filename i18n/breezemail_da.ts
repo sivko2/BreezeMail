@@ -626,6 +626,10 @@ Qt er et varemærke tilhørende The Qt Company Ltd.</translation>
         <translation>Sprogmodellen gav intet svar.</translation>
     </message>
     <message>
+        <source>The built-in label model does not work. Install BreezeMail again.</source>
+        <translation>Den indbyggede model til mærkater virker ikke. Installer BreezeMail igen.</translation>
+    </message>
+    <message>
         <source>The language model was stopped.</source>
         <translation>Sprogmodellen blev stoppet.</translation>
     </message>
@@ -758,6 +762,17 @@ Kontrollér, at IMAP er slået til i Outlook.com &gt; Indstillinger &gt; Mail &g
     <message>
         <source>New mail</source>
         <translation>Ny mail</translation>
+    </message>
+</context>
+<context>
+    <name>MailWriter</name>
+    <message>
+        <source>The language model is not set up any more.</source>
+        <translation>Sprogmodellen er ikke længere sat op.</translation>
+    </message>
+    <message>
+        <source>The language model wrote no usable text.</source>
+        <translation>Sprogmodellen skrev ingen brugbar tekst.</translation>
     </message>
 </context>
 <context>
@@ -938,6 +953,14 @@ Kontrollér, at IMAP er slået til i Outlook.com &gt; Indstillinger &gt; Mail &g
         <translation>ARKIV</translation>
     </message>
     <message>
+        <source>NEWSLETTER</source>
+        <translation>NYHEDSBREV</translation>
+    </message>
+    <message>
+        <source>RECEIPT</source>
+        <translation>KVITTERING</translation>
+    </message>
+    <message>
         <source>SPAM</source>
         <translation>SPAM</translation>
     </message>
@@ -993,6 +1016,10 @@ Kontrollér, at IMAP er slået til i Outlook.com &gt; Indstillinger &gt; Mail &g
     <message>
         <source>(no subject)</source>
         <translation>(intet emne)</translation>
+    </message>
+    <message>
+        <source>%1 % sure</source>
+        <translation>%1 % sikker</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -1486,6 +1513,10 @@ Kontrollér, at IMAP er slået til i Outlook.com &gt; Indstillinger &gt; Mail &g
         <translation>En model på denne computer</translation>
     </message>
     <message>
+        <source>Built-in small model (fast)</source>
+        <translation>Indbygget lille model (hurtig)</translation>
+    </message>
+    <message>
         <source>Direct (DNS over HTTPS)</source>
         <translation>Direkte (DNS over HTTPS)</translation>
     </message>
@@ -1593,12 +1624,16 @@ Kontrollér, at IMAP er slået til i Outlook.com &gt; Indstillinger &gt; Mail &g
         <translation>Mærk mails med</translation>
     </message>
     <message>
-        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
-        <translation>Fra som standard. En sprogmodel kan mærke ulæste mails i indbakken som SVAR (venter på svar), ARKIV eller SPAM (mulig spam) og alle andre som OK (en meddelelse); ??? betyder ikke kontrolleret endnu. Den mærker kun: intet flyttes eller slettes.</translation>
+        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
+        <translation>Fra som standard. En sprogmodel kan mærke ulæste mails i indbakken som SVAR (venter på svar), ARKIV, NYHEDSBREV, KVITTERING eller SPAM (mulig spam) og alle andre som OK (en meddelelse); ??? betyder ikke kontrolleret endnu. Den mærker kun: intet flyttes eller slettes.</translation>
     </message>
     <message>
         <source>Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.</source>
         <translation>Dine mails bliver på denne computer. Modellen hentes én gang fra Hugging Face, som så ser din internetadresse, og hvilken model du valgte, men intet om dine mails. Mærkaterne vises en efter en, hver efter nogle sekunder.</translation>
+    </message>
+    <message>
+        <source>Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.</source>
+        <translation>Dine mails bliver på denne computer, og intet hentes. Den lille model følger med BreezeMail og skal kun bruge et øjeblik til en mail. Peg på en mærkat for at se, hvor sikker den er.</translation>
     </message>
     <message>
         <source>The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.</source>
@@ -1868,17 +1903,6 @@ Kontrollér, at IMAP er slået til i Outlook.com &gt; Indstillinger &gt; Mail &g
     <message>
         <source>No</source>
         <translation>Nej</translation>
-    </message>
-</context>
-<context>
-    <name>MailWriter</name>
-    <message>
-        <source>The language model is not set up any more.</source>
-        <translation>Sprogmodellen er ikke længere sat op.</translation>
-    </message>
-    <message>
-        <source>The language model wrote no usable text.</source>
-        <translation>Sprogmodellen skrev ingen brugbar tekst.</translation>
     </message>
 </context>
 </TS>

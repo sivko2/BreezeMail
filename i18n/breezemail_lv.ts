@@ -626,6 +626,10 @@ Qt ir uzņēmuma The Qt Company Ltd. preču zīme.</translation>
         <translation>Valodas modelis nesniedza atbildi.</translation>
     </message>
     <message>
+        <source>The built-in label model does not work. Install BreezeMail again.</source>
+        <translation>Iebūvētais marķējumu modelis nedarbojas. Instalējiet BreezeMail vēlreiz.</translation>
+    </message>
+    <message>
         <source>The language model was stopped.</source>
         <translation>Valodas modelis tika apturēts.</translation>
     </message>
@@ -758,6 +762,17 @@ Pārbaudiet, vai IMAP ir ieslēgts: Outlook.com &gt; Iestatījumi &gt; Pasts &gt
     <message>
         <source>New mail</source>
         <translation>Jauns pasts</translation>
+    </message>
+</context>
+<context>
+    <name>MailWriter</name>
+    <message>
+        <source>The language model is not set up any more.</source>
+        <translation>Valodas modelis vairs nav iestatīts.</translation>
+    </message>
+    <message>
+        <source>The language model wrote no usable text.</source>
+        <translation>Valodas modelis neuzrakstīja izmantojamu tekstu.</translation>
     </message>
 </context>
 <context>
@@ -942,6 +957,14 @@ Pārbaudiet, vai IMAP ir ieslēgts: Outlook.com &gt; Iestatījumi &gt; Pasts &gt
         <translation>ARHĪVS</translation>
     </message>
     <message>
+        <source>NEWSLETTER</source>
+        <translation>BIĻETENS</translation>
+    </message>
+    <message>
+        <source>RECEIPT</source>
+        <translation>KVĪTS</translation>
+    </message>
+    <message>
         <source>SPAM</source>
         <translation>MĒSTULE</translation>
     </message>
@@ -1000,6 +1023,10 @@ Pārbaudiet, vai IMAP ir ieslēgts: Outlook.com &gt; Iestatījumi &gt; Pasts &gt
     <message>
         <source>(no subject)</source>
         <translation>(bez temata)</translation>
+    </message>
+    <message>
+        <source>%1 % sure</source>
+        <translation>Pārliecība %1 %</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -1497,6 +1524,10 @@ Pārbaudiet, vai IMAP ir ieslēgts: Outlook.com &gt; Iestatījumi &gt; Pasts &gt
         <translation>Modelis šajā datorā</translation>
     </message>
     <message>
+        <source>Built-in small model (fast)</source>
+        <translation>Iebūvēts mazs modelis (ātrs)</translation>
+    </message>
+    <message>
         <source>Direct (DNS over HTTPS)</source>
         <translation>Tieši (DNS pār HTTPS)</translation>
     </message>
@@ -1604,12 +1635,16 @@ Pārbaudiet, vai IMAP ir ieslēgts: Outlook.com &gt; Iestatījumi &gt; Pasts &gt
         <translation>Marķēt vēstules ar</translation>
     </message>
     <message>
-        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
-        <translation>Pēc noklusējuma izslēgts. Valodas modelis var atzīmēt nelasītās iesūtnes vēstules kā ATBILDĒT (gaida atbildi), ARHĪVS vai MĒSTULE (iespējama mēstule), bet visas pārējās kā OK (vēstule); ??? nozīmē, ka vēl nav pārbaudīts. Tas tikai atzīmē: nekas netiek pārvietots vai dzēsts.</translation>
+        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
+        <translation>Pēc noklusējuma izslēgts. Valodas modelis var atzīmēt nelasītās iesūtnes vēstules kā ATBILDĒT (gaida atbildi), ARHĪVS, BIĻETENS, KVĪTS vai MĒSTULE (iespējama mēstule), bet visas pārējās kā OK (vēstule); ??? nozīmē, ka vēl nav pārbaudīts. Tas tikai atzīmē: nekas netiek pārvietots vai dzēsts.</translation>
     </message>
     <message>
         <source>Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.</source>
         <translation>Jūsu vēstules paliek šajā datorā. Modelis tiek vienreiz lejupielādēts no Hugging Face, kas tad redz jūsu interneta adresi un izvēlēto modeli, bet neko par jūsu vēstulēm. Marķējumi parādās cits pēc cita, katrs pēc dažām sekundēm.</translation>
+    </message>
+    <message>
+        <source>Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.</source>
+        <translation>Jūsu vēstules paliek šajā datorā, un nekas netiek lejupielādēts. Mazais modelis ir iekļauts BreezeMail, un vēstulei tam vajag tikai mirkli. Norādiet uz marķējumu, lai redzētu, cik tas ir pārliecināts.</translation>
     </message>
     <message>
         <source>The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.</source>
@@ -1880,17 +1915,6 @@ Pārbaudiet, vai IMAP ir ieslēgts: Outlook.com &gt; Iestatījumi &gt; Pasts &gt
     <message>
         <source>No</source>
         <translation>Nē</translation>
-    </message>
-</context>
-<context>
-    <name>MailWriter</name>
-    <message>
-        <source>The language model is not set up any more.</source>
-        <translation>Valodas modelis vairs nav iestatīts.</translation>
-    </message>
-    <message>
-        <source>The language model wrote no usable text.</source>
-        <translation>Valodas modelis neuzrakstīja izmantojamu tekstu.</translation>
     </message>
 </context>
 </TS>

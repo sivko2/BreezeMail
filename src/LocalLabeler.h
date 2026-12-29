@@ -1,6 +1,7 @@
 #pragma once
 
 #include "AiClient.h"
+#include "LabelModel.h"
 #include "LocalModel.h"
 #include "ModelStore.h"
 
@@ -11,8 +12,8 @@
 #include <atomic>
 #include <memory>
 
-// Labels mails, and writes the text of new ones, with a language model on this computer. The
-// model works in its own thread with low priority; it is loaded for the first mail and freed
+// Labels mails, and writes the text of new ones, with a language model on this computer, or labels
+// them with the small model that comes with BreezeMail. The model works in its own thread with low priority; it is loaded for the first mail and freed
 // when there is nothing to do.
 class LocalLabeler : public QObject
 {
@@ -38,6 +39,15 @@ public:
      * - callback: Receives the answer.
      */
     void label(const QString &path, const ModelInfo &info, const LabelInput &input, const AiClient::Callback &callback);
+
+    /*
+     * Asks the small model that comes with BreezeMail for the label of a mail.
+     *
+     * Parameters:
+     * - input: Mail.
+     * - callback: Receives the answer with its probability.
+     */
+    void classify(const LabelInput &input, const AiClient::Callback &callback);
 
     /*
      * Asks for the text of a new mail.
@@ -83,6 +93,15 @@ private:
     void rest();
 
     /*
+     * Runs work for a label in the thread, unless it was given up meanwhile.
+     *
+     * Parameters:
+     * - work: Returns the answer; its parameter tells whether to give up.
+     * - callback: Receives the answer.
+     */
+    void ask(const std::function<AiResult(const std::function<bool()> &stop)> &work, const AiClient::Callback &callback);
+
+    /*
      * Loads a model, unless it is loaded already. Runs in the thread.
      *
      * Parameters:
@@ -108,6 +127,8 @@ private:
     QObject *m_worker_ptr;
     // Used in the thread only
     LocalModel m_model;
+    // Small model for labels, used in the thread only
+    LabelModel m_labelModel;
     // Raised by cancel; labels with an older number are given up
     std::atomic_int m_serial;
     // A label is wanted

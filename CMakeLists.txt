@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.21)
 
 # Version of BreezeMail: v[MAJOR].[MINOR]-b[BUILDRUN]
 set(BREEZE_VERSION_MAJOR 0)
-set(BREEZE_VERSION_MINOR 6)
+set(BREEZE_VERSION_MINOR 7)
 
 # "Application (client) ID" of BreezeMail at Microsoft, needed for Outlook.com accounts.
 # README.md explains how to get one. It is public, not a secret. Empty: Outlook.com is turned off
@@ -69,6 +69,9 @@ set(BREEZE_CORE_SOURCES
     src/DraftPrompt.h src/DraftPrompt.cpp
 )
 
+# Small model for labels, made by tools/labeltrain. It lies next to BreezeMail.exe
+set(BREEZE_LABEL_MODEL ${CMAKE_SOURCE_DIR}/resources/models/labels.gguf)
+
 qt_add_executable(BreezeMail
     src/main.cpp
     src/AppInfo.h src/AppInfo.cpp
@@ -95,6 +98,7 @@ qt_add_executable(BreezeMail
     src/MailLabeler.h src/MailLabeler.cpp
     src/MailWriter.h src/MailWriter.cpp
     src/LocalModel.h src/LocalModel.cpp
+    src/LabelModel.h src/LabelModel.cpp
     src/LocalLabeler.h src/LocalLabeler.cpp
     src/ModelStore.h src/ModelStore.cpp
     src/ScannerDevice.h src/ScannerDevice.cpp
@@ -198,7 +202,7 @@ target_link_libraries(BreezeMail PRIVATE
 target_link_options(BreezeMail PRIVATE /DELAYLOAD:llama.dll /DELAYLOAD:ggml.dll /DELAYLOAD:ggml-base.dll)
 add_dependencies(BreezeMail ggml-cpu ggml-vulkan)
 add_custom_command(TARGET BreezeMail POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different ${BREEZE_LLAMA_DLLS} $<TARGET_FILE_DIR:BreezeMail>
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different ${BREEZE_LLAMA_DLLS} ${BREEZE_LABEL_MODEL} $<TARGET_FILE_DIR:BreezeMail>
     VERBATIM)
 
 install(TARGETS BreezeMail RUNTIME DESTINATION .)
@@ -249,7 +253,8 @@ if(BREEZE_WINDEPLOYQT AND BREEZE_ISCC AND NOT BREEZE_TEST)
     add_custom_target(installer
         COMMAND ${CMAKE_COMMAND} -E rm -rf ${BREEZE_DEPLOY_DIR}
         COMMAND ${CMAKE_COMMAND} -E make_directory ${BREEZE_DEPLOY_DIR}
-        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:BreezeMail> ${BREEZE_LLAMA_DLLS} ${BREEZE_DEPLOY_DIR}
+        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:BreezeMail> ${BREEZE_LLAMA_DLLS} ${BREEZE_LABEL_MODEL} ${BREEZE_DEPLOY_DIR}
+        COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/resources/models/LICENSE.txt ${BREEZE_DEPLOY_DIR}/labels-LICENSE.txt
         COMMAND ${CMAKE_COMMAND} -E copy ${llama_SOURCE_DIR}/LICENSE ${BREEZE_DEPLOY_DIR}/llama.cpp-LICENSE.txt
         # The shader compiler inside ggml-vulkan.dll
         COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_BINARY_DIR}/vk-shaderc/_deps/shaderc-src/LICENSE ${BREEZE_DEPLOY_DIR}/shaderc-LICENSE.txt

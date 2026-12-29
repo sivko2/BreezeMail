@@ -626,6 +626,10 @@ Qt est une marque de The Qt Company Ltd.</translation>
         <translation>Le modèle de langage n&apos;a donné aucune réponse.</translation>
     </message>
     <message>
+        <source>The built-in label model does not work. Install BreezeMail again.</source>
+        <translation>Le modèle d&apos;étiquettes intégré ne fonctionne pas. Réinstallez BreezeMail.</translation>
+    </message>
+    <message>
         <source>The language model was stopped.</source>
         <translation>Le modèle de langage a été arrêté.</translation>
     </message>
@@ -758,6 +762,17 @@ Vérifiez qu&apos;IMAP est activé dans Outlook.com &gt; Paramètres &gt; Courri
     <message>
         <source>New mail</source>
         <translation>Nouveau message reçu</translation>
+    </message>
+</context>
+<context>
+    <name>MailWriter</name>
+    <message>
+        <source>The language model is not set up any more.</source>
+        <translation>Le modèle de langage n&apos;est plus configuré.</translation>
+    </message>
+    <message>
+        <source>The language model wrote no usable text.</source>
+        <translation>Le modèle de langage n&apos;a pas écrit de texte utilisable.</translation>
     </message>
 </context>
 <context>
@@ -938,6 +953,14 @@ Vérifiez qu&apos;IMAP est activé dans Outlook.com &gt; Paramètres &gt; Courri
         <translation>ARCHIVER</translation>
     </message>
     <message>
+        <source>NEWSLETTER</source>
+        <translation>LETTRE D&apos;INFO</translation>
+    </message>
+    <message>
+        <source>RECEIPT</source>
+        <translation>REÇU</translation>
+    </message>
+    <message>
         <source>SPAM</source>
         <translation>INDÉSIRABLE</translation>
     </message>
@@ -993,6 +1016,10 @@ Vérifiez qu&apos;IMAP est activé dans Outlook.com &gt; Paramètres &gt; Courri
     <message>
         <source>(no subject)</source>
         <translation>(sans objet)</translation>
+    </message>
+    <message>
+        <source>%1 % sure</source>
+        <translation>Sûr à %1 %</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -1486,6 +1513,10 @@ Vérifiez qu&apos;IMAP est activé dans Outlook.com &gt; Paramètres &gt; Courri
         <translation>Un modèle sur cet ordinateur</translation>
     </message>
     <message>
+        <source>Built-in small model (fast)</source>
+        <translation>Petit modèle intégré (rapide)</translation>
+    </message>
+    <message>
         <source>Direct (DNS over HTTPS)</source>
         <translation>Directe (DNS sur HTTPS)</translation>
     </message>
@@ -1593,12 +1624,16 @@ Vérifiez qu&apos;IMAP est activé dans Outlook.com &gt; Paramètres &gt; Courri
         <translation>Étiqueter les messages avec</translation>
     </message>
     <message>
-        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
-        <translation>Désactivé par défaut. Un modèle de langage peut marquer les messages non lus de la boîte de réception comme RÉPONDRE (attend une réponse), ARCHIVER ou INDÉSIRABLE (peut-être du spam), et tous les autres comme OK (un message) ; ??? signifie pas encore vérifié. Il ne fait que marquer : rien n&apos;est déplacé ni supprimé.</translation>
+        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
+        <translation>Désactivé par défaut. Un modèle de langage peut marquer les messages non lus de la boîte de réception comme RÉPONDRE (attend une réponse), ARCHIVER, LETTRE D&apos;INFO, REÇU ou INDÉSIRABLE (peut-être du spam), et tous les autres comme OK (un message) ; ??? signifie pas encore vérifié. Il ne fait que marquer : rien n&apos;est déplacé ni supprimé.</translation>
     </message>
     <message>
         <source>Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.</source>
         <translation>Vos messages restent sur cet ordinateur. Le modèle est téléchargé une fois depuis Hugging Face, qui voit alors votre adresse internet et le modèle choisi, mais rien de vos messages. Les étiquettes apparaissent l&apos;une après l&apos;autre, chacune en quelques secondes.</translation>
+    </message>
+    <message>
+        <source>Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.</source>
+        <translation>Vos messages restent sur cet ordinateur et rien n&apos;est téléchargé. Le petit modèle est fourni avec BreezeMail et n&apos;a besoin que d&apos;un instant par message. Pointez une étiquette pour voir à quel point il est sûr.</translation>
     </message>
     <message>
         <source>The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.</source>
@@ -1815,7 +1850,7 @@ Vérifiez qu&apos;IMAP est activé dans Outlook.com &gt; Paramètres &gt; Courri
     </message>
     <message>
         <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Un modèle de langage peut lire ce message et écrire un premier texte pour vous. Vérifiez-le avant de l'envoyer : il peut être faux ou inventé.</translation>
+        <translation>Un modèle de langage peut lire ce message et écrire un premier texte pour vous. Vérifiez-le avant de l&apos;envoyer : il peut être faux ou inventé.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1835,11 +1870,11 @@ Vérifiez qu&apos;IMAP est activé dans Outlook.com &gt; Paramètres &gt; Courri
     </message>
     <message>
         <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>Le message reste sur cet ordinateur. L'écriture peut prendre une minute ou plus. Gemma 4 E4B écrit bien mieux que les autres modèles.</translation>
+        <translation>Le message reste sur cet ordinateur. L&apos;écriture peut prendre une minute ou plus. Gemma 4 E4B écrit bien mieux que les autres modèles.</translation>
     </message>
     <message>
         <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Avec « Oui », le nom de l'expéditeur, l'objet et jusqu'à 4000 caractères de ce message sont envoyés à %1, qui peut les lire et les conserver un certain temps. Vous payez cela avec votre propre compte chez eux. Les adresses et les pièces jointes ne sont pas envoyées.</translation>
+        <translation>Avec « Oui », le nom de l&apos;expéditeur, l&apos;objet et jusqu&apos;à 4000 caractères de ce message sont envoyés à %1, qui peut les lire et les conserver un certain temps. Vous payez cela avec votre propre compte chez eux. Les adresses et les pièces jointes ne sont pas envoyées.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1868,17 +1903,6 @@ Vérifiez qu&apos;IMAP est activé dans Outlook.com &gt; Paramètres &gt; Courri
     <message>
         <source>No</source>
         <translation>Non</translation>
-    </message>
-</context>
-<context>
-    <name>MailWriter</name>
-    <message>
-        <source>The language model is not set up any more.</source>
-        <translation>Le modèle de langage n'est plus configuré.</translation>
-    </message>
-    <message>
-        <source>The language model wrote no usable text.</source>
-        <translation>Le modèle de langage n'a pas écrit de texte utilisable.</translation>
     </message>
 </context>
 </TS>

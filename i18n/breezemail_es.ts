@@ -626,6 +626,10 @@ Qt es una marca de The Qt Company Ltd.</translation>
         <translation>El modelo de lenguaje no dio ninguna respuesta.</translation>
     </message>
     <message>
+        <source>The built-in label model does not work. Install BreezeMail again.</source>
+        <translation>El modelo de etiquetas integrado no funciona. Instala BreezeMail de nuevo.</translation>
+    </message>
+    <message>
         <source>The language model was stopped.</source>
         <translation>El modelo de lenguaje se detuvo.</translation>
     </message>
@@ -758,6 +762,17 @@ Comprueba que IMAP esté activado en Outlook.com &gt; Configuración &gt; Correo
     <message>
         <source>New mail</source>
         <translation>Correo nuevo</translation>
+    </message>
+</context>
+<context>
+    <name>MailWriter</name>
+    <message>
+        <source>The language model is not set up any more.</source>
+        <translation>El modelo de lenguaje ya no está configurado.</translation>
+    </message>
+    <message>
+        <source>The language model wrote no usable text.</source>
+        <translation>El modelo de lenguaje no escribió ningún texto útil.</translation>
     </message>
 </context>
 <context>
@@ -938,6 +953,14 @@ Comprueba que IMAP esté activado en Outlook.com &gt; Configuración &gt; Correo
         <translation>ARCHIVAR</translation>
     </message>
     <message>
+        <source>NEWSLETTER</source>
+        <translation>BOLETÍN</translation>
+    </message>
+    <message>
+        <source>RECEIPT</source>
+        <translation>RECIBO</translation>
+    </message>
+    <message>
         <source>SPAM</source>
         <translation>SPAM</translation>
     </message>
@@ -993,6 +1016,10 @@ Comprueba que IMAP esté activado en Outlook.com &gt; Configuración &gt; Correo
     <message>
         <source>(no subject)</source>
         <translation>(sin asunto)</translation>
+    </message>
+    <message>
+        <source>%1 % sure</source>
+        <translation>Seguridad: %1 %</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -1486,6 +1513,10 @@ Comprueba que IMAP esté activado en Outlook.com &gt; Configuración &gt; Correo
         <translation>Un modelo en este equipo</translation>
     </message>
     <message>
+        <source>Built-in small model (fast)</source>
+        <translation>Modelo pequeño integrado (rápido)</translation>
+    </message>
+    <message>
         <source>Direct (DNS over HTTPS)</source>
         <translation>Directa (DNS sobre HTTPS)</translation>
     </message>
@@ -1593,12 +1624,16 @@ Comprueba que IMAP esté activado en Outlook.com &gt; Configuración &gt; Correo
         <translation>Etiquetar correos con</translation>
     </message>
     <message>
-        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
-        <translation>Desactivado de forma predeterminada. Un modelo de lenguaje puede marcar los correos no leídos de la bandeja de entrada como RESPONDER (espera respuesta), ARCHIVAR o SPAM (posible spam), y todos los demás como OK (un mensaje); ??? significa que aún no se ha comprobado. Solo los marca: no se mueve ni se elimina nada.</translation>
+        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
+        <translation>Desactivado de forma predeterminada. Un modelo de lenguaje puede marcar los correos no leídos de la bandeja de entrada como RESPONDER (espera respuesta), ARCHIVAR, BOLETÍN, RECIBO o SPAM (posible spam), y todos los demás como OK (un mensaje); ??? significa que aún no se ha comprobado. Solo los marca: no se mueve ni se elimina nada.</translation>
     </message>
     <message>
         <source>Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.</source>
         <translation>Tus correos permanecen en este equipo. El modelo se descarga una vez de Hugging Face, que ve entonces tu dirección de internet y qué modelo elegiste, pero nada de tus correos. Las etiquetas aparecen una tras otra, cada una en unos segundos.</translation>
+    </message>
+    <message>
+        <source>Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.</source>
+        <translation>Tus correos se quedan en este equipo y no se descarga nada. El modelo pequeño viene con BreezeMail y solo necesita un momento por correo. Señala una etiqueta para ver lo seguro que está.</translation>
     </message>
     <message>
         <source>The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.</source>
@@ -1868,17 +1903,6 @@ Comprueba que IMAP esté activado en Outlook.com &gt; Configuración &gt; Correo
     <message>
         <source>No</source>
         <translation>No</translation>
-    </message>
-</context>
-<context>
-    <name>MailWriter</name>
-    <message>
-        <source>The language model is not set up any more.</source>
-        <translation>El modelo de lenguaje ya no está configurado.</translation>
-    </message>
-    <message>
-        <source>The language model wrote no usable text.</source>
-        <translation>El modelo de lenguaje no escribió ningún texto útil.</translation>
     </message>
 </context>
 </TS>

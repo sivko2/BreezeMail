@@ -54,7 +54,7 @@ MailLabeler::MailLabeler(MailEngine *mail_ptr, ModelStore *store_ptr, QObject *p
     connect(mail_ptr, &MailEngine::forgetRequested, this, [this](const QString &account)
     {
         const QString prefix = account.isEmpty() ? QString() : account + QLatin1Char('\n');
-        m_labels.removeIf([prefix](QHash<QString, int>::iterator it)
+        m_labels.removeIf([prefix](QHash<QString, Mark>::iterator it)
         {
             return it.key().startsWith(prefix);
         });
@@ -137,6 +137,11 @@ bool MailLabeler::hasKey() const
 
 bool MailLabeler::ready() const
 {
+    if (m_engine == Settings::LabelBuiltIn)
+    {
+        return LabelModel::available();
+    }
+
     return m_engine == Settings::LabelLocal ? m_store_ptr->supported() && m_store_ptr->installed() : hasKey();
 }
 
@@ -218,13 +223,14 @@ void MailLabeler::scan()
         const QModelIndex index = list_ptr->index(row);
         job.uid = index.data(MessageListModel::UidRole).toUInt();
         const QString key = keyOf(job);
-        const int label = m_labels.value(key, LabelPrompt::None);
+        const Mark mark = m_labels.value(key);
 
-        if (index.data(MessageListModel::LabelRole).toInt() != label)
+        if (index.data(MessageListModel::LabelRole).toInt() != mark.label || index.data(MessageListModel::SureRole).toInt() != mark.sure)
         {
-            list_ptr->update(job.uid, [label](MailHeader &header)
+            list_ptr->update(job.uid, [mark](MailHeader &header)
             {
-                header.label = label;
+                header.label = mark.label;
+                header.sure = mark.sure;
             });
         }
 
@@ -279,6 +285,13 @@ void MailLabeler::next()
             finish(job, result);
         };
 
+        if (m_engine == Settings::LabelBuiltIn)
+        {
+            m_local.classify(input, done);
+
+            return;
+        }
+
         if (m_engine == Settings::LabelLocal)
         {
             m_local.label(m_store_ptr->path(), m_store_ptr->info(), input, done);
@@ -305,7 +318,7 @@ void MailLabeler::finish(const Job &job, const AiResult &result)
             emit changed();
         }
 
-        m_labels.insert(keyOf(job), result.label);
+        m_labels.insert(keyOf(job), { result.label, result.sure });
         scan();
 
         return;

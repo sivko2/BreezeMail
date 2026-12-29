@@ -626,6 +626,10 @@ Qt е търговска марка на The Qt Company Ltd.</translation>
         <translation>Езиковият модел не даде отговор.</translation>
     </message>
     <message>
+        <source>The built-in label model does not work. Install BreezeMail again.</source>
+        <translation>Вграденият модел за етикети не работи. Инсталирайте BreezeMail отново.</translation>
+    </message>
+    <message>
         <source>The language model was stopped.</source>
         <translation>Езиковият модел беше спрян.</translation>
     </message>
@@ -758,6 +762,17 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
     <message>
         <source>New mail</source>
         <translation>Нова поща</translation>
+    </message>
+</context>
+<context>
+    <name>MailWriter</name>
+    <message>
+        <source>The language model is not set up any more.</source>
+        <translation>Езиковият модел вече не е настроен.</translation>
+    </message>
+    <message>
+        <source>The language model wrote no usable text.</source>
+        <translation>Езиковият модел не написа използваем текст.</translation>
     </message>
 </context>
 <context>
@@ -938,6 +953,14 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>АРХИВ</translation>
     </message>
     <message>
+        <source>NEWSLETTER</source>
+        <translation>БЮЛЕТИН</translation>
+    </message>
+    <message>
+        <source>RECEIPT</source>
+        <translation>РАЗПИСКА</translation>
+    </message>
+    <message>
         <source>SPAM</source>
         <translation>СПАМ</translation>
     </message>
@@ -993,6 +1016,10 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
     <message>
         <source>(no subject)</source>
         <translation>(без тема)</translation>
+    </message>
+    <message>
+        <source>%1 % sure</source>
+        <translation>Сигурност %1 %</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -1486,6 +1513,10 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>Модел на този компютър</translation>
     </message>
     <message>
+        <source>Built-in small model (fast)</source>
+        <translation>Вграден малък модел (бърз)</translation>
+    </message>
+    <message>
         <source>Direct (DNS over HTTPS)</source>
         <translation>Директно (DNS през HTTPS)</translation>
     </message>
@@ -1593,12 +1624,16 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
         <translation>Етикетиране на писмата с</translation>
     </message>
     <message>
-        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
-        <translation>Изключено по подразбиране. Езиков модел може да отбелязва непрочетените писма във „Входящи“ като ОТГОВОР (чака отговор), АРХИВ или СПАМ (възможен спам), а всички останали като OK (писмо); ??? означава още непроверено. Само ги отбелязва: нищо не се мести или изтрива.</translation>
+        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
+        <translation>Изключено по подразбиране. Езиков модел може да отбелязва непрочетените писма във „Входящи“ като ОТГОВОР (чака отговор), АРХИВ, БЮЛЕТИН, РАЗПИСКА или СПАМ (възможен спам), а всички останали като OK (писмо); ??? означава още непроверено. Само ги отбелязва: нищо не се мести или изтрива.</translation>
     </message>
     <message>
         <source>Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.</source>
         <translation>Писмата Ви остават на този компютър. Моделът се изтегля веднъж от Hugging Face, които тогава виждат интернет адреса Ви и кой модел сте избрали, но нищо за писмата Ви. Етикетите се появяват един след друг, всеки след няколко секунди.</translation>
+    </message>
+    <message>
+        <source>Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.</source>
+        <translation>Писмата Ви остават на този компютър и нищо не се изтегля. Малкият модел идва с BreezeMail и му трябва само миг за едно писмо. Посочете етикет, за да видите колко е сигурен.</translation>
     </message>
     <message>
         <source>The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.</source>
@@ -1868,17 +1903,6 @@ Check that IMAP is turned on in Outlook.com &gt; Settings &gt; Mail &gt; Forward
     <message>
         <source>No</source>
         <translation>Не</translation>
-    </message>
-</context>
-<context>
-    <name>MailWriter</name>
-    <message>
-        <source>The language model is not set up any more.</source>
-        <translation>Езиковият модел вече не е настроен.</translation>
-    </message>
-    <message>
-        <source>The language model wrote no usable text.</source>
-        <translation>Езиковият модел не написа използваем текст.</translation>
     </message>
 </context>
 </TS>

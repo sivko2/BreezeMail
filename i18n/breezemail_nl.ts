@@ -626,6 +626,10 @@ Qt is een handelsmerk van The Qt Company Ltd.</translation>
         <translation>Het taalmodel gaf geen antwoord.</translation>
     </message>
     <message>
+        <source>The built-in label model does not work. Install BreezeMail again.</source>
+        <translation>Het ingebouwde model voor labels werkt niet. Installeer BreezeMail opnieuw.</translation>
+    </message>
+    <message>
         <source>The language model was stopped.</source>
         <translation>Het taalmodel is gestopt.</translation>
     </message>
@@ -758,6 +762,17 @@ Controleer of IMAP aanstaat in Outlook.com &gt; Instellingen &gt; E-mail &gt; Do
     <message>
         <source>New mail</source>
         <translation>Nieuwe e-mail</translation>
+    </message>
+</context>
+<context>
+    <name>MailWriter</name>
+    <message>
+        <source>The language model is not set up any more.</source>
+        <translation>Het taalmodel is niet meer ingesteld.</translation>
+    </message>
+    <message>
+        <source>The language model wrote no usable text.</source>
+        <translation>Het taalmodel heeft geen bruikbare tekst geschreven.</translation>
     </message>
 </context>
 <context>
@@ -938,6 +953,14 @@ Controleer of IMAP aanstaat in Outlook.com &gt; Instellingen &gt; E-mail &gt; Do
         <translation>ARCHIEF</translation>
     </message>
     <message>
+        <source>NEWSLETTER</source>
+        <translation>NIEUWSBRIEF</translation>
+    </message>
+    <message>
+        <source>RECEIPT</source>
+        <translation>BON</translation>
+    </message>
+    <message>
         <source>SPAM</source>
         <translation>SPAM</translation>
     </message>
@@ -993,6 +1016,10 @@ Controleer of IMAP aanstaat in Outlook.com &gt; Instellingen &gt; E-mail &gt; Do
     <message>
         <source>(no subject)</source>
         <translation>(geen onderwerp)</translation>
+    </message>
+    <message>
+        <source>%1 % sure</source>
+        <translation>%1 % zeker</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -1486,6 +1513,10 @@ Controleer of IMAP aanstaat in Outlook.com &gt; Instellingen &gt; E-mail &gt; Do
         <translation>Een model op deze computer</translation>
     </message>
     <message>
+        <source>Built-in small model (fast)</source>
+        <translation>Ingebouwd klein model (snel)</translation>
+    </message>
+    <message>
         <source>Direct (DNS over HTTPS)</source>
         <translation>Direct (DNS via HTTPS)</translation>
     </message>
@@ -1593,12 +1624,16 @@ Controleer of IMAP aanstaat in Outlook.com &gt; Instellingen &gt; E-mail &gt; Do
         <translation>E-mails labelen met</translation>
     </message>
     <message>
-        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
-        <translation>Standaard uit. Een taalmodel kan ongelezen e-mails in Postvak IN markeren als ANTWOORD (vraagt om een antwoord), ARCHIEF of SPAM (mogelijke spam), en alle andere als OK (een bericht); ??? betekent nog niet gecontroleerd. Het markeert alleen: er wordt niets verplaatst of gewist.</translation>
+        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
+        <translation>Standaard uit. Een taalmodel kan ongelezen e-mails in Postvak IN markeren als ANTWOORD (vraagt om een antwoord), ARCHIEF, NIEUWSBRIEF, BON of SPAM (mogelijke spam), en alle andere als OK (een bericht); ??? betekent nog niet gecontroleerd. Het markeert alleen: er wordt niets verplaatst of gewist.</translation>
     </message>
     <message>
         <source>Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.</source>
         <translation>Je e-mails blijven op deze computer. Het model wordt één keer gedownload van Hugging Face, dat dan je internetadres ziet en welk model je hebt gekozen, maar niets over je e-mails. Labels verschijnen na elkaar, elk na een paar seconden.</translation>
+    </message>
+    <message>
+        <source>Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.</source>
+        <translation>Je e-mails blijven op deze computer en er wordt niets gedownload. Het kleine model wordt met BreezeMail meegeleverd en heeft maar een ogenblik nodig per e-mail. Wijs een label aan om te zien hoe zeker het is.</translation>
     </message>
     <message>
         <source>The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.</source>
@@ -1868,17 +1903,6 @@ Controleer of IMAP aanstaat in Outlook.com &gt; Instellingen &gt; E-mail &gt; Do
     <message>
         <source>No</source>
         <translation>Nee</translation>
-    </message>
-</context>
-<context>
-    <name>MailWriter</name>
-    <message>
-        <source>The language model is not set up any more.</source>
-        <translation>Het taalmodel is niet meer ingesteld.</translation>
-    </message>
-    <message>
-        <source>The language model wrote no usable text.</source>
-        <translation>Het taalmodel heeft geen bruikbare tekst geschreven.</translation>
     </message>
 </context>
 </TS>

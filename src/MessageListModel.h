@@ -23,7 +23,8 @@ public:
         FlaggedRole,                  // Mail is flagged
         AnsweredRole,                 // Mail was answered
         AttachmentsRole,              // Mail probably has attachments
-        LabelRole                     // Label of a language model (see LabelPrompt::Label)
+        LabelRole,                    // Label of a language model (see LabelPrompt::Label)
+        SureRole                      // How probable the label is, in percent; 0 when it is not known
     };
 
     /*

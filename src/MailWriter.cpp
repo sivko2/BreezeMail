@@ -42,7 +42,7 @@ bool MailWriter::ready(int engine) const
         return m_store_ptr->supported() && m_store_ptr->installed();
     }
 
-    return engine != Settings::LabelOff && !m_mail_ptr->settings()->labelKey(engine).isEmpty();
+    return engine != Settings::LabelOff && engine != Settings::LabelBuiltIn && !m_mail_ptr->settings()->labelKey(engine).isEmpty();
 }
 
 QList<int> MailWriter::engines() const

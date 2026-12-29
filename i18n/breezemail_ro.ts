@@ -626,6 +626,10 @@ Qt este o marcă a The Qt Company Ltd.</translation>
         <translation>Modelul lingvistic nu a dat niciun răspuns.</translation>
     </message>
     <message>
+        <source>The built-in label model does not work. Install BreezeMail again.</source>
+        <translation>Modelul încorporat pentru etichete nu funcționează. Instalați din nou BreezeMail.</translation>
+    </message>
+    <message>
         <source>The language model was stopped.</source>
         <translation>Modelul lingvistic a fost oprit.</translation>
     </message>
@@ -758,6 +762,17 @@ Verificați că IMAP este activat în Outlook.com &gt; Setări &gt; E-mail &gt; 
     <message>
         <source>New mail</source>
         <translation>E-mail nou</translation>
+    </message>
+</context>
+<context>
+    <name>MailWriter</name>
+    <message>
+        <source>The language model is not set up any more.</source>
+        <translation>Modelul lingvistic nu mai este configurat.</translation>
+    </message>
+    <message>
+        <source>The language model wrote no usable text.</source>
+        <translation>Modelul lingvistic nu a scris niciun text utilizabil.</translation>
     </message>
 </context>
 <context>
@@ -942,6 +957,14 @@ Verificați că IMAP este activat în Outlook.com &gt; Setări &gt; E-mail &gt; 
         <translation>ARHIVEAZĂ</translation>
     </message>
     <message>
+        <source>NEWSLETTER</source>
+        <translation>BULETIN</translation>
+    </message>
+    <message>
+        <source>RECEIPT</source>
+        <translation>CHITANȚĂ</translation>
+    </message>
+    <message>
         <source>SPAM</source>
         <translation>SPAM</translation>
     </message>
@@ -1000,6 +1023,10 @@ Verificați că IMAP este activat în Outlook.com &gt; Setări &gt; E-mail &gt; 
     <message>
         <source>(no subject)</source>
         <translation>(fără subiect)</translation>
+    </message>
+    <message>
+        <source>%1 % sure</source>
+        <translation>Siguranță: %1 %</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -1497,6 +1524,10 @@ Verificați că IMAP este activat în Outlook.com &gt; Setări &gt; E-mail &gt; 
         <translation>Un model pe acest computer</translation>
     </message>
     <message>
+        <source>Built-in small model (fast)</source>
+        <translation>Model mic încorporat (rapid)</translation>
+    </message>
+    <message>
         <source>Direct (DNS over HTTPS)</source>
         <translation>Directă (DNS prin HTTPS)</translation>
     </message>
@@ -1604,12 +1635,16 @@ Verificați că IMAP este activat în Outlook.com &gt; Setări &gt; E-mail &gt; 
         <translation>Etichetează mesajele cu</translation>
     </message>
     <message>
-        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
-        <translation>Dezactivat implicit. Un model lingvistic poate marca mesajele necitite primite cu RĂSPUNDE (așteaptă răspuns), ARHIVEAZĂ sau SPAM (posibil spam), iar pe toate celelalte cu OK (un mesaj); ??? înseamnă încă neverificat. Doar le marchează: nimic nu este mutat sau șters.</translation>
+        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
+        <translation>Dezactivat implicit. Un model lingvistic poate marca mesajele necitite primite cu RĂSPUNDE (așteaptă răspuns), ARHIVEAZĂ, BULETIN, CHITANȚĂ sau SPAM (posibil spam), iar pe toate celelalte cu OK (un mesaj); ??? înseamnă încă neverificat. Doar le marchează: nimic nu este mutat sau șters.</translation>
     </message>
     <message>
         <source>Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.</source>
         <translation>Mesajele dvs. rămân pe acest computer. Modelul se descarcă o singură dată de la Hugging Face, care vede atunci adresa dvs. de internet și modelul ales, dar nimic despre mesaje. Etichetele apar una după alta, fiecare în câteva secunde.</translation>
+    </message>
+    <message>
+        <source>Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.</source>
+        <translation>Mesajele rămân pe acest computer și nu se descarcă nimic. Modelul mic vine împreună cu BreezeMail și are nevoie doar de o clipă pentru un mesaj. Indicați o etichetă pentru a vedea cât de sigur este.</translation>
     </message>
     <message>
         <source>The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.</source>
@@ -1880,17 +1915,6 @@ Verificați că IMAP este activat în Outlook.com &gt; Setări &gt; E-mail &gt; 
     <message>
         <source>No</source>
         <translation>Nu</translation>
-    </message>
-</context>
-<context>
-    <name>MailWriter</name>
-    <message>
-        <source>The language model is not set up any more.</source>
-        <translation>Modelul lingvistic nu mai este configurat.</translation>
-    </message>
-    <message>
-        <source>The language model wrote no usable text.</source>
-        <translation>Modelul lingvistic nu a scris niciun text utilizabil.</translation>
     </message>
 </context>
 </TS>

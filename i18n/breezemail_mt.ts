@@ -626,6 +626,10 @@ Qt hija trademark ta&apos; The Qt Company Ltd.</translation>
         <translation>Il-mudell lingwistiku ma tax risposta.</translation>
     </message>
     <message>
+        <source>The built-in label model does not work. Install BreezeMail again.</source>
+        <translation>Il-mudell inkluż għat-tikketti ma jaħdimx. Erġa&apos; installa BreezeMail.</translation>
+    </message>
+    <message>
         <source>The language model was stopped.</source>
         <translation>Il-mudell lingwistiku twaqqaf.</translation>
     </message>
@@ -758,6 +762,17 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
     <message>
         <source>New mail</source>
         <translation>Email ġdida</translation>
+    </message>
+</context>
+<context>
+    <name>MailWriter</name>
+    <message>
+        <source>The language model is not set up any more.</source>
+        <translation>Il-mudell lingwistiku m&apos;għadux issettjat.</translation>
+    </message>
+    <message>
+        <source>The language model wrote no usable text.</source>
+        <translation>Il-mudell lingwistiku ma kiteb l-ebda test li jista&apos; jintuża.</translation>
     </message>
 </context>
 <context>
@@ -946,6 +961,14 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
         <translation>ARKIVJU</translation>
     </message>
     <message>
+        <source>NEWSLETTER</source>
+        <translation>NEWSLETTER</translation>
+    </message>
+    <message>
+        <source>RECEIPT</source>
+        <translation>RIĊEVUTA</translation>
+    </message>
+    <message>
         <source>SPAM</source>
         <translation>SPAM</translation>
     </message>
@@ -1007,6 +1030,10 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
     <message>
         <source>(no subject)</source>
         <translation>(bla suġġett)</translation>
+    </message>
+    <message>
+        <source>%1 % sure</source>
+        <translation>%1 % ċert</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -1508,6 +1535,10 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
         <translation>Mudell fuq dan il-kompjuter</translation>
     </message>
     <message>
+        <source>Built-in small model (fast)</source>
+        <translation>Mudell żgħir inkluż (mgħaġġel)</translation>
+    </message>
+    <message>
         <source>Direct (DNS over HTTPS)</source>
         <translation>Dirett (DNS fuq HTTPS)</translation>
     </message>
@@ -1615,12 +1646,16 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
         <translation>Ittikkettja l-messaġġi bi</translation>
     </message>
     <message>
-        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
-        <translation>Mitfi awtomatikament. Mudell lingwistiku jista&apos; jimmarka l-messaġġi mhux moqrija fl-inbox bħala IRRISPONDI (qed jistenna risposta), ARKIVJU jew SPAM (possibbilment spam), u l-oħrajn kollha bħala OK (messaġġ); ??? tfisser li għadu ma ġiex iċċekkjat. Jimmarkahom biss: xejn ma jiġi mċaqlaq jew imħassar.</translation>
+        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
+        <translation>Mitfi awtomatikament. Mudell lingwistiku jista&apos; jimmarka l-messaġġi mhux moqrija fl-inbox bħala IRRISPONDI (qed jistenna risposta), ARKIVJU, NEWSLETTER, RIĊEVUTA jew SPAM (possibbilment spam), u l-oħrajn kollha bħala OK (messaġġ); ??? tfisser li għadu ma ġiex iċċekkjat. Jimmarkahom biss: xejn ma jiġi mċaqlaq jew imħassar.</translation>
     </message>
     <message>
         <source>Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.</source>
         <translation>Il-messaġġi tiegħek jibqgħu fuq dan il-kompjuter. Il-mudell jitniżżel darba minn Hugging Face, li mbagħad jara l-indirizz tal-internet tiegħek u liema mudell għażilt, iżda xejn dwar il-messaġġi tiegħek. It-tikketti jidhru wieħed wara l-ieħor, kull wieħed fi ftit sekondi.</translation>
+    </message>
+    <message>
+        <source>Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.</source>
+        <translation>Il-messaġġi tiegħek jibqgħu fuq dan il-kompjuter u ma jitniżżel xejn. Il-mudell iż-żgħir jiġi ma&apos; BreezeMail u għandu bżonn biss mument għal kull messaġġ. Ipponta lejn tikketta biex tara kemm hu ċert.</translation>
     </message>
     <message>
         <source>The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.</source>
@@ -1692,7 +1727,7 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
     </message>
     <message>
         <source>A language model that is set up here can also write the first text when you reply to or forward a mail, even when labels are off. BreezeMail asks every time.</source>
-        <translation>Mudell lingwistiku ssettjat hawn jista' wkoll jikteb l-ewwel test meta tirrispondi għal ittra jew tgħaddiha, anke meta t-tikketti jkunu mitfija. BreezeMail jistaqsi kull darba.</translation>
+        <translation>Mudell lingwistiku ssettjat hawn jista&apos; wkoll jikteb l-ewwel test meta tirrispondi għal ittra jew tgħaddiha, anke meta t-tikketti jkunu mitfija. BreezeMail jistaqsi kull darba.</translation>
     </message>
 </context>
 <context>
@@ -1839,11 +1874,11 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
     </message>
     <message>
         <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Mudell lingwistiku jista' jaqra din l-ittra u jikteb l-ewwel test għalik. Iċċekkjah qabel tibagħtu: jista' jkun żbaljat jew ivvintat.</translation>
+        <translation>Mudell lingwistiku jista&apos; jaqra din l-ittra u jikteb l-ewwel test għalik. Iċċekkjah qabel tibagħtu: jista&apos; jkun żbaljat jew ivvintat.</translation>
     </message>
     <message>
         <source>Type of text</source>
-        <translation>Tip ta' test</translation>
+        <translation>Tip ta&apos; test</translation>
     </message>
     <message>
         <source>Family</source>
@@ -1859,11 +1894,11 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
     </message>
     <message>
         <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>L-ittra tibqa' fuq dan il-kompjuter. Il-kitba tista' tieħu minuta jew aktar. Gemma 4 E4B jikteb ħafna aħjar mill-mudelli l-oħra.</translation>
+        <translation>L-ittra tibqa&apos; fuq dan il-kompjuter. Il-kitba tista&apos; tieħu minuta jew aktar. Gemma 4 E4B jikteb ħafna aħjar mill-mudelli l-oħra.</translation>
     </message>
     <message>
         <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>B'“Iva”, isem il-mittent, is-suġġett u sa 4000 karattru ta' din l-ittra jintbagħtu lil %1, li jistgħu jaqrawhom u jżommuhom għal xi żmien. Tħallas għal dan bil-kont tiegħek hemmhekk. L-indirizzi u l-fajls mehmuża ma jintbagħtux.</translation>
+        <translation>B&apos;“Iva”, isem il-mittent, is-suġġett u sa 4000 karattru ta&apos; din l-ittra jintbagħtu lil %1, li jistgħu jaqrawhom u jżommuhom għal xi żmien. Tħallas għal dan bil-kont tiegħek hemmhekk. L-indirizzi u l-fajls mehmuża ma jintbagħtux.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1892,17 +1927,6 @@ Iċċekkja li IMAP huwa mixgħul f&apos;Outlook.com &gt; Settings &gt; Mail &gt;
     <message>
         <source>No</source>
         <translation>Le</translation>
-    </message>
-</context>
-<context>
-    <name>MailWriter</name>
-    <message>
-        <source>The language model is not set up any more.</source>
-        <translation>Il-mudell lingwistiku m'għadux issettjat.</translation>
-    </message>
-    <message>
-        <source>The language model wrote no usable text.</source>
-        <translation>Il-mudell lingwistiku ma kiteb l-ebda test li jista' jintuża.</translation>
     </message>
 </context>
 </TS>

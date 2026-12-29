@@ -626,6 +626,10 @@ Is trádmharc de chuid The Qt Company Ltd. é Qt.</translation>
         <translation>Níor thug an tsamhail teanga freagra.</translation>
     </message>
     <message>
+        <source>The built-in label model does not work. Install BreezeMail again.</source>
+        <translation>Níl an tsamhail ionsuite do lipéid ag obair. Suiteáil BreezeMail arís.</translation>
+    </message>
+    <message>
         <source>The language model was stopped.</source>
         <translation>Stopadh an tsamhail teanga.</translation>
     </message>
@@ -758,6 +762,17 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
     <message>
         <source>New mail</source>
         <translation>Post nua</translation>
+    </message>
+</context>
+<context>
+    <name>MailWriter</name>
+    <message>
+        <source>The language model is not set up any more.</source>
+        <translation>Níl an tsamhail teanga socraithe a thuilleadh.</translation>
+    </message>
+    <message>
+        <source>The language model wrote no usable text.</source>
+        <translation>Níor scríobh an tsamhail teanga aon téacs inúsáidte.</translation>
     </message>
 </context>
 <context>
@@ -942,6 +957,14 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
         <translation>CARTLANN</translation>
     </message>
     <message>
+        <source>NEWSLETTER</source>
+        <translation>NUACHTLITIR</translation>
+    </message>
+    <message>
+        <source>RECEIPT</source>
+        <translation>ADMHÁIL</translation>
+    </message>
+    <message>
         <source>SPAM</source>
         <translation>TURSCAR</translation>
     </message>
@@ -1000,6 +1023,10 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
     <message>
         <source>(no subject)</source>
         <translation>(gan ábhar)</translation>
+    </message>
+    <message>
+        <source>%1 % sure</source>
+        <translation>%1 % cinnte</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -1497,6 +1524,10 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
         <translation>Samhail ar an ríomhaire seo</translation>
     </message>
     <message>
+        <source>Built-in small model (fast)</source>
+        <translation>Samhail bheag ionsuite (tapa)</translation>
+    </message>
+    <message>
         <source>Direct (DNS over HTTPS)</source>
         <translation>Díreach (DNS thar HTTPS)</translation>
     </message>
@@ -1604,12 +1635,16 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
         <translation>Cuir lipéid ar theachtaireachtaí le</translation>
     </message>
     <message>
-        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
-        <translation>As de réir réamhshocraithe. Is féidir le samhail teanga teachtaireachtaí neamhléite sa bhosca isteach a mharcáil mar FREAGAIR (ag fanacht le freagra), CARTLANN nó TURSCAR (turscar féideartha), agus gach ceann eile mar OK (teachtaireacht); ciallaíonn ??? nár seiceáladh fós. Ní dhéanann sé ach iad a mharcáil: ní bhogtar ná ní scriostar aon rud.</translation>
+        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
+        <translation>As de réir réamhshocraithe. Is féidir le samhail teanga teachtaireachtaí neamhléite sa bhosca isteach a mharcáil mar FREAGAIR (ag fanacht le freagra), CARTLANN, NUACHTLITIR, ADMHÁIL nó TURSCAR (turscar féideartha), agus gach ceann eile mar OK (teachtaireacht); ciallaíonn ??? nár seiceáladh fós. Ní dhéanann sé ach iad a mharcáil: ní bhogtar ná ní scriostar aon rud.</translation>
     </message>
     <message>
         <source>Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.</source>
         <translation>Fanann do theachtaireachtaí ar an ríomhaire seo. Íoslódáiltear an tsamhail uair amháin ó Hugging Face, a fheiceann ansin do sheoladh idirlín agus an tsamhail a roghnaigh tú, ach ní fheiceann sé aon rud faoi do theachtaireachtaí. Feictear na lipéid ceann i ndiaidh a chéile, gach ceann laistigh de chúpla soicind.</translation>
+    </message>
+    <message>
+        <source>Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.</source>
+        <translation>Fanann do ríomhphoist ar an ríomhaire seo agus ní íoslódáiltear aon rud. Tagann an tsamhail bheag le BreezeMail agus ní theastaíonn uaithi ach nóiméad beag do ríomhphost. Dírigh ar lipéad chun a fheiceáil cé chomh cinnte is atá sí.</translation>
     </message>
     <message>
         <source>The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.</source>
@@ -1827,7 +1862,7 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
     </message>
     <message>
         <source>A language model can read this mail and write a first text for you. Check it before you send it: it can be wrong or made up.</source>
-        <translation>Is féidir le samhail teanga an ríomhphost seo a léamh agus an chéad téacs a scríobh duit. Seiceáil é sula seolann tú é: d'fhéadfadh sé a bheith mícheart nó cumtha.</translation>
+        <translation>Is féidir le samhail teanga an ríomhphost seo a léamh agus an chéad téacs a scríobh duit. Seiceáil é sula seolann tú é: d&apos;fhéadfadh sé a bheith mícheart nó cumtha.</translation>
     </message>
     <message>
         <source>Type of text</source>
@@ -1847,7 +1882,7 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
     </message>
     <message>
         <source>The mail stays on this computer. Writing can take a minute or longer. Gemma 4 E4B writes much better than the other models.</source>
-        <translation>Fanann an ríomhphost ar an ríomhaire seo. D'fhéadfadh an scríobh nóiméad nó níos mó a thógáil. Scríobhann Gemma 4 E4B i bhfad níos fearr ná na samhlacha eile.</translation>
+        <translation>Fanann an ríomhphost ar an ríomhaire seo. D&apos;fhéadfadh an scríobh nóiméad nó níos mó a thógáil. Scríobhann Gemma 4 E4B i bhfad níos fearr ná na samhlacha eile.</translation>
     </message>
     <message>
         <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
@@ -1880,17 +1915,6 @@ Seiceáil go bhfuil IMAP ar siúl in Outlook.com &gt; Socruithe &gt; Post &gt; C
     <message>
         <source>No</source>
         <translation>Níl</translation>
-    </message>
-</context>
-<context>
-    <name>MailWriter</name>
-    <message>
-        <source>The language model is not set up any more.</source>
-        <translation>Níl an tsamhail teanga socraithe a thuilleadh.</translation>
-    </message>
-    <message>
-        <source>The language model wrote no usable text.</source>
-        <translation>Níor scríobh an tsamhail teanga aon téacs inúsáidte.</translation>
     </message>
 </context>
 </TS>

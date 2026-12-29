@@ -19,10 +19,8 @@ static const int IDLE_MS = 60000;
 // Smallest and largest number of processor threads
 static const int MIN_THREADS = 2;
 static const int MAX_THREADS = 8;
-// A mail is an ordinary message unless the model is at least this sure of something else. A needless "reply" does
-// less harm than a message taken for spam
-static const double MIN_SURE = 0.6;
-static const double MIN_SURE_REPLY = 0.5;
+// The small model for labels gains nothing from more threads
+static const int LABEL_THREADS = 2;
 
 LocalLabeler::LocalLabeler(QObject *parent_ptr)
     : QObject(parent_ptr)
@@ -47,21 +45,8 @@ LocalLabeler::~LocalLabeler()
 
 void LocalLabeler::label(const QString &path, const ModelInfo &info, const LabelInput &input, const AiClient::Callback &callback)
 {
-    wake();
-    m_labelling = true;
-    const int serial = m_serial;
-    QMetaObject::invokeMethod(m_worker_ptr, [this, serial, path, format = info.format, memory = info.memory, input, callback]()
+    ask([this, path, format = info.format, memory = info.memory, input](const std::function<bool()> &stop)
     {
-        const auto stop = [this, serial]()
-        {
-            return serial != m_serial;
-        };
-
-        if (stop())
-        {
-            return;
-        }
-
         AiResult result = prepare(path, format, memory, stop);
 
         if (result.error.isEmpty())
@@ -75,11 +60,55 @@ void LocalLabeler::label(const QString &path, const ModelInfo &info, const Label
             }
             else
             {
-                const bool sure = answer.sure >= (answer.label == LabelPrompt::Reply ? MIN_SURE_REPLY : MIN_SURE);
-                result.label = sure ? answer.label : LabelPrompt::Message;
+                result.label = LabelPrompt::choose(answer.label, answer.sure);
             }
         }
 
+        return result;
+    }, callback);
+}
+
+void LocalLabeler::classify(const LabelInput &input, const AiClient::Callback &callback)
+{
+    ask([this, input](const std::function<bool()> &)
+    {
+        AiResult result;
+        LabelModel::Answer answer;
+        result.ok = (m_labelModel.loaded() || m_labelModel.load(LabelModel::path(), LABEL_THREADS)) && m_labelModel.ask(input, answer);
+
+        if (!result.ok)
+        {
+            result.error = tr("The built-in label model does not work. Install BreezeMail again.");
+        }
+        else
+        {
+            result.label = LabelPrompt::choose(answer.best(), answer.chance(answer.best()));
+            // Of the label that is shown, also when the model was not sure enough of another one
+            result.sure = qRound(100 * answer.chance(result.label));
+        }
+
+        return result;
+    }, callback);
+}
+
+void LocalLabeler::ask(const std::function<AiResult(const std::function<bool()> &stop)> &work, const AiClient::Callback &callback)
+{
+    wake();
+    m_labelling = true;
+    const int serial = m_serial;
+    QMetaObject::invokeMethod(m_worker_ptr, [this, serial, work, callback]()
+    {
+        const auto stop = [this, serial]()
+        {
+            return serial != m_serial;
+        };
+
+        if (stop())
+        {
+            return;
+        }
+
+        const AiResult result = work(stop);
         QMetaObject::invokeMethod(this, [this, serial, result, callback]()
         {
             if (serial == m_serial)
@@ -260,6 +289,7 @@ QList<LocalLabeler::Draft> LocalLabeler::release()
         QMetaObject::invokeMethod(m_worker_ptr, [this]()
         {
             m_model.unload();
+            m_labelModel.unload();
         }, Qt::BlockingQueuedConnection);
     }
 

@@ -626,6 +626,10 @@ Qt je blagovna znamka družbe The Qt Company Ltd.</translation>
         <translation>Jezikovni model ni odgovoril.</translation>
     </message>
     <message>
+        <source>The built-in label model does not work. Install BreezeMail again.</source>
+        <translation>Vgrajeni model za oznake ne deluje. Znova namestite BreezeMail.</translation>
+    </message>
+    <message>
         <source>The language model was stopped.</source>
         <translation>Jezikovni model je bil ustavljen.</translation>
     </message>
@@ -758,6 +762,17 @@ Preverite, da je IMAP vklopljen v Outlook.com &gt; Nastavitve &gt; Pošta &gt; P
     <message>
         <source>New mail</source>
         <translation>Nova pošta</translation>
+    </message>
+</context>
+<context>
+    <name>MailWriter</name>
+    <message>
+        <source>The language model is not set up any more.</source>
+        <translation>Jezikovni model ni več nastavljen.</translation>
+    </message>
+    <message>
+        <source>The language model wrote no usable text.</source>
+        <translation>Jezikovni model ni napisal uporabnega besedila.</translation>
     </message>
 </context>
 <context>
@@ -946,6 +961,14 @@ Preverite, da je IMAP vklopljen v Outlook.com &gt; Nastavitve &gt; Pošta &gt; P
         <translation>ARHIVIRAJ</translation>
     </message>
     <message>
+        <source>NEWSLETTER</source>
+        <translation>GLASILO</translation>
+    </message>
+    <message>
+        <source>RECEIPT</source>
+        <translation>RAČUN</translation>
+    </message>
+    <message>
         <source>SPAM</source>
         <translation>NEŽELENO</translation>
     </message>
@@ -1007,6 +1030,10 @@ Preverite, da je IMAP vklopljen v Outlook.com &gt; Nastavitve &gt; Pošta &gt; P
     <message>
         <source>(no subject)</source>
         <translation>(brez zadeve)</translation>
+    </message>
+    <message>
+        <source>%1 % sure</source>
+        <translation>Zanesljivost %1 %</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -1508,6 +1535,10 @@ Preverite, da je IMAP vklopljen v Outlook.com &gt; Nastavitve &gt; Pošta &gt; P
         <translation>Model na tem računalniku</translation>
     </message>
     <message>
+        <source>Built-in small model (fast)</source>
+        <translation>Vgrajeni mali model (hiter)</translation>
+    </message>
+    <message>
         <source>Direct (DNS over HTTPS)</source>
         <translation>Neposredno (DNS prek HTTPS)</translation>
     </message>
@@ -1615,12 +1646,16 @@ Preverite, da je IMAP vklopljen v Outlook.com &gt; Nastavitve &gt; Pošta &gt; P
         <translation>Sporočila označuje</translation>
     </message>
     <message>
-        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
-        <translation>Privzeto izklopljeno. Jezikovni model lahko neprebrana sporočila v mapi Prejeto označi z ODGOVORI (čaka na odgovor), ARHIVIRAJ ali NEŽELENO (morda neželena pošta), vsa druga pa z OK (sporočilo); ??? pomeni, da še ni preverjeno. Samo označuje: nič se ne premakne ali izbriše.</translation>
+        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
+        <translation>Privzeto izklopljeno. Jezikovni model lahko neprebrana sporočila v mapi Prejeto označi z ODGOVORI (čaka na odgovor), ARHIVIRAJ, GLASILO, RAČUN ali NEŽELENO (morda neželena pošta), vsa druga pa z OK (sporočilo); ??? pomeni, da še ni preverjeno. Samo označuje: nič se ne premakne ali izbriše.</translation>
     </message>
     <message>
         <source>Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.</source>
         <translation>Vaša sporočila ostanejo na tem računalniku. Model se enkrat prenese s Hugging Face, ki pri tem vidi vaš internetni naslov in izbrani model, o vaših sporočilih pa nič. Oznake se pojavljajo ena za drugo, vsaka po nekaj sekundah.</translation>
+    </message>
+    <message>
+        <source>Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.</source>
+        <translation>Vaša sporočila ostanejo na tem računalniku in nič se ne prenaša. Mali model je del programa BreezeMail in za sporočilo potrebuje le trenutek. Pokažite na oznako in videli boste, kako prepričan je.</translation>
     </message>
     <message>
         <source>The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.</source>
@@ -1892,17 +1927,6 @@ Preverite, da je IMAP vklopljen v Outlook.com &gt; Nastavitve &gt; Pošta &gt; P
     <message>
         <source>No</source>
         <translation>Ne</translation>
-    </message>
-</context>
-<context>
-    <name>MailWriter</name>
-    <message>
-        <source>The language model is not set up any more.</source>
-        <translation>Jezikovni model ni več nastavljen.</translation>
-    </message>
-    <message>
-        <source>The language model wrote no usable text.</source>
-        <translation>Jezikovni model ni napisal uporabnega besedila.</translation>
     </message>
 </context>
 </TS>

@@ -62,7 +62,7 @@ public:
     bool hasKey() const;
 
     /*
-     * Returns: True when the chosen service has a key, or the chosen model is downloaded.
+     * Returns: True when the chosen service has a key, or the chosen model is on this computer.
      */
     bool ready() const;
 
@@ -104,6 +104,15 @@ signals:
     void changed();
 
 private:
+    // Label of a mail
+    struct Mark
+    {
+        // Label (see LabelPrompt::Label)
+        int label = 0;
+        // How probable it is, in percent; 0 when it is not known
+        int sure = 0;
+    };
+
     // Mail waiting for its label
     struct Job
     {
@@ -172,7 +181,7 @@ private:
     // Service the labels come from
     int m_engine;
     // Labels by mail
-    QHash<QString, int> m_labels;
+    QHash<QString, Mark> m_labels;
     // Mails that were asked for, also those without a usable answer
     QSet<QString> m_asked;
     // Waiting mails

@@ -626,6 +626,10 @@ Qt je ochranná známka spoločnosti The Qt Company Ltd.</translation>
         <translation>Jazykový model nedal žiadnu odpoveď.</translation>
     </message>
     <message>
+        <source>The built-in label model does not work. Install BreezeMail again.</source>
+        <translation>Vstavaný model pre štítky nefunguje. Nainštalujte BreezeMail znova.</translation>
+    </message>
+    <message>
         <source>The language model was stopped.</source>
         <translation>Jazykový model bol zastavený.</translation>
     </message>
@@ -758,6 +762,17 @@ Skontrolujte, či je IMAP zapnutý v Outlook.com &gt; Nastavenia &gt; Pošta &gt
     <message>
         <source>New mail</source>
         <translation>Nová pošta</translation>
+    </message>
+</context>
+<context>
+    <name>MailWriter</name>
+    <message>
+        <source>The language model is not set up any more.</source>
+        <translation>Jazykový model už nie je nastavený.</translation>
+    </message>
+    <message>
+        <source>The language model wrote no usable text.</source>
+        <translation>Jazykový model nenapísal žiadny použiteľný text.</translation>
     </message>
 </context>
 <context>
@@ -942,6 +957,14 @@ Skontrolujte, či je IMAP zapnutý v Outlook.com &gt; Nastavenia &gt; Pošta &gt
         <translation>ARCHÍV</translation>
     </message>
     <message>
+        <source>NEWSLETTER</source>
+        <translation>SPRAVODAJCA</translation>
+    </message>
+    <message>
+        <source>RECEIPT</source>
+        <translation>DOKLAD</translation>
+    </message>
+    <message>
         <source>SPAM</source>
         <translation>SPAM</translation>
     </message>
@@ -1000,6 +1023,10 @@ Skontrolujte, či je IMAP zapnutý v Outlook.com &gt; Nastavenia &gt; Pošta &gt
     <message>
         <source>(no subject)</source>
         <translation>(bez predmetu)</translation>
+    </message>
+    <message>
+        <source>%1 % sure</source>
+        <translation>Istota %1 %</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -1497,6 +1524,10 @@ Skontrolujte, či je IMAP zapnutý v Outlook.com &gt; Nastavenia &gt; Pošta &gt
         <translation>Model v tomto počítači</translation>
     </message>
     <message>
+        <source>Built-in small model (fast)</source>
+        <translation>Vstavaný malý model (rýchly)</translation>
+    </message>
+    <message>
         <source>Direct (DNS over HTTPS)</source>
         <translation>Priamo (DNS cez HTTPS)</translation>
     </message>
@@ -1604,12 +1635,16 @@ Skontrolujte, či je IMAP zapnutý v Outlook.com &gt; Nastavenia &gt; Pošta &gt
         <translation>Označovať správy pomocou</translation>
     </message>
     <message>
-        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
-        <translation>Predvolene vypnuté. Jazykový model môže neprečítané správy v doručenej pošte označiť ako ODPOVEDAŤ (čaká na odpoveď), ARCHÍV alebo SPAM (možný spam) a všetky ostatné ako OK (správa); ??? znamená zatiaľ neskontrolované. Len ich označuje: nič sa nepresúva ani nemaže.</translation>
+        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
+        <translation>Predvolene vypnuté. Jazykový model môže neprečítané správy v doručenej pošte označiť ako ODPOVEDAŤ (čaká na odpoveď), ARCHÍV, SPRAVODAJCA, DOKLAD alebo SPAM (možný spam) a všetky ostatné ako OK (správa); ??? znamená zatiaľ neskontrolované. Len ich označuje: nič sa nepresúva ani nemaže.</translation>
     </message>
     <message>
         <source>Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.</source>
         <translation>Vaše správy zostávajú v tomto počítači. Model sa raz stiahne z Hugging Face, ktorý pritom uvidí vašu internetovú adresu a zvolený model, ale nič o vašich správach. Štítky sa objavujú jeden po druhom, každý o niekoľko sekúnd.</translation>
+    </message>
+    <message>
+        <source>Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.</source>
+        <translation>Vaše správy zostávajú v tomto počítači a nič sa nesťahuje. Malý model je súčasťou BreezeMailu a na správu mu stačí okamih. Keď ukážete na štítok, uvidíte, ako veľmi si je istý.</translation>
     </message>
     <message>
         <source>The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.</source>
@@ -1880,17 +1915,6 @@ Skontrolujte, či je IMAP zapnutý v Outlook.com &gt; Nastavenia &gt; Pošta &gt
     <message>
         <source>No</source>
         <translation>Nie</translation>
-    </message>
-</context>
-<context>
-    <name>MailWriter</name>
-    <message>
-        <source>The language model is not set up any more.</source>
-        <translation>Jazykový model už nie je nastavený.</translation>
-    </message>
-    <message>
-        <source>The language model wrote no usable text.</source>
-        <translation>Jazykový model nenapísal žiadny použiteľný text.</translation>
     </message>
 </context>
 </TS>

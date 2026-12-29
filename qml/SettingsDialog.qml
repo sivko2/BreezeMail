@@ -306,9 +306,11 @@ Window {
 
                 Label {
                     text: Settings.labelEngine === 0
-                          ? qsTr("Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.")
+                          ? qsTr("Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.")
                           : Settings.labelEngine === 3
                           ? qsTr("Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.")
+                          : Settings.labelEngine === 4
+                          ? qsTr("Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.")
                           : qsTr("The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.")
                             .arg(Settings.labelEngine === 1 ? "Anthropic" : "OpenAI")
                     wrapMode: Text.WordWrap
@@ -318,9 +320,20 @@ Window {
                 }
 
                 Label {
+                    // The built-in model cannot write
+                    visible: Settings.labelEngine !== 4
                     text: qsTr("A language model that is set up here can also write the first text when you reply to or forward a mail, even when labels are off. BreezeMail asks every time.")
                     wrapMode: Text.WordWrap
                     opacity: 0.7
+                    font.pixelSize: 12
+                    Layout.fillWidth: true
+                }
+
+                Label {
+                    visible: Settings.labelEngine >= 3 && !LocalModels.supported
+                    text: qsTr("The processor of this computer cannot run the models (it lacks AVX2).")
+                    color: "#e53935"
+                    wrapMode: Text.WordWrap
                     font.pixelSize: 12
                     Layout.fillWidth: true
                 }
@@ -329,15 +342,6 @@ Window {
                     visible: Settings.labelEngine === 3
                     spacing: 6
                     Layout.fillWidth: true
-
-                    Label {
-                        visible: !LocalModels.supported
-                        text: qsTr("The processor of this computer cannot run the models (it lacks AVX2).")
-                        color: "#e53935"
-                        wrapMode: Text.WordWrap
-                        font.pixelSize: 12
-                        Layout.fillWidth: true
-                    }
 
                     ComboBox {
                         objectName: "localModel"

@@ -328,6 +328,16 @@ private slots:
         QVERIFY(ScanDocument::page(QImage(), 300).jpeg.isEmpty());
     }
 
+    /* A model on this computer that is not sure enough of a label leaves an ordinary message. */
+    void choosesLabels()
+    {
+        QCOMPARE(LabelPrompt::choose(LabelPrompt::Spam, 0.61), LabelPrompt::Spam);
+        QCOMPARE(LabelPrompt::choose(LabelPrompt::Spam, 0.59), LabelPrompt::Message);
+        QCOMPARE(LabelPrompt::choose(LabelPrompt::Reply, 0.51), LabelPrompt::Reply);
+        QCOMPARE(LabelPrompt::choose(LabelPrompt::Reply, 0.49), LabelPrompt::Message);
+        QCOMPARE(LabelPrompt::choose(LabelPrompt::Message, 0.3), LabelPrompt::Message);
+    }
+
     /* What a language model is told about a mail. */
     void asksForLabels()
     {
@@ -355,7 +365,7 @@ private slots:
         QVERIFY(!LabelPrompt::openAiRequest(QStringLiteral("gpt-4.1"), input).contains(QStringLiteral("reasoning")));
     }
 
-    /* Answers of language models: anything but one of the four words is no label. */
+    /* Answers of language models: anything but one of the six words is no label. */
     void readsLabels()
     {
         const auto claude = [](const char *stop_ptr, const char *text_ptr)
@@ -366,6 +376,8 @@ private slots:
                                              { QStringLiteral("content"), QJsonArray { block } } });
         };
         QCOMPARE(claude("end_turn", "{\"label\":\"reply\"}"), LabelPrompt::Reply);
+        QCOMPARE(claude("end_turn", "{\"label\":\"newsletter\"}"), LabelPrompt::Newsletter);
+        QCOMPARE(claude("end_turn", "{\"label\":\"receipt\"}"), LabelPrompt::Receipt);
         QCOMPARE(claude("end_turn", "{\"label\":\"spam\"}"), LabelPrompt::Spam);
         QCOMPARE(claude("refusal", "{\"label\":\"spam\"}"), LabelPrompt::None);
         QCOMPARE(claude("max_tokens", "{\"lab"), LabelPrompt::None);

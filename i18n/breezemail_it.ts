@@ -626,6 +626,10 @@ Qt è un marchio di The Qt Company Ltd.</translation>
         <translation>Il modello linguistico non ha dato alcuna risposta.</translation>
     </message>
     <message>
+        <source>The built-in label model does not work. Install BreezeMail again.</source>
+        <translation>Il modello integrato per le etichette non funziona. Installa di nuovo BreezeMail.</translation>
+    </message>
+    <message>
         <source>The language model was stopped.</source>
         <translation>Il modello linguistico è stato fermato.</translation>
     </message>
@@ -758,6 +762,17 @@ Controlla che IMAP sia attivo in Outlook.com &gt; Impostazioni &gt; Posta &gt; I
     <message>
         <source>New mail</source>
         <translation>Nuova posta</translation>
+    </message>
+</context>
+<context>
+    <name>MailWriter</name>
+    <message>
+        <source>The language model is not set up any more.</source>
+        <translation>Il modello linguistico non è più configurato.</translation>
+    </message>
+    <message>
+        <source>The language model wrote no usable text.</source>
+        <translation>Il modello linguistico non ha scritto un testo utilizzabile.</translation>
     </message>
 </context>
 <context>
@@ -938,6 +953,14 @@ Controlla che IMAP sia attivo in Outlook.com &gt; Impostazioni &gt; Posta &gt; I
         <translation>ARCHIVIA</translation>
     </message>
     <message>
+        <source>NEWSLETTER</source>
+        <translation>NEWSLETTER</translation>
+    </message>
+    <message>
+        <source>RECEIPT</source>
+        <translation>RICEVUTA</translation>
+    </message>
+    <message>
         <source>SPAM</source>
         <translation>SPAM</translation>
     </message>
@@ -993,6 +1016,10 @@ Controlla che IMAP sia attivo in Outlook.com &gt; Impostazioni &gt; Posta &gt; I
     <message>
         <source>(no subject)</source>
         <translation>(nessun oggetto)</translation>
+    </message>
+    <message>
+        <source>%1 % sure</source>
+        <translation>Sicurezza: %1 %</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -1486,6 +1513,10 @@ Controlla che IMAP sia attivo in Outlook.com &gt; Impostazioni &gt; Posta &gt; I
         <translation>Un modello su questo computer</translation>
     </message>
     <message>
+        <source>Built-in small model (fast)</source>
+        <translation>Piccolo modello integrato (veloce)</translation>
+    </message>
+    <message>
         <source>Direct (DNS over HTTPS)</source>
         <translation>Diretto (DNS su HTTPS)</translation>
     </message>
@@ -1593,12 +1624,16 @@ Controlla che IMAP sia attivo in Outlook.com &gt; Impostazioni &gt; Posta &gt; I
         <translation>Etichetta i messaggi con</translation>
     </message>
     <message>
-        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
-        <translation>Disattivato per impostazione predefinita. Un modello linguistico può segnare i messaggi non letti della posta in arrivo come RISPONDI (attende risposta), ARCHIVIA o SPAM (possibile spam) e tutti gli altri come OK (un messaggio); ??? significa non ancora controllato. Li segna soltanto: nulla viene spostato o eliminato.</translation>
+        <source>Off by default. A language model can mark unread mails of the inbox as REPLY (needs an answer), ARCHIVE, NEWSLETTER, RECEIPT or SPAM (possible spam), and all others as OK (a message); ??? means not checked yet. It only marks them: nothing is moved or deleted.</source>
+        <translation>Disattivato per impostazione predefinita. Un modello linguistico può segnare i messaggi non letti della posta in arrivo come RISPONDI (attende risposta), ARCHIVIA, NEWSLETTER, RICEVUTA o SPAM (possibile spam) e tutti gli altri come OK (un messaggio); ??? significa non ancora controllato. Li segna soltanto: nulla viene spostato o eliminato.</translation>
     </message>
     <message>
         <source>Your mails stay on this computer. The model is downloaded once from Hugging Face, who then see your internet address and which model you chose, but nothing about your mails. Labels appear one after another, a few seconds each.</source>
         <translation>I tuoi messaggi restano su questo computer. Il modello viene scaricato una volta da Hugging Face, che vede il tuo indirizzo internet e quale modello hai scelto, ma nulla dei tuoi messaggi. Le etichette compaiono una dopo l&apos;altra, ognuna in pochi secondi.</translation>
+    </message>
+    <message>
+        <source>Your mails stay on this computer, and nothing is downloaded. The small model comes with BreezeMail and needs only a moment for a mail. Point at a label to see how sure it is.</source>
+        <translation>I tuoi tuoi messaggi restano su questo computer e non viene scaricato nulla. Il piccolo modello è incluso in BreezeMail e richiede solo un attimo per messaggio. Punta un&apos;etichetta per vedere quanto è sicuro.</translation>
     </message>
     <message>
         <source>The sender, the subject and up to 2000 characters of every unread mail in the inbox you open are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Attachments and recipients are not sent.</source>
@@ -1839,7 +1874,7 @@ Controlla che IMAP sia attivo in Outlook.com &gt; Impostazioni &gt; Posta &gt; I
     </message>
     <message>
         <source>With Yes, the name of the sender, the subject and up to 4000 characters of this mail are sent to %1, who can read them and may keep them for a time. You pay for this with your own account there. Addresses and attachments are not sent.</source>
-        <translation>Con «Sì», il nome del mittente, l'oggetto e fino a 4000 caratteri di questo messaggio vengono inviati a %1, che può leggerli e conservarli per un certo tempo. Paghi con il tuo account presso di loro. Indirizzi e allegati non vengono inviati.</translation>
+        <translation>Con «Sì», il nome del mittente, l&apos;oggetto e fino a 4000 caratteri di questo messaggio vengono inviati a %1, che può leggerli e conservarli per un certo tempo. Paghi con il tuo account presso di loro. Indirizzi e allegati non vengono inviati.</translation>
     </message>
     <message>
         <source>To</source>
@@ -1868,17 +1903,6 @@ Controlla che IMAP sia attivo in Outlook.com &gt; Impostazioni &gt; Posta &gt; I
     <message>
         <source>No</source>
         <translation>No</translation>
-    </message>
-</context>
-<context>
-    <name>MailWriter</name>
-    <message>
-        <source>The language model is not set up any more.</source>
-        <translation>Il modello linguistico non è più configurato.</translation>
-    </message>
-    <message>
-        <source>The language model wrote no usable text.</source>
-        <translation>Il modello linguistico non ha scritto un testo utilizzabile.</translation>
     </message>
 </context>
 </TS>

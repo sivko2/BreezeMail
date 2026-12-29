@@ -68,6 +68,8 @@ struct MailHeader
     bool attachments = false;
     // Label of a language model (see LabelPrompt::Label), 0 when there is none
     int label = 0;
+    // How probable the label is, in percent; 0 when it is not known
+    int sure = 0;
 };
 
 // Reads the mails of one account (RFC 9051 and RFC 3501). Commands wait in a queue and are
